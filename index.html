@@ -438,7 +438,7 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
         <div class="logo-icon">L</div>
         <div class="logo-text">London<span>Ready</span></div>
       </div>
-      <div style="font-size:11px;color:#6b7fa3;font-weight:500;">v1.1 &middot; ingl&ecirc;s brit&acirc;nico</div>
+      <div style="font-size:11px;color:#6b7fa3;font-weight:500;">v1.2 &middot; ingl&ecirc;s brit&acirc;nico</div>
     </div>
     <div style="display:flex;align-items:center;gap:7px;width:100%;">
       <button onclick="openAbout()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:999px;width:30px;height:30px;color:#8a9bc2;font-size:13px;font-weight:700;font-family:Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent;">i</button>
@@ -579,7 +579,7 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
       <div style="padding:20px;">
         <div style="text-align:center;margin-bottom:16px;">
           <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#0a2a6b,#c8102e);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;margin:0 auto 8px;">L</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.1</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.2</div>
           <div style="font-size:12px;color:#6b7fa3;margin-top:2px;">8 cen&aacute;rios &middot; ingl&ecirc;s brit&acirc;nico</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:12px;margin-bottom:8px;">
@@ -588,6 +588,7 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
         <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:12px;">
           <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6b7fa3;margin-bottom:6px;">Voz ativa</div>
           <div id="voiceDebug" style="font-size:12px;color:#8a9bc2;">Verificando...</div>
+          <select id="lrVoice" class="lr-find" aria-label="Escolher voz feminina" style="margin:8px 0 0;background:#1b2338" onchange="lsSet('lr3_voice',this.value);say('Hello, this is my voice.',null);openAbout()"></select>
         </div>
       </div>
     </div>
@@ -1720,56 +1721,90 @@ var scene = keys[0];
 var idx = 0;
 
 // ── ÁUDIO ──
-function getVoice() {
-  if (!('speechSynthesis' in window)) return null;
-  var voices = window.speechSynthesis.getVoices();
-  var i, gb = [];
-  for (i = 0; i < voices.length; i++) { if (/^en[-_]GB/i.test(voices[i].lang)) gb.push(voices[i]); }
-  // Só voz britânica; feminina primeiro
-  var femaleNames = ['kate', 'serena', 'stephanie', 'martha', 'sonia', 'libby', 'google uk english female', 'hazel', 'susan', 'female', 'shelley', 'flo', 'sandy'];
-  for (var f = 0; f < femaleNames.length; f++) {
-    for (i = 0; i < gb.length; i++) {
-      if ((gb[i].name + ' ' + gb[i].voiceURI).toLowerCase().indexOf(femaleNames[f]) >= 0) return gb[i];
-    }
+// Só vozes femininas: britânicas primeiro, depois outras em inglês. Masculina nunca é escolhida.
+var FEM_GB = ['kate', 'serena', 'stephanie', 'martha', 'sonia', 'libby', 'maisie', 'google uk english female', 'hazel', 'susan', 'shelley', 'flo', 'sandy', 'grandma'];
+var FEM_EN = ['moira', 'fiona', 'karen', 'tessa', 'samantha', 'ava', 'allison', 'victoria', 'zira', 'jenny', 'aria', 'google us english'];
+function femaleVoices() {
+  if (!('speechSynthesis' in window)) return [];
+  var all = speechSynthesis.getVoices(), out = [];
+  function add(names, re) {
+    names.forEach(function(n) {
+      var rx = new RegExp('\\b' + n + '\\b', 'i');
+      all.forEach(function(v) { if (re.test(v.lang) && rx.test(v.name + ' ' + v.voiceURI) && out.indexOf(v) < 0) out.push(v); });
+    });
   }
-  for (i = 0; i < gb.length; i++) { if (!/daniel|arthur|oliver|eddy|reed|rocko|grandpa|george|ryan|thomas|\bmale/i.test(gb[i].name)) return gb[i]; }
-  if (gb.length) return gb[0];
-  for (i = 0; i < voices.length; i++) { if (voices[i].lang.indexOf('en') === 0) return voices[i]; }
-  return null;
+  add(FEM_GB, /^en[-_]GB/i);
+  add(FEM_EN, /^en/i);
+  var pick = lsGet('lr3_voice');
+  for (var i = 0; i < out.length; i++) if (out[i].voiceURI === pick) { out.unshift(out.splice(i, 1)[0]); break; }
+  return out;
 }
+function getVoice() { return femaleVoices()[0] || null; }
 
 function stopSpeech() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  sayId++;
+  if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
   var els = document.querySelectorAll('.speaking');
   for (var i = 0; i < els.length; i++) els[i].classList.remove('speaking');
 }
 
-function speak(type) {
-  if (!('speechSynthesis' in window)) return;
-  var text = type === 'q' ? SCENARIOS[scene].questions[idx].q : (currentAnswer ? currentAnswer.en : '');
-  var btnId = type === 'q' ? 'btnListenQ' : 'btnListenA';
-  if (!text) return;
-  stopSpeech();
-  var btn = document.getElementById(btnId);
-  var u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-GB'; u.rate = audioSpeed; u.pitch = 1;
-  var v = getVoice();
-  if (v) u.voice = v;
-  if (btn) btn.classList.add('speaking');
-  u.onend = function() { if (btn) btn.classList.remove('speaking'); };
-  u.onerror = function() { if (btn) btn.classList.remove('speaking'); };
-  window.speechSynthesis.speak(u);
+// iPhone: toca mesmo no modo silencioso (precisa rodar dentro do toque)
+var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var silentClip = null, sayId = 0, currentUtt = null;
+function unlockAudio() {
+  if (!isIOS) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
+  try {
+    if (!silentClip) silentClip = new Audio('data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA');
+    var p = silentClip.play(); if (p) p.catch(function() {});
+  } catch(e) {}
 }
 
-function speakText(text) {
-  if (!('speechSynthesis' in window) || !text) return;
-  window.speechSynthesis.cancel();
-  var u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-GB'; u.rate = audioSpeed; u.pitch = 1;
-  var v = getVoice();
-  if (v) u.voice = v;
-  window.speechSynthesis.speak(u);
+function audioHint(msg) {
+  document.getElementById('lrNoteTxt').textContent = msg;
+  document.getElementById('lrNote').hidden = false;
 }
+
+function say(text, btn) {
+  if (!text) return;
+  if (!('speechSynthesis' in window)) { audioHint('Este navegador não tem voz. Abra o link no Safari ou no Chrome.'); return; }
+  stopSpeech();
+  unlockAudio();
+  var id = sayId;
+  if (btn) btn.classList.add('speaking');
+  var fem = femaleVoices();
+  if (!fem.length && speechSynthesis.getVoices().length && !lsGet('lr3_nofem')) {
+    lsSet('lr3_nofem', '1');
+    audioHint('Este aparelho não tem voz feminina em inglês. No iPhone, baixe a Kate em Ajustes, Acessibilidade, nas vozes de inglês (Reino Unido).');
+  }
+  function attempt(n) {
+    var started = false, u = new SpeechSynthesisUtterance(text);
+    currentUtt = u;
+    u.lang = 'en-GB'; u.rate = audioSpeed; u.pitch = 1;
+    var v = fem[n];
+    if (v) u.voice = v;
+    function off() { if (id === sayId && currentUtt === u && btn) btn.classList.remove('speaking'); }
+    u.onstart = function() { started = true; };
+    u.onend = function() { started = true; off(); };
+    u.onerror = off;
+    speechSynthesis.speak(u);
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    setTimeout(function() {
+      if (id !== sayId || started || (speechSynthesis.speaking && !speechSynthesis.paused)) return;
+      if (n + 1 < Math.min(fem.length, 3)) { speechSynthesis.cancel(); attempt(n + 1); return; }
+      off();
+      audioHint('O áudio não começou. Aumente o volume, tire do modo silencioso e feche e abra o app.');
+    }, 1500);
+  }
+  attempt(0);
+}
+
+function speak(type) {
+  if (type === 'q') say(SCENARIOS[scene].questions[idx].q, document.getElementById('btnListenQ'));
+  else say(currentAnswer ? currentAnswer.en : '', document.getElementById('btnListenA'));
+}
+
+function speakText(text) { say(text, null); }
 
 function cycleSpeed() {
   speedIdx = (speedIdx + 1) % speedOptions.length;
@@ -2192,7 +2227,11 @@ function openAbout() {
   var voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
   var v = getVoice();
   var el = document.getElementById('voiceDebug');
-  if (el) el.textContent = v ? ('Voz: ' + v.name + ' (' + v.lang + ')') : 'Nenhuma voz encontrada';
+  if (el) el.textContent = v ? ('Voz: ' + v.name + ' (' + v.lang + ')') : 'Nenhuma voz feminina em inglês neste aparelho';
+  var sel = document.getElementById('lrVoice'), fem = femaleVoices();
+  sel.innerHTML = '';
+  fem.forEach(function(x) { var o = document.createElement('option'); o.value = x.voiceURI; o.textContent = x.name + ' (' + x.lang + ')'; sel.appendChild(o); });
+  sel.style.display = fem.length ? '' : 'none';
   modal.style.display = 'flex';
   setTimeout(function() { if (box) box.style.transform = 'translateY(0)'; }, 10);
 }
