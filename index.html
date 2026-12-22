@@ -438,7 +438,7 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
         <div class="logo-icon">L</div>
         <div class="logo-text">London<span>Ready</span></div>
       </div>
-      <div style="font-size:11px;color:#6b7fa3;font-weight:500;">v1.2 &middot; ingl&ecirc;s brit&acirc;nico</div>
+      <div style="font-size:11px;color:#6b7fa3;font-weight:500;">v1.3 &middot; ingl&ecirc;s brit&acirc;nico</div>
     </div>
     <div style="display:flex;align-items:center;gap:7px;width:100%;">
       <button onclick="openAbout()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:999px;width:30px;height:30px;color:#8a9bc2;font-size:13px;font-weight:700;font-family:Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent;">i</button>
@@ -579,7 +579,7 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
       <div style="padding:20px;">
         <div style="text-align:center;margin-bottom:16px;">
           <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#0a2a6b,#c8102e);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;margin:0 auto 8px;">L</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.2</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.3</div>
           <div style="font-size:12px;color:#6b7fa3;margin-top:2px;">8 cen&aacute;rios &middot; ingl&ecirc;s brit&acirc;nico</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:12px;margin-bottom:8px;">
@@ -1743,6 +1743,7 @@ function getVoice() { return femaleVoices()[0] || null; }
 
 function stopSpeech() {
   sayId++;
+  player.pause();
   if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
   var els = document.querySelectorAll('.speaking');
   for (var i = 0; i < els.length; i++) els[i].classList.remove('speaking');
@@ -1765,7 +1766,49 @@ function audioHint(msg) {
   document.getElementById('lrNote').hidden = false;
 }
 
-function say(text, btn) {
+// Voz gravada (feminina, britânica): toca como mídia, por isso o modo silencioso não corta.
+var REC_URL = './audio-v1.bin', recBuf = null, recPos = {}, recUrls = {}, player = new Audio();
+function loadRecordings() {
+  function read(res) {
+    if (!res || !res.ok) throw new Error('audio');
+    return res.arrayBuffer().then(function(buf) {
+      var n = new DataView(buf).getUint32(0, true), p = 4 + n;
+      JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))).forEach(function(x) { recPos[x[0]] = [p, x[1]]; p += x[1]; });
+      if (p !== buf.byteLength) throw new Error('audio incompleto');
+      recBuf = buf;
+    });
+  }
+  if (!('caches' in window)) return fetch(REC_URL).then(read);
+  return caches.open('lr-audio-1').then(function(c) {
+    return c.match(REC_URL).then(function(hit) {
+      if (hit) return read(hit).catch(function(e) { return c.delete(REC_URL).then(function() { throw e; }); });
+      return fetch(REC_URL).then(function(res) { var copy = res.clone(); return read(res).then(function() { return c.put(REC_URL, copy); }); });
+    });
+  });
+}
+var recReady = /^https?:$/.test(location.protocol) ? loadRecordings() : Promise.reject();
+recReady.catch(function() {});
+
+function sayRecorded(text, btn) {
+  var pos = recBuf && recPos[text];
+  if (!pos) return false;
+  stopSpeech();
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
+  var id = sayId;
+  if (!recUrls[text]) recUrls[text] = URL.createObjectURL(new Blob([new Uint8Array(recBuf, pos[0], pos[1])], { type: 'audio/mpeg' }));
+  player.src = recUrls[text];
+  player.defaultPlaybackRate = player.playbackRate = audioSpeed;
+  player.preservesPitch = player.webkitPreservesPitch = true;
+  if (btn) btn.classList.add('speaking');
+  player.onended = function() { if (id === sayId && btn) btn.classList.remove('speaking'); };
+  var p = player.play();
+  if (p) p.catch(function(e) { if (id !== sayId || e.name === 'AbortError') return; delete recUrls[text]; sayDevice(text, btn); });
+  return true;
+}
+
+function say(text, btn) { if (text && !sayRecorded(text, btn)) sayDevice(text, btn); }
+
+function sayDevice(text, btn) {
   if (!text) return;
   if (!('speechSynthesis' in window)) { audioHint('Este navegador não tem voz. Abra o link no Safari ou no Chrome.'); return; }
   stopSpeech();
@@ -2231,7 +2274,8 @@ function openAbout() {
   var sel = document.getElementById('lrVoice'), fem = femaleVoices();
   sel.innerHTML = '';
   fem.forEach(function(x) { var o = document.createElement('option'); o.value = x.voiceURI; o.textContent = x.name + ' (' + x.lang + ')'; sel.appendChild(o); });
-  sel.style.display = fem.length ? '' : 'none';
+  if (recBuf && el) el.textContent = 'Voz gravada: feminina, britânica.';
+  sel.style.display = fem.length && !recBuf ? '' : 'none';
   modal.style.display = 'flex';
   setTimeout(function() { if (box) box.style.transform = 'translateY(0)'; }, 10);
 }
@@ -2269,7 +2313,7 @@ window.addEventListener('load', function() {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
   var app = navigator.standalone || matchMedia('(display-mode:standalone)').matches;
-  navigator.serviceWorker.register('./sw.js').then(function() { return navigator.serviceWorker.ready; }).then(function() {
+  navigator.serviceWorker.register('./sw.js').then(function() { return navigator.serviceWorker.ready; }).then(function() { return recReady; }).then(function() {
     var k = app ? 'lr3_off_app' : 'lr3_off_web';
     if (lsGet(k)) return;
     lsSet(k, '1');
