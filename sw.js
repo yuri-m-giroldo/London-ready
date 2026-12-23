@@ -1,5 +1,5 @@
 // Guarda o app no aparelho: abre sem internet e se atualiza quando há conexão.
-var CACHE='london-ready-v1.3';
+var CACHE='london-ready-v1.4';
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(['./','./manifest.webmanifest','./icon-180.png','./icon-512.png'].map(function(u){return new Request(u,{cache:'reload'})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){

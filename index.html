@@ -411,7 +411,7 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
           <div class="art-emoji">⚡</div>
         </div>
         <div class="onboard-title">Ganhe <span>XP</span> e<br>evolua</div>
-        <div class="onboard-sub">8 cenários reais de Londres. Cada resposta vale pontos. Chegue preparado.</div>
+        <div class="onboard-sub">12 cenários reais de Londres. Cada resposta vale pontos. Chegue preparado.</div>
       </div>
     </div>
   </div>
@@ -438,7 +438,7 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
         <div class="logo-icon">L</div>
         <div class="logo-text">London<span>Ready</span></div>
       </div>
-      <div style="font-size:11px;color:#6b7fa3;font-weight:500;">v1.3 &middot; ingl&ecirc;s brit&acirc;nico</div>
+      <div style="font-size:11px;color:#6b7fa3;font-weight:500;">v1.4 &middot; ingl&ecirc;s brit&acirc;nico</div>
     </div>
     <div style="display:flex;align-items:center;gap:7px;width:100%;">
       <button onclick="openAbout()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:999px;width:30px;height:30px;color:#8a9bc2;font-size:13px;font-weight:700;font-family:Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent;">i</button>
@@ -579,8 +579,8 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
       <div style="padding:20px;">
         <div style="text-align:center;margin-bottom:16px;">
           <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#0a2a6b,#c8102e);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;margin:0 auto 8px;">L</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.3</div>
-          <div style="font-size:12px;color:#6b7fa3;margin-top:2px;">8 cen&aacute;rios &middot; ingl&ecirc;s brit&acirc;nico</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.4</div>
+          <div style="font-size:12px;color:#6b7fa3;margin-top:2px;">12 cen&aacute;rios &middot; ingl&ecirc;s brit&acirc;nico</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:12px;margin-bottom:8px;">
           <div style="font-size:13px;color:#8a9bc2;line-height:1.6;">App de treino de ingl&ecirc;s para brasileiros que v&atilde;o a Londres. Funciona offline.</div>
@@ -732,68 +732,75 @@ function startApp() {
 
 // ── CENÁRIOS ──
 const SCENARIOS = {
-  airport:{label:'Aeroporto / Imigração',icon:'✈️',color:'#c8102e',questions:[
+  airport:{label:"Aeroporto / Imigração",icon:"✈️",color:'#c8102e',questions:[
     {q:"What is the purpose of your visit?",pt:"Qual é o motivo da sua visita?",answers:[
+      {pt:"Estamos de férias, visitando minha família.",en:"We're on holiday, visiting my family.",ph:"uír on hólidei, víziting mái féimili"},
+      {pt:"Viemos passar férias e ver meus irmãos.",en:"We're here for a holiday and to see my brothers.",ph:"uír hír for a hólidei and tu síi mái brâders"},
+      {pt:"Vou visitar minha família em Londres.",en:"I'm visiting family in London.",ph:"áim víziting féimili in lándon"},
+      {pt:"Vim passar um tempo com minha família.",en:"I came to spend time with my family.",ph:"ái kêim tu spend táim with mái féimili"},
+      {pt:"Visita de lazer e família.",en:"Leisure and family visit.",ph:"léjher and féimili vízit"},
+      {pt:"Vim conhecer melhor a cidade onde minha família vive.",en:"I came to explore the city where my family lives.",ph:"ái kêim tu ikspló dê síti uér mái féimili livz"},
       {pt:"Vou visitar meus filhos que moram em Londres.",en:"I'm visiting my children who live in London.",ph:"áim víziting mái tchíldren huu liv in lándon"},
       {pt:"Vou visitar meus primos que moram aqui.",en:"I'm visiting my cousins who live here.",ph:"áim víziting mái cázins huu liv hír"},
-      {pt:"Vou visitar minha família em Londres.",en:"I'm visiting family in London.",ph:"áim víziting féimili in lándon"},
       {pt:"Meus filhos são donos de um restaurante aqui.",en:"My children own a restaurant here.",ph:"mái tchíldren óun a réstront hír"},
       {pt:"Meus parentes trabalham com restaurante e açougue aqui.",en:"My relatives run a restaurant and a butcher's here.",ph:"mái rélotivs rán a réstront and a bútcherz hír"},
       {pt:"É uma visita familiar, meus filhos moram aqui.",en:"It's a family visit, my children live here.",ph:"its a féimili vízit, mái tchíldren liv hír"},
-      {pt:"Vim passar um tempo com minha família.",en:"I came to spend time with my family.",ph:"ái kêim tu spend táim with mái féimili"},
       {pt:"Meus primos são residentes britânicos e me convidaram.",en:"My cousins are British residents and invited me.",ph:"mái cázins ar brítish rézidents and inváitid mi"},
-      {pt:"Visita de lazer e família.",en:"Leisure and family visit.",ph:"léjher and féimili vízit"},
-      {pt:"Vim conhecer melhor a cidade onde minha família vive.",en:"I came to explore the city where my family lives.",ph:"ái kêim tu ikspló dê síti uér mái féimili livz"},
     ]},
     {q:"How long are you planning to stay?",pt:"Por quanto tempo planeja ficar?",answers:[
+      {pt:"Quinze dias.",en:"Fifteen days.",ph:"fiftíin dêiz"},
+      {pt:"Duas semanas, depois voltamos ao Brasil.",en:"Two weeks, then we go back to Brazil.",ph:"tuu uíiks, den uí gôu bék tu brazíl"},
       {pt:"Vou ficar quinze dias.",en:"I'm planning to stay for fifteen days.",ph:"áim pláning tu stêi for fiftíin dêiz"},
       {pt:"Vou ficar quarenta e cinco dias.",en:"I'm planning to stay for forty-five days.",ph:"áim pláning tu stêi for fórti fáiv dêiz"},
       {pt:"Vou ficar três meses.",en:"I'm planning to stay for three months.",ph:"áim pláning tu stêi for thrí mánths"},
-      {pt:"Quinze dias, mas posso estender se precisar.",en:"Fifteen days, but I may extend if needed.",ph:"fiftíin dêiz, bat ái mêi iksténd if níidid"},
       {pt:"Quarenta e cinco dias para visitar minha família.",en:"Forty-five days to visit my family.",ph:"fórti fáiv dêiz tu vízit mái féimili"},
       {pt:"Três meses para ficar com meus filhos.",en:"Three months to stay with my children.",ph:"thrí mánths tu stêi with mái tchíldren"},
       {pt:"Em torno de um mês e meio.",en:"Around a month and a half.",ph:"aráund a mánth and a haf"},
-      {pt:"Duas semanas, depois vejo se fico mais.",en:"Two weeks, then I'll see if I stay longer.",ph:"tuu uíiks, den áil síi if ái stêi lónger"},
-      {pt:"Ainda não sei ao certo, entre um e três meses.",en:"I'm not sure yet, between one and three months.",ph:"áim nót shúr iét, bitwíin uán and thrí mánths"},
       {pt:"Três meses é o planejado, mas depende da família.",en:"Three months is the plan, depending on family.",ph:"thrí mánths iz dê plán, dipénding on féimili"},
     ]},
     {q:"Do you have an address in the UK?",pt:"Você tem um endereço no Reino Unido?",answers:[
+      {pt:"Sim, o endereço da minha família está aqui.",en:"Yes, my family's address is here.",ph:"iés, mái féimiliz édrês iz hír"},
+      {pt:"Vamos ficar com minha família em Londres.",en:"We're staying with my family in London.",ph:"uír stêin with mái féimili in lándon"},
+      {pt:"Sim, minha família tem casa aqui. Aqui está o endereço.",en:"Yes, my family has a home here. Here is the address.",ph:"iés, mái féimili haz a hóum hír. hír iz di édrês"},
+      {pt:"Sim, minha família tem residência aqui.",en:"Yes, my family has a residence here.",ph:"iés, mái féimili haz a rézidons hír"},
+      {pt:"Aqui está o endereço da casa da minha família.",en:"Here is my family's home address.",ph:"hír iz mái féimiliz hóum édrês"},
       {pt:"Sim, vou ficar na casa dos meus filhos.",en:"Yes, I'll be staying at my children's home.",ph:"iés, áil bi stêin at mái tchíldronz hóum"},
       {pt:"Sim, vou ficar com meus primos.",en:"Yes, I'll be staying with my cousins.",ph:"iés, áil bi stêin with mái cázins"},
-      {pt:"Sim, minha família tem casa aqui. Aqui está o endereço.",en:"Yes, my family has a home here. Here is the address.",ph:"iés, mái féimili haz a hóum hír. hír iz di édrês"},
       {pt:"Vou ficar na casa do meu filho, aqui está o endereço.",en:"I'll stay at my son's place, here is the address.",ph:"áil stêi at mái sánz plêis, hír iz di édrês"},
-      {pt:"Meus parentes têm um restaurante e moram aqui em Londres.",en:"My relatives own a restaurant and live here in London.",ph:"mái rélotivs óun a réstront and liv hír in lándon"},
       {pt:"Vou ficar na casa da minha prima.",en:"I'll be staying at my cousin's house.",ph:"áil bi stêin at mái cázinz háus"},
       {pt:"Minha filha mora em Londres há anos.",en:"My daughter has lived in London for years.",ph:"mái dóter haz livd in lándon for íers"},
-      {pt:"Sim, minha família tem residência aqui.",en:"Yes, my family has a residence here.",ph:"iés, mái féimili haz a rézidons hír"},
       {pt:"Vou ficar com meus parentes que são residentes britânicos.",en:"I'll stay with my relatives who are British residents.",ph:"áil stêi with mái rélotivs huu ar brítish rézidents"},
-      {pt:"Aqui está o endereço da casa da minha família.",en:"Here is my family's home address.",ph:"hír iz mái féimiliz hóum édrês"},
     ]},
     {q:"Do you have a return ticket?",pt:"Você tem passagem de volta?",answers:[
+      {pt:"Sim, aqui está. Voltamos em quinze dias.",en:"Yes, here it is. We fly back in fifteen days.",ph:"iés, hír it iz. uí flái bék in fiftíin dêiz"},
+      {pt:"Sim, as duas passagens de volta estão aqui.",en:"Yes, both return tickets are here.",ph:"iés, bôuth ritérn tíkets ar hír"},
       {pt:"Sim, minha volta é em quinze dias.",en:"Yes, I return in fifteen days.",ph:"iés, ái ritérn in fiftíin dêiz"},
-      {pt:"Sim, minha passagem de volta é em quarenta e cinco dias.",en:"Yes, my return ticket is in forty-five days.",ph:"iés, mái ritérn tíket iz in fórti fáiv dêiz"},
-      {pt:"Sim, volto em três meses.",en:"Yes, I return in three months.",ph:"iés, ái ritérn in thrí mánths"},
       {pt:"Sim, aqui está no meu celular.",en:"Yes, it's here on my phone.",ph:"iés, its hír on mái fóun"},
       {pt:"Sim, tenho passagem de volta confirmada.",en:"Yes, I have a confirmed return ticket.",ph:"iés, ái háv a konférmd ritérn tíket"},
       {pt:"Sim, é só uma visita à família.",en:"Yes, it's just a family visit.",ph:"iés, its djást a féimili vízit"},
       {pt:"Sim, aqui está o comprovante.",en:"Yes, here is the confirmation.",ph:"iés, hír iz dê konfermêishon"},
-      {pt:"Sim, volto em quarenta e cinco dias para o Brasil.",en:"Yes, I return to Brazil in forty-five days.",ph:"iés, ái ritérn tu brozíl in fórti fáiv dêiz"},
       {pt:"Sim, é uma visita temporária.",en:"Yes, it's a temporary visit.",ph:"iés, its a témpóreri vízit"},
       {pt:"Sim, tenho passagem de ida e volta.",en:"Yes, I have a return ticket.",ph:"iés, ái háv a ritérn tíket"},
+      {pt:"Sim, minha passagem de volta é em quarenta e cinco dias.",en:"Yes, my return ticket is in forty-five days.",ph:"iés, mái ritérn tíket iz in fórti fáiv dêiz"},
+      {pt:"Sim, volto em três meses.",en:"Yes, I return in three months.",ph:"iés, ái ritérn in thrí mánths"},
+      {pt:"Sim, volto em quarenta e cinco dias para o Brasil.",en:"Yes, I return to Brazil in forty-five days.",ph:"iés, ái ritérn tu brozíl in fórti fáiv dêiz"},
     ]},
     {q:"Can I see your passport and visa, please?",pt:"Posso ver seu passaporte e visto?",answers:[
+      {pt:"Aqui está meu passaporte. Tenho uma ETA aprovada.",en:"Here is my passport. I have an approved ETA.",ph:"hír iz mái pásport. ái háv an aprúuvd í tí êi"},
+      {pt:"Não tenho visto. Tenho uma ETA.",en:"I don't have a visa. I have an ETA.",ph:"ái dôunt háv a víza. ái háv an í tí êi"},
       {pt:"Claro, aqui está.",en:"Of course, here you go.",ph:"ov córs, hír yu góu"},
       {pt:"Sim, um momento.",en:"Yes, just a moment.",ph:"iés, djást a móument"},
-      {pt:"Aqui está meu passaporte e visto.",en:"Here are my passport and visa.",ph:"hír ar mái pásport and víiza"},
       {pt:"Com certeza, pode verificar.",en:"Certainly, please go ahead.",ph:"sértenli, plíiz góu ahéd"},
       {pt:"Aqui, fique à vontade.",en:"Here, feel free to check.",ph:"hír, fíil frí tu tchék"},
-      {pt:"Meu visto está dentro do passaporte.",en:"My visa is inside the passport.",ph:"mái víiza iz insáid dê pásport"},
       {pt:"Sim, aqui estão todos os documentos.",en:"Yes, here is all my documentation.",ph:"iés, hír iz ól mái dokiumentêishon"},
       {pt:"Um segundo, está na minha mochila.",en:"One second, it's in my bag.",ph:"uán sékond, its in mái bég"},
       {pt:"Aqui está, pode verificar.",en:"Here it is, please check.",ph:"hír it iz, plíiz tchék"},
       {pt:"Aqui está meu passaporte brasileiro.",en:"Here is my Brazilian passport.",ph:"hír iz mái brozílion pásport"},
+      {pt:"Aqui está meu passaporte e visto.",en:"Here are my passport and visa.",ph:"hír ar mái pásport and víiza"},
+      {pt:"Meu visto está dentro do passaporte.",en:"My visa is inside the passport.",ph:"mái víiza iz insáid dê pásport"},
     ]},
     {q:"Do you have proof of funds?",pt:"Você tem comprovante de recursos financeiros?",answers:[
+      {pt:"Sim, temos dinheiro e cartão de crédito.",en:"Yes, we have cash and a credit card.",ph:"iés, uí háv kásh and a krédit kard"},
       {pt:"Sim, tenho dinheiro em espécie e cartão de crédito.",en:"Yes, I have cash and a credit card.",ph:"iés, ái háv késh and a krédit kard"},
       {pt:"Trago dinheiro vivo para os gastos aqui.",en:"I'm bringing cash for my expenses here.",ph:"áim bríinging késh for mái ikspénsiz hír"},
       {pt:"Tenho cartão de crédito internacional.",en:"I have an international credit card.",ph:"ái háv an internaeshonol krédit kard"},
@@ -806,11 +813,12 @@ const SCENARIOS = {
       {pt:"Trago o necessário para passeios e compras.",en:"I'm bringing enough for sightseeing and shopping.",ph:"áim bríinging ináf for sáitsiing and shóping"},
     ]},
     {q:"Who are you travelling with?",pt:"Com quem você está viajando?",answers:[
+      {pt:"Com minha esposa.",en:"With my wife.",ph:"with mái uáif"},
+      {pt:"Somos dois, eu e minha esposa.",en:"There are two of us, my wife and I.",ph:"dér ar tuu ov ás, mái uáif and ái"},
+      {pt:"Estou com minha esposa.",en:"I'm travelling with my wife.",ph:"áim tráveling with mái uáif"},
       {pt:"Estou viajando sozinho.",en:"I'm travelling alone.",ph:"áim tráveling alóun"},
-      {pt:"Estou viajando sozinha.",en:"I'm travelling alone.",ph:"áim tráveling alóun"},
       {pt:"Estou com meu cônjuge.",en:"I'm travelling with my spouse.",ph:"áim tráveling with mái spáuz"},
       {pt:"Estou com meu marido.",en:"I'm travelling with my husband.",ph:"áim tráveling with mái házbend"},
-      {pt:"Estou com minha esposa.",en:"I'm travelling with my wife.",ph:"áim tráveling with mái uáif"},
       {pt:"Viajei sozinho para visitar minha família aqui.",en:"I travelled alone to visit my family here.",ph:"ái tráveld alóun tu vízit mái féimili hír"},
       {pt:"Meus filhos moram aqui, estou chegando para visitá-los.",en:"My children live here, I'm arriving to visit them.",ph:"mái tchíldren liv hír, áim arráiving tu vízit dem"},
       {pt:"Meus primos vão me buscar no aeroporto.",en:"My cousins are picking me up at the airport.",ph:"mái cázins ar píking mi áp at di érport"},
@@ -818,6 +826,7 @@ const SCENARIOS = {
       {pt:"Apenas eu, minha família está me esperando.",en:"Just me, my family is waiting for me.",ph:"djást mi, mái féimili iz uêiting for mi"},
     ]},
     {q:"Have you visited the UK before?",pt:"Você já visitou o Reino Unido antes?",answers:[
+      {pt:"Sim, duas vezes. Esta é minha terceira visita.",en:"Yes, twice. This is my third visit.",ph:"iés, tuáis. dis iz mái thérd vízit"},
       {pt:"Não, é minha primeira vez.",en:"No, this is my first time.",ph:"nóu, dis iz mái férst táim"},
       {pt:"Sim, já vim aqui diversas vezes em anos anteriores.",en:"Yes, I've visited several times over the years.",ph:"iés, áiv vízitid séveral táimz óuver dê íers"},
       {pt:"Sim, venho regularmente visitar minha família.",en:"Yes, I come regularly to visit my family.",ph:"iés, ái kám réguiularli tu vízit mái féimili"},
@@ -827,35 +836,122 @@ const SCENARIOS = {
       {pt:"Sim, venho todo ano visitar a família.",en:"Yes, I come every year to visit family.",ph:"iés, ái kám évri íer tu vízit féimili"},
       {pt:"Não, mas minha família me contou muito sobre Londres.",en:"No, but my family has told me a lot about London.",ph:"nóu, bat mái féimili haz tóuld mi a lót abáut lándon"},
       {pt:"Sim, já estive aqui no ano passado.",en:"Yes, I was here last year.",ph:"iés, ái uóz hír last íer"},
-      {pt:"Sim, já visitei várias vezes ao longo dos anos.",en:"Yes, I've visited several times over the years.",ph:"iés, áiv vízitid séveral táimz óuver dê íers"},
     ]},
     {q:"Where will you be staying?",pt:"Onde você vai ficar hospedado?",answers:[
+      {pt:"Na casa da minha família. Aqui está o endereço.",en:"At my family's home. Here is the address.",ph:"at mái féimiliz hóum. hír iz di édrês"},
+      {pt:"Com minha família. Eles têm casa aqui.",en:"With my family. They have a home here.",ph:"with mái féimili. dêi háv a hóum hír"},
+      {pt:"Em casa de familiar. Aqui está o endereço.",en:"At a family member's home. Here is the address.",ph:"at a féimili mémberz hóum. hír iz di édrês"},
       {pt:"Na casa dos meus filhos aqui em Londres.",en:"At my children's home here in London.",ph:"at mái tchíldronz hóum hír in lándon"},
       {pt:"Na casa dos meus primos.",en:"At my cousins' place.",ph:"at mái cázinz plêis"},
-      {pt:"Com minha família. Eles têm casa aqui.",en:"With my family. They have a home here.",ph:"with mái féimili. dêi háv a hóum hír"},
       {pt:"Meus filhos são donos de um restaurante e têm casa próxima.",en:"My children own a restaurant and have a home nearby.",ph:"mái tchíldren óun a réstront and háv a hóum níerbái"},
       {pt:"Na casa da minha família que mora aqui há anos.",en:"At my family's home, they've lived here for years.",ph:"at mái féimiliz hóum, dêiv livd hír for íers"},
       {pt:"Vou ficar com meus parentes residentes aqui.",en:"I'll stay with my relatives who are residents here.",ph:"áil stêi with mái rélotivs huu ar rézidents hír"},
       {pt:"Com minha prima que mora em Londres.",en:"With my cousin who lives in London.",ph:"with mái cázin huu livz in lándon"},
-      {pt:"Em casa de familiar. Aqui está o endereço.",en:"At a family member's home. Here is the address.",ph:"at a féimili mémberz hóum. hír iz di édrês"},
       {pt:"Com meu filho que é residente britânico.",en:"With my son who is a British resident.",ph:"with mái sán huu iz a brítish rézident"},
       {pt:"Minha família tem propriedade aqui, vou ficar com eles.",en:"My family owns property here, I'll stay with them.",ph:"mái féimili óunz próperty hír, áil stêi with dem"},
     ]},
     {q:"Do you have any goods to declare?",pt:"Você tem algo a declarar?",answers:[
+      {pt:"Não, só roupas e presentes.",en:"No, just clothes and gifts.",ph:"nóu, djást klôuz and guífts"},
+      {pt:"Não trouxemos carne nem queijo.",en:"We haven't brought any meat or cheese.",ph:"uí hávent brót éni míit or tchíiz"},
       {pt:"Não, não tenho nada a declarar.",en:"No, I have nothing to declare.",ph:"nóu, ái háv náthing tu diklér"},
       {pt:"Tenho presentes para minha família.",en:"I have gifts for my family.",ph:"ái háv guifts for mái féimili"},
       {pt:"Só tenho itens pessoais e presentes.",en:"I only have personal items and gifts.",ph:"ái óunli háv pérsonol áitems and guifts"},
       {pt:"Não tenho nada acima dos limites permitidos.",en:"I have nothing above the permitted limits.",ph:"ái háv náthing abáv dê permitid límits"},
-      {pt:"Tenho alguns alimentos brasileiros para minha família.",en:"I have some Brazilian food items for my family.",ph:"ái háv sam brozílion fuud áitems for mái féimili"},
       {pt:"Só bagagem pessoal e lembranças do Brasil.",en:"Just personal luggage and souvenirs from Brazil.",ph:"djást pérsonol lágidj and súuvenirs from brozíl"},
       {pt:"Tenho dinheiro em espécie, mas dentro do limite.",en:"I have cash, but within the limit.",ph:"ái háv késh, bat uithin dê límit"},
       {pt:"Não, só roupas e itens pessoais.",en:"No, just clothes and personal items.",ph:"nóu, djást klóudz and pérsonol áitems"},
       {pt:"Sim, tenho presentes e lembranças do Brasil.",en:"Yes, I have gifts and souvenirs from Brazil.",ph:"iés, ái háv guifts and súuvenirs from brozíl"},
       {pt:"Não tenho nada além de bagagem normal.",en:"I have nothing beyond normal baggage.",ph:"ái háv náthing biónd nórmal légidj"},
     ]},
+    {q:"Who do you know in the UK?",pt:"Quem você conhece no Reino Unido?",answers:[
+      {pt:"Meus irmãos moram em Londres.",en:"My brothers live in London.",ph:"mái brâders liv in lándon"},
+      {pt:"Minha família mora aqui.",en:"My family lives here.",ph:"mái féimili livz hír"},
+      {pt:"Meu irmão vai nos buscar no aeroporto.",en:"My brother is picking us up at the airport.",ph:"mái brâder iz píking ás âp at di érport"},
+      {pt:"Posso te dar o telefone dele.",en:"I can give you his phone number.",ph:"ái kan guív iuu hiz fôun nâmber"},
+    ]},
+    {q:"What do your brothers do for a living?",pt:"Com o que seus irmãos trabalham?",answers:[
+      {pt:"Eles são donos de um açougue e de um restaurante.",en:"They own a butcher's shop and a restaurant.",ph:"dêi ôun a bútcherz shóp and a réstront"},
+      {pt:"Eles têm o próprio negócio.",en:"They have their own business.",ph:"dêi háv dér ôun bíznes"},
+      {pt:"Eles moram e trabalham aqui há anos.",en:"They have lived and worked here for years.",ph:"dêi háv livd and uârkt hír for íirz"},
+    ]},
+    {q:"Will you be working during your visit?",pt:"Você vai trabalhar durante a visita?",answers:[
+      {pt:"Não, estamos só de férias.",en:"No, we're only here on holiday.",ph:"nóu, uír ôunli hír on hólidei"},
+      {pt:"Não, não vou trabalhar aqui.",en:"No, I won't be working here.",ph:"nóu, ái uôunt bi uârking hír"},
+      {pt:"Não, meu trabalho é no Brasil.",en:"No, my job is in Brazil.",ph:"nóu, mái djób iz in brazíl"},
+    ]},
+    {q:"What do you do in Brazil?",pt:"O que você faz no Brasil?",answers:[
+      {pt:"Trabalho em uma empresa de educação.",en:"I work for an education company.",ph:"ái uârk for an ediukêishon kâmpani"},
+      {pt:"Trabalho na área financeira.",en:"I work in finance.",ph:"ái uârk in fáinans"},
+      {pt:"Estou de férias do trabalho.",en:"I'm on leave from my job.",ph:"áim on líiv from mái djób"},
+      {pt:"Volto ao trabalho depois da viagem.",en:"I go back to work after this trip.",ph:"ái gôu bék tu uârk áfter dis trip"},
+    ]},
+    {q:"What are your plans while you are here?",pt:"Quais são os planos de vocês aqui?",answers:[
+      {pt:"Passar tempo com a família e passear.",en:"Family time and some sightseeing.",ph:"féimili táim and sâm sáitsíing"},
+      {pt:"Queremos conhecer museus e parques.",en:"We'd like to visit museums and parks.",ph:"uíd láik tu vízit miuzíamz and parks"},
+      {pt:"Vamos ficar em Londres o tempo todo.",en:"We're staying in London the whole time.",ph:"uír stêin in lándon dê hôul táim"},
+      {pt:"Não temos nada marcado ainda, só a família.",en:"Nothing booked yet, just family plans.",ph:"nâthing bukt iét, djást féimili plánz"},
+    ]},
   ]},
-
-  daily:{label:'Dia a dia / Compras',icon:'🛒',color:'#1a56a0',questions:[
+  bags:{label:"Malas e Voo",icon:"🧳",color:'#f59e0b',questions:[
+    {q:"Can I help you with your luggage?",pt:"Posso ajudar com a sua bagagem?",answers:[
+      {pt:"Minha mala não chegou.",en:"My suitcase hasn't arrived.",ph:"mái súutkêis házent aráivd"},
+      {pt:"Uma das nossas malas está faltando.",en:"One of our bags is missing.",ph:"uán ov áuer bégz iz míssing"},
+      {pt:"Minha mala chegou danificada.",en:"My suitcase is damaged.",ph:"mái súutkêis iz démidjd"},
+      {pt:"Onde fica o balcão de bagagem extraviada?",en:"Where is the lost luggage desk?",ph:"uér iz dê lóst lâguidj désk"},
+    ]},
+    {q:"What does your suitcase look like?",pt:"Como é a sua mala?",answers:[
+      {pt:"É grande e preta, com rodinhas.",en:"It's large and black, with wheels.",ph:"its lárdj and blék, with uíilz"},
+      {pt:"É média e azul.",en:"It's medium-sized and blue.",ph:"its mídium sáizd and bluu"},
+      {pt:"Tem uma etiqueta com meu nome.",en:"It has a tag with my name.",ph:"it haz a tég with mái nêim"},
+      {pt:"Tenho uma foto dela no celular.",en:"I have a photo of it on my phone.",ph:"ái háv a fôutou ov it on mái fôun"},
+    ]},
+    {q:"Do you have your baggage receipt?",pt:"Você tem o comprovante da bagagem?",answers:[
+      {pt:"Sim, aqui está a etiqueta da bagagem.",en:"Yes, here is my baggage tag.",ph:"iés, hír iz mái béguidj tég"},
+      {pt:"Está colada no cartão de embarque.",en:"It's on my boarding pass.",ph:"its on mái bórding pás"},
+      {pt:"Não encontro. Pode procurar pelo meu nome?",en:"I can't find it. Can you search by name?",ph:"ái kant fáind it. kan iuu sértch bái nêim"},
+    ]},
+    {q:"Where should we deliver your bag?",pt:"Onde devemos entregar a sua mala?",answers:[
+      {pt:"Neste endereço, por favor.",en:"To this address, please.",ph:"tu dis édrês, plíiz"},
+      {pt:"Quando ela deve chegar?",en:"When should it arrive?",ph:"uén shud it aráiv"},
+      {pt:"Pode me dar o número do protocolo?",en:"Can I have the reference number?",ph:"kan ái háv dê réferens nâmber"},
+      {pt:"Preciso comprar roupas. Vocês reembolsam?",en:"I need to buy clothes. Will you refund me?",ph:"ái níid tu bái klôuz. uíl iuu rifând mi"},
+    ]},
+    {q:"How many bags are you checking in?",pt:"Quantas malas você vai despachar?",answers:[
+      {pt:"Duas malas, por favor.",en:"Two bags, please.",ph:"tuu bégz, plíiz"},
+      {pt:"Só uma, e esta é bagagem de mão.",en:"Just one, and this is hand luggage.",ph:"djást uán, and dis iz hénd lâguidj"},
+      {pt:"A mala vai direto até o Brasil?",en:"Does it go all the way to Brazil?",ph:"daz it gôu ól dê uêi tu brazíl"},
+      {pt:"Pode verificar o peso, por favor?",en:"Could you check the weight, please?",ph:"kud iuu tchék dê uêit, plíiz"},
+    ]},
+    {q:"Your bag is overweight.",pt:"Sua mala está acima do peso.",answers:[
+      {pt:"Posso tirar algumas coisas?",en:"Can I take some things out?",ph:"kan ái têik sâm thíngz áut"},
+      {pt:"Quanto custa o excesso?",en:"How much is the extra charge?",ph:"háu mâtch iz di ékstra tchárdj"},
+      {pt:"Posso passar o peso para a outra mala?",en:"Can I move some to the other bag?",ph:"kan ái múuv sâm tu di áder bég"},
+    ]},
+    {q:"Did you pack this bag yourself?",pt:"Foi você que fez esta mala?",answers:[
+      {pt:"Sim, eu mesmo fiz.",en:"Yes, I packed it myself.",ph:"iés, ái pékt it maissélf"},
+      {pt:"Sim, minha esposa e eu fizemos.",en:"Yes, my wife and I packed it.",ph:"iés, mái uáif and ái pékt it"},
+      {pt:"Não carrego nada para outra pessoa.",en:"I'm not carrying anything for anyone else.",ph:"áim nót kéri-ing énithing for éniuan éls"},
+    ]},
+    {q:"Any liquids or electronics in your bag?",pt:"Há líquidos ou eletrônicos na sua bolsa?",answers:[
+      {pt:"Sim, um notebook e um celular.",en:"Yes, a laptop and a phone.",ph:"iés, a lép-top and a fôun"},
+      {pt:"Os líquidos estão neste saquinho.",en:"The liquids are in this bag.",ph:"dê líkuidz ar in dis bég"},
+      {pt:"Preciso tirar os sapatos?",en:"Do I need to take my shoes off?",ph:"du ái níid tu têik mái shuuz óf"},
+      {pt:"Não, nada disso.",en:"No, nothing like that.",ph:"nóu, nâthing láik dét"},
+    ]},
+    {q:"Do you have a connecting flight?",pt:"Você tem voo de conexão?",answers:[
+      {pt:"Sim. Qual é o portão?",en:"Yes. Which gate is it?",ph:"iés. uítch guêit iz it"},
+      {pt:"Minha conexão é em uma hora.",en:"My connection is in one hour.",ph:"mái konékshon iz in uán áuer"},
+      {pt:"Perdi meu voo de conexão.",en:"I missed my connecting flight.",ph:"ái míst mái konékting fláit"},
+      {pt:"Não, Londres é meu destino final.",en:"No, London is my final destination.",ph:"nóu, lándon iz mái fáinal destinêishon"},
+    ]},
+    {q:"I'm afraid your flight has been delayed.",pt:"Infelizmente seu voo está atrasado.",answers:[
+      {pt:"Qual é o novo horário?",en:"What is the new departure time?",ph:"uót iz dê niú dipártcher táim"},
+      {pt:"Vou perder minha conexão?",en:"Will I miss my connection?",ph:"uíl ái mís mái konékshon"},
+      {pt:"Vocês oferecem refeição ou hotel?",en:"Do you provide meals or a hotel?",ph:"du iuu prováid míilz or a hôutél"},
+      {pt:"Pode nos colocar em outro voo?",en:"Can you put us on another flight?",ph:"kan iuu put ás on anáder fláit"},
+    ]},
+  ]},
+  daily:{label:"Dia a dia / Compras",icon:"🛒",color:'#1a56a0',questions:[
     {q:"Do you have a loyalty card?",pt:"Você tem cartão fidelidade?",answers:[
       {pt:"Não, não tenho.",en:"No, I don't.",ph:"nóu, ái dóunt"},
       {pt:"Sim, aqui está.",en:"Yes, here it is.",ph:"iés, hír it iz"},
@@ -976,255 +1072,42 @@ const SCENARIOS = {
       {pt:"Ok, vou digitar o PIN.",en:"Okay, I'll enter my PIN.",ph:"okêi, áil énter mái pin"},
       {pt:"Prefiro pagar em dinheiro então.",en:"I'll pay in cash instead.",ph:"áil pêi in késh instéd"},
     ]},
-  ]},
-
-  health:{label:'Saúde / Hospital',icon:'🏥',color:'#c8102e',questions:[
-    {q:"What seems to be the problem?",pt:"Qual parece ser o problema?",answers:[
-      {pt:"Estou com forte dor de cabeça e febre.",en:"I have a strong headache and fever.",ph:"ái háv a stróng hédêik and fíiver"},
-      {pt:"Estou me sentindo muito mal.",en:"I'm feeling very unwell.",ph:"áim fíiling véri anuél"},
-      {pt:"Torci meu tornozelo.",en:"I've twisted my ankle.",ph:"áiv tuístid mái énkol"},
-      {pt:"Estou com muita tosse há dias.",en:"I've had a bad cough for days.",ph:"áiv hád a béd kof for dêiz"},
-      {pt:"Sinto dor no peito.",en:"I have chest pain.",ph:"ái háv tchést pêin"},
-      {pt:"Cortei minha mão e precisa de pontos.",en:"I've cut my hand and it needs stitches.",ph:"áiv kát mái hend and it níidz stítchez"},
-      {pt:"Estou com dor de ouvido intensa.",en:"I have a severe earache.",ph:"ái háv a sivíer íerêik"},
-      {pt:"Estou com reação alérgica.",en:"I'm having an allergic reaction.",ph:"áim héving an alérdjik riákshon"},
-      {pt:"Machuquei meu joelho.",en:"I've hurt my knee.",ph:"áiv hért mái níi"},
-      {pt:"Estou com muita tontura.",en:"I'm feeling very dizzy.",ph:"áim fíiling véri dízi"},
+    {q:"What size are you looking for?",pt:"Que tamanho você procura?",answers:[
+      {pt:"Médio, por favor.",en:"Medium, please.",ph:"mídium, plíiz"},
+      {pt:"Tem um tamanho maior?",en:"Do you have a bigger size?",ph:"du iuu háv a bíguer sáiz"},
+      {pt:"Tem um tamanho menor?",en:"Do you have a smaller size?",ph:"du iuu háv a smóler sáiz"},
+      {pt:"Não sei meu tamanho britânico.",en:"I don't know my UK size.",ph:"ái dôunt nôu mái iú kêi sáiz"},
     ]},
-    {q:"Are you registered with a GP?",pt:"Você está cadastrado em um clínico geral?",answers:[
-      {pt:"Não, sou turista e estou visitando minha família.",en:"No, I'm a tourist visiting my family.",ph:"nóu, áim a túrist víziting mái féimili"},
-      {pt:"Não, estou hospedado na casa dos meus filhos.",en:"No, I'm staying at my children's home.",ph:"nóu, áim stêing at mái tchíldronz hóum"},
-      {pt:"Não, como faço para me registrar temporariamente?",en:"No, how do I register temporarily?",ph:"nóu, háu du ái rédjister témpórerili?"},
-      {pt:"Não tenho médico aqui, sou visitante.",en:"I don't have a GP here, I'm a visitor.",ph:"ái dóunt háv a djíi píi hír, áim a vízitor"},
-      {pt:"Não, vim direto para a emergência.",en:"No, I came straight to A&E.",ph:"nóu, ái kêim strêit tu êi end íi"},
-      {pt:"Não, minha família pode me ajudar a me registrar?",en:"No, can my family help me register?",ph:"nóu, kán mái féimili hélp mi rédjister?"},
-      {pt:"Não, estou aqui de visita.",en:"No, I'm here on a visit.",ph:"nóu, áim hír on a vízit"},
-      {pt:"Não sei o que é GP.",en:"I'm not sure what a GP is.",ph:"áim nót shúr uót a djíi píi iz"},
-      {pt:"Não, sou brasileiro de visita.",en:"No, I'm a Brazilian visitor.",ph:"nóu, áim a brozílion vízitor"},
-      {pt:"Não, estou aqui há poucos dias.",en:"No, I've only been here a few days.",ph:"nóu, áiv óunli biin hír a fiú dêiz"},
+    {q:"Would you like to try it on?",pt:"Quer experimentar?",answers:[
+      {pt:"Sim, onde fica o provador?",en:"Yes, where is the fitting room?",ph:"iés, uér iz dê fíting rúum"},
+      {pt:"Posso levar três peças?",en:"Can I take three items in?",ph:"kan ái têik thrí áitemz in"},
+      {pt:"Não precisa, vou levar.",en:"No need, I'll take it.",ph:"nóu níid, áil têik it"},
     ]},
-    {q:"Do you have any allergies?",pt:"Você tem alguma alergia?",answers:[
-      {pt:"Não tenho alergias conhecidas.",en:"I have no known allergies.",ph:"ái háv nóu nóun alérdjiz"},
-      {pt:"Sou alérgico à penicilina.",en:"I'm allergic to penicillin.",ph:"áim alérdjik tu penisílin"},
-      {pt:"Tenho alergia a frutos do mar.",en:"I'm allergic to seafood.",ph:"áim alérdjik tu síifuud"},
-      {pt:"Sou alérgico a amendoim.",en:"I'm allergic to peanuts.",ph:"áim alérdjik tu píinats"},
-      {pt:"Tenho alergia a látex.",en:"I'm allergic to latex.",ph:"áim alérdjik tu lêiteks"},
-      {pt:"Sou intolerante à lactose.",en:"I'm lactose intolerant.",ph:"áim láktous intólerent"},
-      {pt:"Tenho alergia a alguns antibióticos.",en:"I'm allergic to some antibiotics.",ph:"áim alérdjik tu sam entibaiótics"},
-      {pt:"Tenho alergia a aspirina.",en:"I'm allergic to aspirin.",ph:"áim alérdjik tu áspirin"},
-      {pt:"Sou alérgico a picadas de abelha.",en:"I'm allergic to bee stings.",ph:"áim alérdjik tu bíi stings"},
-      {pt:"Tenho alergia sazonal.",en:"I have seasonal allergies.",ph:"ái háv síizonol alérdjiz"},
+    {q:"How does it fit?",pt:"Ficou bom?",answers:[
+      {pt:"Ficou perfeito.",en:"It fits perfectly.",ph:"it fits pérfektli"},
+      {pt:"Está apertado.",en:"It's too tight.",ph:"its tuu táit"},
+      {pt:"Está grande demais.",en:"It's too big.",ph:"its tuu big"},
+      {pt:"Tem em outra cor?",en:"Do you have it in another colour?",ph:"du iuu háv it in anáder kâler"},
     ]},
-    {q:"Are you currently taking any medication?",pt:"Está tomando algum medicamento?",answers:[
-      {pt:"Sim, tomo remédio para pressão alta.",en:"Yes, I take medication for high blood pressure.",ph:"iés, ái têik medikêishon for hái blád présher"},
-      {pt:"Não, não tomo nenhum medicamento.",en:"No, I'm not taking any medication.",ph:"nóu, áim nót têiking éni medikêishon"},
-      {pt:"Tomo antidepressivos.",en:"I take antidepressants.",ph:"ái têik antidiprésonts"},
-      {pt:"Uso insulina para diabetes.",en:"I use insulin for diabetes.",ph:"ái iúuz ínsulin for daiabíitis"},
-      {pt:"Tomo remédio para tireoide.",en:"I take thyroid medication.",ph:"ái têik tháiroid medikêishon"},
-      {pt:"Uso inalador para asma.",en:"I use an inhaler for asthma.",ph:"ái iúuz an inhêiler for ázma"},
-      {pt:"Tomo vitaminas diariamente.",en:"I take vitamins daily.",ph:"ái têik váitaminz dêili"},
-      {pt:"Sim, aqui está a lista de medicamentos.",en:"Yes, here is my list of medications.",ph:"iés, hír iz mái list ov medikêishons"},
-      {pt:"Tomo remédio para colesterol.",en:"I take cholesterol medication.",ph:"ái têik koléstorol medikêishon"},
-      {pt:"Tomo remédio para o coração.",en:"I take heart medication.",ph:"ái têik hart medikêishon"},
+    {q:"Is there a problem with the item?",pt:"Há algum problema com o produto?",answers:[
+      {pt:"Quero trocar, por favor.",en:"I'd like to exchange it, please.",ph:"áid láik tu ikstchêindj it, plíiz"},
+      {pt:"Quero devolver. Aqui está a nota.",en:"I'd like to return it. Here is the receipt.",ph:"áid láik tu ritérn it. hír iz dê rissíit"},
+      {pt:"Não está funcionando.",en:"It doesn't work.",ph:"it dázent uârk"},
+      {pt:"Até quando posso trocar?",en:"How long do I have to return it?",ph:"háu lóng du ái háv tu ritérn it"},
     ]},
-    {q:"Can you rate your pain from one to ten?",pt:"Pode classificar sua dor de um a dez?",answers:[
-      {pt:"É uns sete, bastante forte.",en:"About a seven, it's quite strong.",ph:"abáut a séven, its kuáit stróng"},
-      {pt:"É um dez, insuportável.",en:"It's a ten, unbearable.",ph:"its a tén, anbérabol"},
-      {pt:"É uns cinco, moderado.",en:"About a five, moderate.",ph:"abáut a fáiv, móderet"},
-      {pt:"É uns três, tolerável.",en:"About a three, manageable.",ph:"abáut a thrí, ménedjiabol"},
-      {pt:"É uns oito, muito forte.",en:"About an eight, very strong.",ph:"abáut an êit, véri stróng"},
-      {pt:"É um dois, leve.",en:"About a two, quite mild.",ph:"abáut a tuu, kuáit máild"},
-      {pt:"Varia entre cinco e oito.",en:"It varies between five and eight.",ph:"it vériiz bitwíin fáiv and êit"},
-      {pt:"É uns seis, dói bastante.",en:"About a six, it's quite painful.",ph:"abáut a siks, its kuáit pêinful"},
-      {pt:"Está piorando, era três e agora é sete.",en:"It's getting worse, was three now it's seven.",ph:"its guéting uérs, uóz thrí náu its séven"},
-      {pt:"É uns quatro, consigo suportar.",en:"About a four, I can manage.",ph:"abáut a fór, ái kán méneodj"},
+    {q:"Is it a gift?",pt:"É para presente?",answers:[
+      {pt:"Sim, pode embrulhar?",en:"Yes, could you wrap it?",ph:"iés, kud iuu rép it"},
+      {pt:"Sim, pode incluir um cupom de troca?",en:"Yes, could I have a gift receipt?",ph:"iés, kud ái háv a guíft rissíit"},
+      {pt:"Não, é para mim.",en:"No, it's for me.",ph:"nóu, its for mi"},
     ]},
-    {q:"How long have you had these symptoms?",pt:"Há quanto tempo tem esses sintomas?",answers:[
-      {pt:"Desde ontem à noite.",en:"Since last night.",ph:"sins last náit"},
-      {pt:"Há três dias.",en:"For three days.",ph:"for thrí dêiz"},
-      {pt:"Começou há uma semana.",en:"It started about a week ago.",ph:"it stártid abáut a uíik agóu"},
-      {pt:"Começou hoje de manhã.",en:"It started this morning.",ph:"it stártid dis móorning"},
-      {pt:"Há dois dias mais ou menos.",en:"About two days.",ph:"abáut tuu dêiz"},
-      {pt:"Sinto isso há um mês.",en:"I've had this for a month.",ph:"áiv hád dis for a mánth"},
-      {pt:"Começou há algumas horas.",en:"It started a few hours ago.",ph:"it stártid a fiú áuers agóu"},
-      {pt:"Tenho esses sintomas há anos.",en:"I've had these symptoms for years.",ph:"áiv hád díiz símptons for íers"},
-      {pt:"Piorou muito nas últimas horas.",en:"It's gotten much worse in the last few hours.",ph:"its góton mátch uérs in dê last fiú áuers"},
-      {pt:"Não sei ao certo quando começou.",en:"I'm not sure exactly when it started.",ph:"áim nót shúr igzáktli uén it stártid"},
-    ]},
-    {q:"Do you have your NHS number?",pt:"Você tem seu número do NHS?",answers:[
-      {pt:"Não, sou turista visitando minha família.",en:"No, I'm a tourist visiting my family.",ph:"nóu, áim a túrist víziting mái féimili"},
-      {pt:"Não tenho, sou visitante do Brasil.",en:"I don't have one, I'm visiting from Brazil.",ph:"ái dóunt háv uán, áim víziting from brozíl"},
-      {pt:"Como posso obter atendimento sendo turista?",en:"How can I get treatment as a tourist?",ph:"háu kán ái guét tríitment az a túrist?"},
-      {pt:"Não, minha família pode me ajudar com isso?",en:"No, can my family help me with this?",ph:"nóu, kán mái féimili hélp mi with dis?"},
-      {pt:"Não, cheguei há poucos dias.",en:"No, I arrived just a few days ago.",ph:"nóu, ái arráivd djást a fiú dêiz agóu"},
-      {pt:"Não, tenho seguro viagem.",en:"No, I have travel insurance.",ph:"nóu, ái háv trável inshúrans"},
-      {pt:"Não, pode verificar como proceder?",en:"No, can you check how to proceed?",ph:"nóu, kán yu tchék háu tu prosíid?"},
-      {pt:"Não sei o que é isso, pode me explicar?",en:"I'm not sure what that is, can you explain?",ph:"áim nót shúr uót dat iz, kán yu iksplêin?"},
-      {pt:"Não, vim do Brasil esta semana.",en:"No, I came from Brazil this week.",ph:"nóu, ái kêim from brozíl dis uíik"},
-      {pt:"Não, sou visitante temporário.",en:"No, I'm a temporary visitor.",ph:"nóu, áim a témpóreri vízitor"},
-    ]},
-    {q:"Are you pregnant or could you be pregnant?",pt:"Você está ou pode estar grávida?",answers:[
-      {pt:"Não, não estou grávida.",en:"No, I am not pregnant.",ph:"nóu, ái am nót prégnent"},
-      {pt:"Sim, estou grávida de três meses.",en:"Yes, I'm three months pregnant.",ph:"iés, áim thrí mánths prégnent"},
-      {pt:"Não é possível, sou homem.",en:"No, I'm male.",ph:"nóu, áim mêil"},
-      {pt:"Não sei, pode ser.",en:"I'm not sure, possibly.",ph:"áim nót shúr, pósioli"},
-      {pt:"Não, fiz exame recentemente.",en:"No, I had a test recently.",ph:"nóu, ái hád a tést ríisontli"},
-      {pt:"Não, uso anticoncepcional.",en:"No, I'm on contraception.",ph:"nóu, áim on kontrasépshn"},
-      {pt:"Passei pela menopausa.",en:"I've been through menopause.",ph:"áiv biin thruu ménopóuz"},
-      {pt:"Não, não é possível.",en:"No, that's not possible.",ph:"nóu, dats nót pósibol"},
-      {pt:"Não, tenho certeza.",en:"No, I'm certain.",ph:"nóu, áim sérten"},
-      {pt:"Sim, estou no segundo trimestre.",en:"Yes, I'm in my second trimester.",ph:"iés, áim in mái sékond tráimester"},
-    ]},
-    {q:"Have you had this before?",pt:"Você já teve isso antes?",answers:[
-      {pt:"Não, é a primeira vez.",en:"No, this is the first time.",ph:"nóu, dis iz dê férst táim"},
-      {pt:"Sim, tenho isso com frequência.",en:"Yes, I get this quite often.",ph:"iés, ái guét dis kuáit ófen"},
-      {pt:"Sim, mas nunca tão forte.",en:"Yes, but never this severe.",ph:"iés, bat névər dis sivíir"},
-      {pt:"Não que eu me lembre.",en:"Not that I recall.",ph:"nót dat ái rikól"},
-      {pt:"Sim, acontece todo ano.",en:"Yes, it happens every year.",ph:"iés, it hépenz évri íer"},
-      {pt:"Tive algo parecido ano passado.",en:"I had something similar last year.",ph:"ái hád sámthing símiler last íer"},
-      {pt:"Sim, já fiz tratamento para isso.",en:"Yes, I've had treatment for this before.",ph:"iés, áiv hád tríitment for dis bifór"},
-      {pt:"Não, nunca.",en:"No, never.",ph:"nóu, névər"},
-      {pt:"Sim, mas resolveu sozinho antes.",en:"Yes, but it resolved on its own before.",ph:"iés, bat it rizólvd on its óun bifór"},
-      {pt:"Mais ou menos, mas diferente.",en:"Sort of, but it felt different.",ph:"sórt ov, bat it félt díferent"},
-    ]},
-    {q:"We'll need to take some blood tests.",pt:"Precisaremos fazer exames de sangue.",answers:[
-      {pt:"Tudo bem, pode fazer.",en:"Okay, that's fine.",ph:"okêi, dats fáin"},
-      {pt:"Quanto tempo demora o resultado?",en:"How long will the results take?",ph:"háu long uil dê rizálts têik?"},
-      {pt:"Tenho medo de agulha.",en:"I'm afraid of needles.",ph:"áim afréid ov níidolz"},
-      {pt:"Preciso estar em jejum?",en:"Do I need to fast?",ph:"du ái níid tu fást?"},
-      {pt:"Onde fazem a coleta?",en:"Where do I go for the blood test?",ph:"uér du ái góu for dê blád tést?"},
-      {pt:"Pode me dar as instruções por escrito?",en:"Can you give me the instructions in writing?",ph:"kán yu guív mi di instrákshons in ráiting?"},
-      {pt:"Ok, quando devo vir?",en:"Okay, when should I come in?",ph:"okêi, uén shud ái kám in?"},
-      {pt:"Posso fazer hoje mesmo?",en:"Can I do it today?",ph:"kán ái du it tudêi?"},
-      {pt:"Minha família pode me acompanhar?",en:"Can my family come with me?",ph:"kán mái féimili kám with mi?"},
-      {pt:"Ok, minha família me ajudará com isso.",en:"Okay, my family will help me with that.",ph:"okêi, mái féimili uil hélp mi with dat"},
+    {q:"Do you need a SIM card?",pt:"Você precisa de um chip?",answers:[
+      {pt:"Sim, com internet para duas semanas.",en:"Yes, with data for two weeks.",ph:"iés, with dêita for tuu uíiks"},
+      {pt:"Quanto custa o mais barato?",en:"How much is the cheapest one?",ph:"háu mâtch iz dê tchíipest uán"},
+      {pt:"Pode me ajudar a ativar?",en:"Can you help me activate it?",ph:"kan iuu hélp mi éktivêit it"},
+      {pt:"Não, só preciso da senha do Wi-Fi.",en:"No, I just need the Wi-Fi password.",ph:"nóu, ái djást níid dê uáifai pássuârd"},
     ]},
   ]},
-
-  transport:{label:'Transporte público',icon:'🚇',color:'#1a56a0',questions:[
-    {q:"Which line do you need?",pt:"Qual linha você precisa?",answers:[
-      {pt:"Preciso da linha Central.",en:"I need the Central line.",ph:"ái níid dê séntral láin"},
-      {pt:"Preciso da linha Jubilee.",en:"I need the Jubilee line.",ph:"ái níid dê djúubili láin"},
-      {pt:"Preciso da linha Northern.",en:"I need the Northern line.",ph:"ái níid dê nórdorn láin"},
-      {pt:"Preciso da linha Piccadilly.",en:"I need the Piccadilly line.",ph:"ái níid dê pikadíli láin"},
-      {pt:"Não sei qual linha pegar.",en:"I'm not sure which line to take.",ph:"áim nót shúr uítch láin tu têik"},
-      {pt:"Preciso ir para Heathrow.",en:"I need to get to Heathrow.",ph:"ái níid tu guét tu híthroo"},
-      {pt:"Qual linha vai para Victoria?",en:"Which line goes to Victoria?",ph:"uítch láin góuz tu viktória?"},
-      {pt:"Preciso da linha Elizabeth.",en:"I need the Elizabeth line.",ph:"ái níid di ilízabeth láin"},
-      {pt:"Preciso ir para London Bridge.",en:"I need to get to London Bridge.",ph:"ái níid tu guét tu lándon briídj"},
-      {pt:"Pode me ajudar a achar a linha certa?",en:"Can you help me find the right line?",ph:"kán yu hélp mi fáind dê ráit láin?"},
-    ]},
-    {q:"Do you have an Oyster card or contactless?",pt:"Você tem Oyster card ou pagamento por aproximação?",answers:[
-      {pt:"Tenho cartão de crédito por aproximação.",en:"I have a contactless credit card.",ph:"ái háv a kontáktles krédit kard"},
-      {pt:"Tenho Oyster card.",en:"I have an Oyster card.",ph:"ái háv an óister kard"},
-      {pt:"Não tenho nenhum dos dois.",en:"I don't have either.",ph:"ái dóunt háv íider"},
-      {pt:"Onde compro um Oyster card?",en:"Where can I buy an Oyster card?",ph:"uér kán ái bái an óister kard?"},
-      {pt:"Posso pagar com Apple Pay?",en:"Can I pay with Apple Pay?",ph:"kán ái pêi with épol pêi?"},
-      {pt:"Só tenho dinheiro vivo.",en:"I only have cash.",ph:"ái óunli háv késh"},
-      {pt:"Tenho cartão de crédito internacional.",en:"I have an international credit card.",ph:"ái háv an internaeshonol krédit kard"},
-      {pt:"Meu cartão de crédito funciona aqui?",en:"Does my credit card work here?",ph:"daz mái krédit kard uérk hír?"},
-      {pt:"Posso comprar passe mensal?",en:"Can I buy a monthly pass?",ph:"kán ái bái a mánthli pás?"},
-      {pt:"Pode me ajudar a usar a máquina?",en:"Can you help me use the machine?",ph:"kán yu hélp mi iúuz dê mashíin?"},
-    ]},
-    {q:"This train terminates here. Please exit.",pt:"Este trem termina aqui. Por favor, desembarque.",answers:[
-      {pt:"Com licença, qual trem pego agora?",en:"Excuse me, which train do I take now?",ph:"ikskiúuz mi, uítch trêin du ái têik náu?"},
-      {pt:"Tudo bem, vou desembarcar.",en:"Okay, I'll get off.",ph:"okêi, áil guét of"},
-      {pt:"Em qual plataforma fica o próximo trem?",en:"Which platform is the next train?",ph:"uítch plátform iz dê nékst trêin?"},
-      {pt:"Quanto tempo até o próximo trem?",en:"How long until the next train?",ph:"háu long antíl dê nékst trêin?"},
-      {pt:"Preciso mudar de linha aqui?",en:"Do I need to change lines here?",ph:"du ái níid tu tchêindj láinz hír?"},
-      {pt:"Ok, obrigado pelo aviso.",en:"Okay, thanks for the warning.",ph:"okêi, thénks for dê uórning"},
-      {pt:"Tem trem alternativo para o centro?",en:"Is there an alternative train to the centre?",ph:"iz dér an oltérnativ trêin tu dê sénter?"},
-      {pt:"Minha estação ainda está longe.",en:"My station is still far.",ph:"mái stêishon iz stil far"},
-      {pt:"Pode me indicar para onde ir?",en:"Can you point me in the right direction?",ph:"kán yu póint mi in dê ráit dirékshn?"},
-      {pt:"Obrigado, vou verificar o mapa.",en:"Thank you, I'll check the map.",ph:"thénk yu, áil tchék dê méip"},
-    ]},
-    {q:"Excuse me, is this seat taken?",pt:"Com licença, este assento está ocupado?",answers:[
-      {pt:"Não, pode sentar.",en:"No, go ahead.",ph:"nóu, góu ahéd"},
-      {pt:"Sim, estou guardando para alguém.",en:"Yes, I'm saving it for someone.",ph:"iés, áim sêiving it for sámuan"},
-      {pt:"Não, fique à vontade.",en:"No, feel free.",ph:"nóu, fíil frí"},
-      {pt:"Sim, meu colega vai voltar.",en:"Yes, my friend is coming back.",ph:"iés, mái frénd iz cáming bék"},
-      {pt:"Pode sentar, não tem problema.",en:"You can sit, no problem.",ph:"yu kán sit, nóu próblem"},
-      {pt:"Não, está livre.",en:"No, it's free.",ph:"nóu, its frí"},
-      {pt:"Não sei, a pessoa saiu.",en:"I'm not sure, the person left.",ph:"áim nót shúr, dê pérson léft"},
-      {pt:"Pode sentar, eles já foram.",en:"You can sit, they've already gone.",ph:"yu kán sit, dêiv ólredi gón"},
-      {pt:"Sim, mas o trem termina aqui.",en:"Yes, but the train ends here.",ph:"iés, bat dê trêin éndz hír"},
-      {pt:"Não, pode ficar à vontade.",en:"No, please go ahead.",ph:"nóu, plíiz góu ahéd"},
-    ]},
-    {q:"Could you move down the carriage, please?",pt:"Poderia avançar no vagão, por favor?",answers:[
-      {pt:"Claro, com licença.",en:"Of course, excuse me.",ph:"ov córs, ikskiúuz mi"},
-      {pt:"Desculpe, estou descendo na próxima.",en:"Sorry, I'm getting off at the next stop.",ph:"sóri, áim guéting of at dê nékst stóp"},
-      {pt:"Sim, um momento.",en:"Yes, just a second.",ph:"iés, djást a sékond"},
-      {pt:"Não consigo avançar, está muito cheio.",en:"I can't move, it's too crowded.",ph:"ái kânt múuv, its tuu kráudid"},
-      {pt:"Tudo bem, vou tentar.",en:"Okay, I'll try.",ph:"okêi, áil trái"},
-      {pt:"Desculpe, tenho muita bagagem.",en:"Sorry, I have a lot of luggage.",ph:"sóri, ái háv a lót ov lágidj"},
-      {pt:"Com licença, pode me deixar passar?",en:"Excuse me, can you let me through?",ph:"ikskiúuz mi, kán yu lét mi thruu?"},
-      {pt:"Sim, vou para o próximo espaço.",en:"Yes, I'll move to the next space.",ph:"iés, áil múuv tu dê nékst spêis"},
-      {pt:"Desculpe, não vi que atrapalhava.",en:"Sorry, I didn't realise I was in the way.",ph:"sóri, ái dídnt ríalaiz ái uóz in dê uêi"},
-      {pt:"Ok, mas está muito apertado.",en:"Okay, but it's very tight.",ph:"okêi, bat its véri táit"},
-    ]},
-    {q:"Where are you heading?",pt:"Para onde você está indo?",answers:[
-      {pt:"Vou para Oxford Street.",en:"I'm going to Oxford Street.",ph:"áim góuing tu óksferd stríit"},
-      {pt:"Vou para o aeroporto de Heathrow.",en:"I'm going to Heathrow Airport.",ph:"áim góuing tu híithroo érport"},
-      {pt:"Vou para o centro de Londres.",en:"I'm heading to central London.",ph:"áim héding tu séntrol lándon"},
-      {pt:"Vou visitar minha família.",en:"I'm going to visit my family.",ph:"áim góuing tu vízit mái féimili"},
-      {pt:"Vou ao restaurante da minha família.",en:"I'm going to my family's restaurant.",ph:"áim góuing tu mái féimiliz réstront"},
-      {pt:"Vou para Kings Cross.",en:"I'm heading to King's Cross.",ph:"áim héding tu kíngz krós"},
-      {pt:"Ainda não sei, estou perdido.",en:"I'm not sure, I'm a bit lost.",ph:"áim nót shúr, áim a bit lóst"},
-      {pt:"Vou para Stratford.",en:"I'm heading to Stratford.",ph:"áim héding tu strétford"},
-      {pt:"Vou para Victoria Station.",en:"I'm going to Victoria Station.",ph:"áim góuing tu viktória stêishon"},
-      {pt:"Vou para Camden Market.",en:"I'm heading to Camden Market.",ph:"áim héding tu kémden márket"},
-    ]},
-    {q:"Do you need a single or return ticket?",pt:"Precisa de passagem simples ou de ida e volta?",answers:[
-      {pt:"Só ida, por favor.",en:"A single, please.",ph:"a sínguel, plíiz"},
-      {pt:"Ida e volta, por favor.",en:"A return, please.",ph:"a ritérn, plíiz"},
-      {pt:"Qual a diferença de preço?",en:"What's the price difference?",ph:"uóts dê práis díferens?"},
-      {pt:"Só ida, vou voltar de ônibus.",en:"Single please, I'll come back by bus.",ph:"sínguel plíiz, áil kám bék bái bás"},
-      {pt:"Ida e volta para hoje.",en:"A return for today.",ph:"a ritérn for tudêi"},
-      {pt:"Só ida por enquanto.",en:"Just a single for now.",ph:"djást a sínguel for náu"},
-      {pt:"Qual é mais barato?",en:"Which one is cheaper?",ph:"uítch uán iz tchíiper?"},
-      {pt:"Ida e volta vale para o dia todo?",en:"Is the return valid all day?",ph:"iz dê ritérn vélid ól dêi?"},
-      {pt:"Preciso de dois bilhetes de ida.",en:"I need two singles.",ph:"ái níid tuu sínguelz"},
-      {pt:"Só ida, fico por aqui.",en:"Single only, I'm staying here.",ph:"sínguel óunli, áim stêing hír"},
-    ]},
-    {q:"The next bus is in five minutes.",pt:"O próximo ônibus chegará em cinco minutos.",answers:[
-      {pt:"Obrigado. Ele para em London Bridge?",en:"Thanks. Does it stop at London Bridge?",ph:"thénks. daz it stóp at lándon briídj?"},
-      {pt:"Ok, vou esperar aqui.",en:"Okay, I'll wait here.",ph:"okêi, áil uêit hír"},
-      {pt:"Esse ônibus vai para o centro?",en:"Does this bus go to the centre?",ph:"daz dis bás góu tu dê sénter?"},
-      {pt:"Obrigado pela informação.",en:"Thank you for letting me know.",ph:"thénk yu for léting mi nóu"},
-      {pt:"Qual número é esse ônibus?",en:"What number is this bus?",ph:"uót námber iz dis bás?"},
-      {pt:"Tem ônibus direto para o aeroporto?",en:"Is there a direct bus to the airport?",ph:"iz dér a dirékt bás tu di érport?"},
-      {pt:"Posso pagar com cartão de crédito no ônibus?",en:"Can I pay by credit card on the bus?",ph:"kán ái pêi bái krédit kard on dê bás?"},
-      {pt:"Ok, vou pegar o próximo.",en:"Okay, I'll take the next one.",ph:"okêi, áil têik dê nékst uán"},
-      {pt:"Tem ônibus noturno também?",en:"Is there a night bus as well?",ph:"iz dér a náit bás az uél?"},
-      {pt:"Obrigado, vou aguardar.",en:"Thank you, I'll wait.",ph:"thénk yu, áil uêit"},
-    ]},
-    {q:"Sorry, we're experiencing delays.",pt:"Desculpe, estamos com atrasos.",answers:[
-      {pt:"Quanto tempo de atraso?",en:"How long is the delay?",ph:"háu long iz dê dilêi?"},
-      {pt:"Tudo bem, obrigado por avisar.",en:"That's okay, thank you for letting me know.",ph:"dats okêi, thénk yu for léting mi nóu"},
-      {pt:"Tem alternativa de transporte?",en:"Is there an alternative transport?",ph:"iz dér an oltérnativ trénspórt?"},
-      {pt:"Tem previsão de normalizar?",en:"Is there an estimated time to resume?",ph:"iz dér an éstimêitid táim tu rizíum?"},
-      {pt:"Posso pegar um trem diferente?",en:"Can I take a different train?",ph:"kán ái têik a díferent trêin?"},
-      {pt:"Tem ônibus de substituição?",en:"Is there a replacement bus?",ph:"iz dér a riplêisment bás?"},
-      {pt:"Posso receber reembolso?",en:"Can I get a refund?",ph:"kán ái guét a ríifand?"},
-      {pt:"Preciso avisar minha família.",en:"I need to let my family know.",ph:"ái níid tu lét mái féimili nóu"},
-      {pt:"Isso acontece com frequência?",en:"Does this happen often?",ph:"daz dis hépen ófen?"},
-      {pt:"Ok, vou aguardar então.",en:"Okay, I'll wait then.",ph:"okêi, áil uêit den"},
-    ]},
-    {q:"Can I see your ticket, please?",pt:"Posso ver sua passagem, por favor?",answers:[
-      {pt:"Claro, aqui está.",en:"Of course, here it is.",ph:"ov córs, hír it iz"},
-      {pt:"Está no meu celular.",en:"It's on my phone.",ph:"its on mái fóun"},
-      {pt:"Aqui está meu Oyster card.",en:"Here is my Oyster card.",ph:"hír iz mái óister kard"},
-      {pt:"Deixa eu encontrar no aplicativo.",en:"Let me find it on the app.",ph:"lét mi fáind it on di áp"},
-      {pt:"Comprei online, está aqui.",en:"I bought it online, here it is.",ph:"ái bót it onláin, hír it iz"},
-      {pt:"Um momento, está na minha mochila.",en:"Just a moment, it's in my backpack.",ph:"djást a móument, its in mái békpak"},
-      {pt:"Aqui está o QR code.",en:"Here is the QR code.",ph:"hír iz dê kiú ár kóud"},
-      {pt:"Paguei por aproximação com cartão de crédito.",en:"I paid contactless with my credit card.",ph:"ái pêid kontáktles with mái krédit kard"},
-      {pt:"Aqui está o bilhete impresso.",en:"Here is my printed ticket.",ph:"hír iz mái príntid tíket"},
-      {pt:"Tenho o passe do dia.",en:"I have a day pass.",ph:"ái háv a dêi pás"},
-    ]},
-  ]},
-
-  restaurant:{label:'Restaurante / Café',icon:'☕',color:'#c9a84c',questions:[
+  restaurant:{label:"Restaurante / Café",icon:"☕",color:'#c9a84c',questions:[
     {q:"Have you booked a table?",pt:"Você reservou uma mesa?",answers:[
       {pt:"Não, tem mesa disponível para dois?",en:"No, do you have a table for two?",ph:"nóu, du yu háv a têibel for tuu?"},
       {pt:"Sim, reserva no nome de Silva.",en:"Yes, reservation under Silva.",ph:"iés, rezervêishon ánder silva"},
@@ -1346,9 +1229,271 @@ const SCENARIOS = {
       {pt:"Ok, vou pagar tudo em dinheiro.",en:"Okay, I'll pay the full amount in cash.",ph:"okêi, áil pêi dê ful amáunt in késh"},
     ]},
   ]},
-
-
-  emergency:{label:'Emergência / 999',icon:'🚨',color:'#ef4444',questions:[
+  transport:{label:"Transporte público",icon:"🚇",color:'#1a56a0',questions:[
+    {q:"Which line do you need?",pt:"Qual linha você precisa?",answers:[
+      {pt:"Preciso da linha Central.",en:"I need the Central line.",ph:"ái níid dê séntral láin"},
+      {pt:"Preciso da linha Jubilee.",en:"I need the Jubilee line.",ph:"ái níid dê djúubili láin"},
+      {pt:"Preciso da linha Northern.",en:"I need the Northern line.",ph:"ái níid dê nórdorn láin"},
+      {pt:"Preciso da linha Piccadilly.",en:"I need the Piccadilly line.",ph:"ái níid dê pikadíli láin"},
+      {pt:"Não sei qual linha pegar.",en:"I'm not sure which line to take.",ph:"áim nót shúr uítch láin tu têik"},
+      {pt:"Preciso ir para Heathrow.",en:"I need to get to Heathrow.",ph:"ái níid tu guét tu híthroo"},
+      {pt:"Qual linha vai para Victoria?",en:"Which line goes to Victoria?",ph:"uítch láin góuz tu viktória?"},
+      {pt:"Preciso da linha Elizabeth.",en:"I need the Elizabeth line.",ph:"ái níid di ilízabeth láin"},
+      {pt:"Preciso ir para London Bridge.",en:"I need to get to London Bridge.",ph:"ái níid tu guét tu lándon briídj"},
+      {pt:"Pode me ajudar a achar a linha certa?",en:"Can you help me find the right line?",ph:"kán yu hélp mi fáind dê ráit láin?"},
+    ]},
+    {q:"Do you have an Oyster card or contactless?",pt:"Você tem Oyster card ou pagamento por aproximação?",answers:[
+      {pt:"Tenho cartão de crédito por aproximação.",en:"I have a contactless credit card.",ph:"ái háv a kontáktles krédit kard"},
+      {pt:"Tenho Oyster card.",en:"I have an Oyster card.",ph:"ái háv an óister kard"},
+      {pt:"Não tenho nenhum dos dois.",en:"I don't have either.",ph:"ái dóunt háv íider"},
+      {pt:"Onde compro um Oyster card?",en:"Where can I buy an Oyster card?",ph:"uér kán ái bái an óister kard?"},
+      {pt:"Posso pagar com Apple Pay?",en:"Can I pay with Apple Pay?",ph:"kán ái pêi with épol pêi?"},
+      {pt:"Só tenho dinheiro vivo.",en:"I only have cash.",ph:"ái óunli háv késh"},
+      {pt:"Tenho cartão de crédito internacional.",en:"I have an international credit card.",ph:"ái háv an internaeshonol krédit kard"},
+      {pt:"Meu cartão de crédito funciona aqui?",en:"Does my credit card work here?",ph:"daz mái krédit kard uérk hír?"},
+      {pt:"Posso comprar passe mensal?",en:"Can I buy a monthly pass?",ph:"kán ái bái a mánthli pás?"},
+      {pt:"Pode me ajudar a usar a máquina?",en:"Can you help me use the machine?",ph:"kán yu hélp mi iúuz dê mashíin?"},
+    ]},
+    {q:"This train terminates here. Please exit.",pt:"Este trem termina aqui. Por favor, desembarque.",answers:[
+      {pt:"Com licença, qual trem pego agora?",en:"Excuse me, which train do I take now?",ph:"ikskiúuz mi, uítch trêin du ái têik náu?"},
+      {pt:"Tudo bem, vou desembarcar.",en:"Okay, I'll get off.",ph:"okêi, áil guét of"},
+      {pt:"Em qual plataforma fica o próximo trem?",en:"Which platform is the next train?",ph:"uítch plátform iz dê nékst trêin?"},
+      {pt:"Quanto tempo até o próximo trem?",en:"How long until the next train?",ph:"háu long antíl dê nékst trêin?"},
+      {pt:"Preciso mudar de linha aqui?",en:"Do I need to change lines here?",ph:"du ái níid tu tchêindj láinz hír?"},
+      {pt:"Ok, obrigado pelo aviso.",en:"Okay, thanks for the warning.",ph:"okêi, thénks for dê uórning"},
+      {pt:"Tem trem alternativo para o centro?",en:"Is there an alternative train to the centre?",ph:"iz dér an oltérnativ trêin tu dê sénter?"},
+      {pt:"Minha estação ainda está longe.",en:"My station is still far.",ph:"mái stêishon iz stil far"},
+      {pt:"Pode me indicar para onde ir?",en:"Can you point me in the right direction?",ph:"kán yu póint mi in dê ráit dirékshn?"},
+      {pt:"Obrigado, vou verificar o mapa.",en:"Thank you, I'll check the map.",ph:"thénk yu, áil tchék dê méip"},
+    ]},
+    {q:"Excuse me, is this seat taken?",pt:"Com licença, este assento está ocupado?",answers:[
+      {pt:"Não, pode sentar.",en:"No, go ahead.",ph:"nóu, góu ahéd"},
+      {pt:"Sim, estou guardando para alguém.",en:"Yes, I'm saving it for someone.",ph:"iés, áim sêiving it for sámuan"},
+      {pt:"Não, fique à vontade.",en:"No, feel free.",ph:"nóu, fíil frí"},
+      {pt:"Sim, meu colega vai voltar.",en:"Yes, my friend is coming back.",ph:"iés, mái frénd iz cáming bék"},
+      {pt:"Pode sentar, não tem problema.",en:"You can sit, no problem.",ph:"yu kán sit, nóu próblem"},
+      {pt:"Não, está livre.",en:"No, it's free.",ph:"nóu, its frí"},
+      {pt:"Não sei, a pessoa saiu.",en:"I'm not sure, the person left.",ph:"áim nót shúr, dê pérson léft"},
+      {pt:"Pode sentar, eles já foram.",en:"You can sit, they've already gone.",ph:"yu kán sit, dêiv ólredi gón"},
+      {pt:"Sim, mas o trem termina aqui.",en:"Yes, but the train ends here.",ph:"iés, bat dê trêin éndz hír"},
+      {pt:"Não, pode ficar à vontade.",en:"No, please go ahead.",ph:"nóu, plíiz góu ahéd"},
+    ]},
+    {q:"Could you move down the carriage, please?",pt:"Poderia avançar no vagão, por favor?",answers:[
+      {pt:"Claro, com licença.",en:"Of course, excuse me.",ph:"ov córs, ikskiúuz mi"},
+      {pt:"Desculpe, estou descendo na próxima.",en:"Sorry, I'm getting off at the next stop.",ph:"sóri, áim guéting of at dê nékst stóp"},
+      {pt:"Sim, um momento.",en:"Yes, just a second.",ph:"iés, djást a sékond"},
+      {pt:"Não consigo avançar, está muito cheio.",en:"I can't move, it's too crowded.",ph:"ái kânt múuv, its tuu kráudid"},
+      {pt:"Tudo bem, vou tentar.",en:"Okay, I'll try.",ph:"okêi, áil trái"},
+      {pt:"Desculpe, tenho muita bagagem.",en:"Sorry, I have a lot of luggage.",ph:"sóri, ái háv a lót ov lágidj"},
+      {pt:"Com licença, pode me deixar passar?",en:"Excuse me, can you let me through?",ph:"ikskiúuz mi, kán yu lét mi thruu?"},
+      {pt:"Sim, vou para o próximo espaço.",en:"Yes, I'll move to the next space.",ph:"iés, áil múuv tu dê nékst spêis"},
+      {pt:"Desculpe, não vi que atrapalhava.",en:"Sorry, I didn't realise I was in the way.",ph:"sóri, ái dídnt ríalaiz ái uóz in dê uêi"},
+      {pt:"Ok, mas está muito apertado.",en:"Okay, but it's very tight.",ph:"okêi, bat its véri táit"},
+    ]},
+    {q:"Where are you heading?",pt:"Para onde você está indo?",answers:[
+      {pt:"Vou para Oxford Street.",en:"I'm going to Oxford Street.",ph:"áim góuing tu óksferd stríit"},
+      {pt:"Vou para o aeroporto de Heathrow.",en:"I'm going to Heathrow Airport.",ph:"áim góuing tu híithroo érport"},
+      {pt:"Vou para o centro de Londres.",en:"I'm heading to central London.",ph:"áim héding tu séntrol lándon"},
+      {pt:"Vou visitar minha família.",en:"I'm going to visit my family.",ph:"áim góuing tu vízit mái féimili"},
+      {pt:"Vou ao restaurante da minha família.",en:"I'm going to my family's restaurant.",ph:"áim góuing tu mái féimiliz réstront"},
+      {pt:"Vou para Kings Cross.",en:"I'm heading to King's Cross.",ph:"áim héding tu kíngz krós"},
+      {pt:"Ainda não sei, estou perdido.",en:"I'm not sure, I'm a bit lost.",ph:"áim nót shúr, áim a bit lóst"},
+      {pt:"Vou para Stratford.",en:"I'm heading to Stratford.",ph:"áim héding tu strétford"},
+      {pt:"Vou para Victoria Station.",en:"I'm going to Victoria Station.",ph:"áim góuing tu viktória stêishon"},
+      {pt:"Vou para Camden Market.",en:"I'm heading to Camden Market.",ph:"áim héding tu kémden márket"},
+    ]},
+    {q:"Do you need a single or return ticket?",pt:"Precisa de passagem simples ou de ida e volta?",answers:[
+      {pt:"Só ida, por favor.",en:"A single, please.",ph:"a sínguel, plíiz"},
+      {pt:"Ida e volta, por favor.",en:"A return, please.",ph:"a ritérn, plíiz"},
+      {pt:"Qual a diferença de preço?",en:"What's the price difference?",ph:"uóts dê práis díferens?"},
+      {pt:"Só ida, vou voltar de ônibus.",en:"Single please, I'll come back by bus.",ph:"sínguel plíiz, áil kám bék bái bás"},
+      {pt:"Ida e volta para hoje.",en:"A return for today.",ph:"a ritérn for tudêi"},
+      {pt:"Só ida por enquanto.",en:"Just a single for now.",ph:"djást a sínguel for náu"},
+      {pt:"Qual é mais barato?",en:"Which one is cheaper?",ph:"uítch uán iz tchíiper?"},
+      {pt:"Ida e volta vale para o dia todo?",en:"Is the return valid all day?",ph:"iz dê ritérn vélid ól dêi?"},
+      {pt:"Preciso de dois bilhetes de ida.",en:"I need two singles.",ph:"ái níid tuu sínguelz"},
+      {pt:"Só ida, fico por aqui.",en:"Single only, I'm staying here.",ph:"sínguel óunli, áim stêing hír"},
+    ]},
+    {q:"The next bus is in five minutes.",pt:"O próximo ônibus chegará em cinco minutos.",answers:[
+      {pt:"Obrigado. Ele para em London Bridge?",en:"Thanks. Does it stop at London Bridge?",ph:"thénks. daz it stóp at lándon briídj?"},
+      {pt:"Ok, vou esperar aqui.",en:"Okay, I'll wait here.",ph:"okêi, áil uêit hír"},
+      {pt:"Esse ônibus vai para o centro?",en:"Does this bus go to the centre?",ph:"daz dis bás góu tu dê sénter?"},
+      {pt:"Obrigado pela informação.",en:"Thank you for letting me know.",ph:"thénk yu for léting mi nóu"},
+      {pt:"Qual número é esse ônibus?",en:"What number is this bus?",ph:"uót námber iz dis bás?"},
+      {pt:"Tem ônibus direto para o aeroporto?",en:"Is there a direct bus to the airport?",ph:"iz dér a dirékt bás tu di érport?"},
+      {pt:"Posso pagar com cartão de crédito no ônibus?",en:"Can I pay by credit card on the bus?",ph:"kán ái pêi bái krédit kard on dê bás?"},
+      {pt:"Ok, vou pegar o próximo.",en:"Okay, I'll take the next one.",ph:"okêi, áil têik dê nékst uán"},
+      {pt:"Tem ônibus noturno também?",en:"Is there a night bus as well?",ph:"iz dér a náit bás az uél?"},
+      {pt:"Obrigado, vou aguardar.",en:"Thank you, I'll wait.",ph:"thénk yu, áil uêit"},
+    ]},
+    {q:"Sorry, we're experiencing delays.",pt:"Desculpe, estamos com atrasos.",answers:[
+      {pt:"Quanto tempo de atraso?",en:"How long is the delay?",ph:"háu long iz dê dilêi?"},
+      {pt:"Tudo bem, obrigado por avisar.",en:"That's okay, thank you for letting me know.",ph:"dats okêi, thénk yu for léting mi nóu"},
+      {pt:"Tem alternativa de transporte?",en:"Is there an alternative transport?",ph:"iz dér an oltérnativ trénspórt?"},
+      {pt:"Tem previsão de normalizar?",en:"Is there an estimated time to resume?",ph:"iz dér an éstimêitid táim tu rizíum?"},
+      {pt:"Posso pegar um trem diferente?",en:"Can I take a different train?",ph:"kán ái têik a díferent trêin?"},
+      {pt:"Tem ônibus de substituição?",en:"Is there a replacement bus?",ph:"iz dér a riplêisment bás?"},
+      {pt:"Posso receber reembolso?",en:"Can I get a refund?",ph:"kán ái guét a ríifand?"},
+      {pt:"Preciso avisar minha família.",en:"I need to let my family know.",ph:"ái níid tu lét mái féimili nóu"},
+      {pt:"Isso acontece com frequência?",en:"Does this happen often?",ph:"daz dis hépen ófen?"},
+      {pt:"Ok, vou aguardar então.",en:"Okay, I'll wait then.",ph:"okêi, áil uêit den"},
+    ]},
+    {q:"Can I see your ticket, please?",pt:"Posso ver sua passagem, por favor?",answers:[
+      {pt:"Claro, aqui está.",en:"Of course, here it is.",ph:"ov córs, hír it iz"},
+      {pt:"Está no meu celular.",en:"It's on my phone.",ph:"its on mái fóun"},
+      {pt:"Aqui está meu Oyster card.",en:"Here is my Oyster card.",ph:"hír iz mái óister kard"},
+      {pt:"Deixa eu encontrar no aplicativo.",en:"Let me find it on the app.",ph:"lét mi fáind it on di áp"},
+      {pt:"Comprei online, está aqui.",en:"I bought it online, here it is.",ph:"ái bót it onláin, hír it iz"},
+      {pt:"Um momento, está na minha mochila.",en:"Just a moment, it's in my backpack.",ph:"djást a móument, its in mái békpak"},
+      {pt:"Aqui está o QR code.",en:"Here is the QR code.",ph:"hír iz dê kiú ár kóud"},
+      {pt:"Paguei por aproximação com cartão de crédito.",en:"I paid contactless with my credit card.",ph:"ái pêid kontáktles with mái krédit kard"},
+      {pt:"Aqui está o bilhete impresso.",en:"Here is my printed ticket.",ph:"hír iz mái príntid tíket"},
+      {pt:"Tenho o passe do dia.",en:"I have a day pass.",ph:"ái háv a dêi pás"},
+    ]},
+  ]},
+  family:{label:"Em Família",icon:"👨‍👩‍👦",color:'#a78bfa',questions:[
+    {q:"Nice to meet you! Are you the brother from Brazil?",pt:"Prazer! Você é o irmão do Brasil?",answers:[
+      {pt:"Sim, sou eu. Prazer em conhecer você.",en:"Yes, that's me. Nice to meet you.",ph:"iés, déts mi. náis tu míit iuu"},
+      {pt:"Esta é minha esposa.",en:"This is my wife.",ph:"dis iz mái uáif"},
+      {pt:"Prazer. Meu inglês ainda é básico.",en:"Nice to meet you. My English is still basic.",ph:"náis tu míit iuu. mái ínglish iz stíl bêisik"},
+    ]},
+    {q:"How are you enjoying London?",pt:"O que está achando de Londres?",answers:[
+      {pt:"Estamos adorando.",en:"We're loving it.",ph:"uír lâving it"},
+      {pt:"É linda, mas faz muito frio!",en:"It's beautiful, but very cold!",ph:"its biútiful, bat véri kôuld"},
+      {pt:"Já é nossa casa longe de casa.",en:"It feels like a second home.",ph:"it fíilz láik a sékond hôum"},
+      {pt:"O que você recomenda visitar?",en:"What do you recommend we visit?",ph:"uót du iuu rekoménd uí vízit"},
+    ]},
+    {q:"How long are you here for?",pt:"Quanto tempo vocês ficam?",answers:[
+      {pt:"Duas semanas, de férias.",en:"Two weeks, on holiday.",ph:"tuu uíiks, on hólidei"},
+      {pt:"Voltamos na semana que vem.",en:"We go back next week.",ph:"uí gôu bék nékst uíik"},
+      {pt:"Pouco tempo, mas vamos voltar.",en:"Not long, but we'll come back.",ph:"nót lóng, bat uíl kâm bék"},
+    ]},
+    {q:"Would you like a drink?",pt:"Quer beber alguma coisa?",answers:[
+      {pt:"Uma água, por favor.",en:"Some water, please.",ph:"sâm uóter, plíiz"},
+      {pt:"Uma cerveja, por favor.",en:"A beer, please.",ph:"a bír, plíiz"},
+      {pt:"Aceito um chá, obrigado.",en:"I'd love a cup of tea, thanks.",ph:"áid lâv a kâp ov tíi, thénks"},
+      {pt:"Por enquanto não, obrigado.",en:"Not right now, thank you.",ph:"nót ráit náu, thénk iuu"},
+    ]},
+    {q:"Would you like some more food?",pt:"Quer mais comida?",answers:[
+      {pt:"Sim, por favor. Está uma delícia.",en:"Yes, please. It's delicious.",ph:"iés, plíiz. its dilíshes"},
+      {pt:"Só um pouquinho.",en:"Just a little bit.",ph:"djást a lítl bit"},
+      {pt:"Não, obrigado. Estou satisfeito.",en:"No, thank you. I'm full.",ph:"nóu, thénk iuu. áim ful"},
+      {pt:"Foi você quem fez?",en:"Did you make this?",ph:"did iuu mêik dis"},
+    ]},
+    {q:"What can I get you from the butcher's?",pt:"O que vai querer do açougue?",answers:[
+      {pt:"Um quilo de carne moída, por favor.",en:"One kilo of beef mince, please.",ph:"uán kílou ov bíif míns, plíiz"},
+      {pt:"Você tem picanha?",en:"Do you have picanha, the rump cap?",ph:"du iuu háv pikánia, dê râmp kép"},
+      {pt:"Pode cortar mais grosso?",en:"Could you cut it thicker?",ph:"kud iuu kât it thíker"},
+      {pt:"Quatro bifes, por favor.",en:"Four steaks, please.",ph:"fór stêiks, plíiz"},
+    ]},
+    {q:"Are you here to see the owner?",pt:"Você veio ver o dono?",answers:[
+      {pt:"Sim, ele é meu irmão.",en:"Yes, he's my brother.",ph:"iés, híiz mái brâder"},
+      {pt:"Pode avisar que eu cheguei?",en:"Could you tell him I'm here?",ph:"kud iuu tél him áim hír"},
+      {pt:"Sou da família, estou só visitando.",en:"I'm family, just visiting.",ph:"áim féimili, djást víziting"},
+      {pt:"Vamos esperar por ele aqui.",en:"We'll wait for him here.",ph:"uíl uêit for him hír"},
+    ]},
+    {q:"Do you want to come with us?",pt:"Querem vir com a gente?",answers:[
+      {pt:"Claro, a que horas?",en:"Of course, what time?",ph:"ov kórs, uót táim"},
+      {pt:"Adoraríamos.",en:"We'd love to.",ph:"uíd lâv tu"},
+      {pt:"Hoje estamos cansados. Pode ser amanhã?",en:"We're tired today. How about tomorrow?",ph:"uír táierd tudêi. háu abáut tumórou"},
+      {pt:"Onde nos encontramos?",en:"Where shall we meet?",ph:"uér shal uí míit"},
+    ]},
+  ]},
+  tour:{label:"Passeios e Pub",icon:"🎡",color:'#ec4899',questions:[
+    {q:"How many tickets would you like?",pt:"Quantos ingressos você quer?",answers:[
+      {pt:"Dois adultos, por favor.",en:"Two adults, please.",ph:"tuu ádâlts, plíiz"},
+      {pt:"Já compramos pela internet.",en:"We've already booked online.",ph:"uív olrédi bukt ónlain"},
+      {pt:"Tem desconto para família?",en:"Is there a family discount?",ph:"iz dér a féimili dískaunt"},
+      {pt:"A que horas é a próxima entrada?",en:"What time is the next entry?",ph:"uót táim iz dê nékst éntri"},
+    ]},
+    {q:"Do you have a booking?",pt:"Você tem reserva?",answers:[
+      {pt:"Sim, está no meu celular.",en:"Yes, it's on my phone.",ph:"iés, its on mái fôun"},
+      {pt:"Não. Ainda há ingressos para hoje?",en:"No. Are there any tickets left today?",ph:"nóu. ar dér éni tíkets léft tudêi"},
+      {pt:"A reserva está no meu nome.",en:"The booking is under my name.",ph:"dê búking iz ânder mái nêim"},
+    ]},
+    {q:"Can I check your bag, please?",pt:"Posso revistar sua bolsa, por favor?",answers:[
+      {pt:"Claro, pode olhar.",en:"Sure, go ahead.",ph:"shúr, gôu ahéd"},
+      {pt:"Onde deixo a mochila?",en:"Where can I leave my backpack?",ph:"uér kan ái líiv mái békpék"},
+      {pt:"Pode entrar com água?",en:"Can I take water inside?",ph:"kan ái têik uóter insáid"},
+    ]},
+    {q:"Would you like an audio guide?",pt:"Gostaria de um guia de áudio?",answers:[
+      {pt:"Tem em português?",en:"Do you have it in Portuguese?",ph:"du iuu háv it in pórtiuguíiz"},
+      {pt:"Quanto custa?",en:"How much is it?",ph:"háu mâtch iz it"},
+      {pt:"Não, obrigado. Só um mapa.",en:"No, thanks. Just a map.",ph:"nóu, thénks. djást a mép"},
+    ]},
+    {q:"Would you like me to take your photo?",pt:"Quer que eu tire uma foto de vocês?",answers:[
+      {pt:"Sim, por favor. É só tocar aqui.",en:"Yes, please. Just tap here.",ph:"iés, plíiz. djást tép hír"},
+      {pt:"Pode tirar mais uma?",en:"Could you take one more?",ph:"kud iuu têik uán mór"},
+      {pt:"Obrigado, você é muito gentil.",en:"Thank you, that's very kind.",ph:"thénk iuu, déts véri káind"},
+    ]},
+    {q:"What are you having?",pt:"O que vão querer?",answers:[
+      {pt:"Um pint de cerveja, por favor.",en:"A pint of lager, please.",ph:"a páint ov láguer, plíiz"},
+      {pt:"Meio pint, por favor.",en:"Half a pint, please.",ph:"háf a páint, plíiz"},
+      {pt:"Dois refrigerantes, por favor.",en:"Two soft drinks, please.",ph:"tuu sóft drínks, plíiz"},
+      {pt:"Vocês ainda servem comida?",en:"Are you still serving food?",ph:"ar iuu stíl sérving fúud"},
+    ]},
+    {q:"We're closing in ten minutes.",pt:"Vamos fechar em dez minutos.",answers:[
+      {pt:"Dá tempo de ver rapidinho?",en:"Is there time for a quick look?",ph:"iz dér táim for a kuík luk"},
+      {pt:"A que horas abre amanhã?",en:"What time do you open tomorrow?",ph:"uót táim du iuu ôupen tumórou"},
+      {pt:"Onde fica a saída?",en:"Where is the exit?",ph:"uér iz di éksit"},
+    ]},
+    {q:"Are you looking for somewhere?",pt:"Está procurando algum lugar?",answers:[
+      {pt:"Sim, como chego ao Big Ben?",en:"Yes, how do I get to Big Ben?",ph:"iés, háu du ái guét tu bíg bén"},
+      {pt:"Dá para ir a pé?",en:"Can we walk there?",ph:"kan uí uók dér"},
+      {pt:"Pode me mostrar no mapa?",en:"Can you show me on the map?",ph:"kan iuu shôu mi on dê mép"},
+      {pt:"Onde fica o metrô mais próximo?",en:"Where is the nearest tube station?",ph:"uér iz dê nírest tiúb stêishon"},
+    ]},
+  ]},
+  lost:{label:"Perda e Roubo",icon:"🔎",color:'#f97316',questions:[
+    {q:"What have you lost?",pt:"O que você perdeu?",answers:[
+      {pt:"Perdi meu passaporte.",en:"I've lost my passport.",ph:"áiv lóst mái pásport"},
+      {pt:"Perdi meu celular.",en:"I've lost my phone.",ph:"áiv lóst mái fôun"},
+      {pt:"Perdi minha carteira.",en:"I've lost my wallet.",ph:"áiv lóst mái uólet"},
+      {pt:"Deixei minha mochila no trem.",en:"I left my backpack on the train.",ph:"ái léft mái békpék on dê trêin"},
+    ]},
+    {q:"Was it lost or stolen?",pt:"Foi perdido ou roubado?",answers:[
+      {pt:"Foi roubado.",en:"It was stolen.",ph:"it uóz stôulen"},
+      {pt:"Acho que alguém pegou do meu bolso.",en:"I think someone took it from my pocket.",ph:"ái thínk sâmuan túk it from mái póket"},
+      {pt:"Não tenho certeza.",en:"I'm not sure.",ph:"áim nót shúr"},
+      {pt:"Arrancaram da minha mão.",en:"Someone snatched it from my hand.",ph:"sâmuan snétcht it from mái hénd"},
+    ]},
+    {q:"Where did you last see it?",pt:"Onde você viu pela última vez?",answers:[
+      {pt:"No metrô.",en:"On the tube.",ph:"on dê tiúb"},
+      {pt:"No restaurante.",en:"In the restaurant.",ph:"in dê réstront"},
+      {pt:"Na rua, perto daqui.",en:"In the street, near here.",ph:"in dê stríit, níir hír"},
+      {pt:"Não lembro.",en:"I don't remember.",ph:"ái dôunt rimémber"},
+    ]},
+    {q:"When did it happen?",pt:"Quando aconteceu?",answers:[
+      {pt:"Agora mesmo.",en:"Just now.",ph:"djást náu"},
+      {pt:"Faz uma hora, mais ou menos.",en:"About an hour ago.",ph:"abáut an áuer agôu"},
+      {pt:"Hoje de manhã.",en:"This morning.",ph:"dis mórning"},
+      {pt:"Ontem à noite.",en:"Last night.",ph:"lást náit"},
+    ]},
+    {q:"Did you see who did it?",pt:"Você viu quem foi?",answers:[
+      {pt:"Não, não vi.",en:"No, I didn't see them.",ph:"nóu, ái dídent síi dem"},
+      {pt:"Sim, foi um homem de bicicleta.",en:"Yes, it was a man on a bike.",ph:"iés, it uóz a mén on a báik"},
+      {pt:"Eram duas pessoas.",en:"There were two people.",ph:"dér uér tuu pípol"},
+      {pt:"Foi muito rápido.",en:"It happened very fast.",ph:"it hépend véri fást"},
+    ]},
+    {q:"Would you like to report it?",pt:"Quer registrar a ocorrência?",answers:[
+      {pt:"Sim, preciso do boletim para o seguro.",en:"Yes, I need a police report for my insurance.",ph:"iés, ái níid a polís ripórt for mái inshúrans"},
+      {pt:"Onde fica a delegacia mais próxima?",en:"Where is the nearest police station?",ph:"uér iz dê nírest polís stêishon"},
+      {pt:"Pode me dar o número da ocorrência?",en:"Can I have the crime reference number?",ph:"kan ái háv dê kráim réferens nâmber"},
+      {pt:"Alguém fala português?",en:"Does anyone speak Portuguese?",ph:"daz éniuan spíik pórtiuguíiz"},
+    ]},
+    {q:"Do you need to cancel your card?",pt:"Precisa cancelar seu cartão?",answers:[
+      {pt:"Sim, preciso bloquear meu cartão agora.",en:"Yes, I need to block my card now.",ph:"iés, ái níid tu blók mái kard náu"},
+      {pt:"Posso usar seu telefone?",en:"Can I use your phone?",ph:"kan ái iúuz iór fôun"},
+      {pt:"Já bloqueei pelo aplicativo.",en:"I've already blocked it in the app.",ph:"áiv olrédi blókt it in di ép"},
+    ]},
+    {q:"You need to contact your consulate.",pt:"Você precisa falar com o seu consulado.",answers:[
+      {pt:"Onde fica o consulado do Brasil?",en:"Where is the Brazilian consulate?",ph:"uér iz dê brazílian kónsulet"},
+      {pt:"Preciso de um documento para voltar para casa.",en:"I need a document to travel home.",ph:"ái níid a dókiument tu trével hôum"},
+      {pt:"Tenho uma cópia do passaporte.",en:"I have a copy of my passport.",ph:"ái háv a kópi ov mái pásport"},
+      {pt:"Nosso voo é em poucos dias.",en:"Our flight is in a few days.",ph:"áuer fláit iz in a fiú dêiz"},
+    ]},
+  ]},
+  emergency:{label:"Emergência / 999",icon:"🚨",color:'#ef4444',questions:[
     {q:"999, what's your emergency?",pt:"999, qual é a sua emergência?",answers:[
       {pt:"Preciso de uma ambulância urgente.",en:"I need an ambulance urgently.",ph:"ái níid an émbiulens érdjentli"},
       {pt:"Houve um acidente de carro.",en:"There has been a car accident.",ph:"dér haz biin a kar áksidant"},
@@ -1469,8 +1614,8 @@ const SCENARIOS = {
       {pt:"Cinco minutos é muito, ela está mal.",en:"Five minutes is too long, she is very bad.",ph:"fáiv mínits iz tuu lóng, shíi iz véri béd"},
       {pt:"Estou muito nervoso, preciso de orientação.",en:"I am very nervous, I need guidance.",ph:"ái am véri nérvos, ái níid gáidens"},
     ]},
-  ],},
-  survival:{label:'Frases de Sobrevivência',icon:'🆘',color:'#06b6d4',questions:[
+  ]},
+  survival:{label:"Frases de Sobrevivência",icon:"🆘",color:'#06b6d4',questions:[
     {q:"Could you speak more slowly, please?",pt:"Pode falar mais devagar, por favor?",answers:[
       {pt:"Pode falar mais devagar?",en:"Could you speak more slowly please?",ph:"kud yu spíik mor slóuli plíiz"},
       {pt:"Não estou entendendo.",en:"I am not understanding.",ph:"ái am nót ánderstánding"},
@@ -1489,7 +1634,6 @@ const SCENARIOS = {
       {pt:"Não peguei o que disse.",en:"I did not catch what you said.",ph:"ái did nót kétch uót yu séd"},
       {pt:"Pode dizer isso de novo?",en:"Could you say that again?",ph:"kud yu séi dat agén"},
       {pt:"Não entendi bem.",en:"I did not quite understand.",ph:"ái did nót kuáit ánderstánd"},
-      {pt:"Pode falar de novo?",en:"Could you say that again?",ph:"kud yu séi dat agén"},
       {pt:"Não captei.",en:"I missed that.",ph:"ái míst dat"},
       {pt:"Desculpe, não entendi nada.",en:"Sorry, I did not understand anything.",ph:"sóri, ái did nót ánderstánd éniting"},
       {pt:"Pode dizer de outro jeito?",en:"Could you say it a different way?",ph:"kud yu séi it a díferent uéi"},
@@ -1591,8 +1735,151 @@ const SCENARIOS = {
       {pt:"Sou alérgico, preciso de médico.",en:"I am allergic, I need a doctor.",ph:"ái am alérdjik, ái níid a dóktor"},
       {pt:"Onde posso comprar remédio?",en:"Where can I buy medicine?",ph:"uér kán ái bái médisin"},
     ]},
-  ],},
-  bank:{label:'Banco / Dinheiro',icon:'🏦',color:'#10b981',questions:[
+  ]},
+  health:{label:"Saúde / Hospital",icon:"🏥",color:'#c8102e',questions:[
+    {q:"What seems to be the problem?",pt:"Qual parece ser o problema?",answers:[
+      {pt:"Estou com forte dor de cabeça e febre.",en:"I have a strong headache and fever.",ph:"ái háv a stróng hédêik and fíiver"},
+      {pt:"Estou me sentindo muito mal.",en:"I'm feeling very unwell.",ph:"áim fíiling véri anuél"},
+      {pt:"Torci meu tornozelo.",en:"I've twisted my ankle.",ph:"áiv tuístid mái énkol"},
+      {pt:"Estou com muita tosse há dias.",en:"I've had a bad cough for days.",ph:"áiv hád a béd kof for dêiz"},
+      {pt:"Sinto dor no peito.",en:"I have chest pain.",ph:"ái háv tchést pêin"},
+      {pt:"Cortei minha mão e precisa de pontos.",en:"I've cut my hand and it needs stitches.",ph:"áiv kát mái hend and it níidz stítchez"},
+      {pt:"Estou com dor de ouvido intensa.",en:"I have a severe earache.",ph:"ái háv a sivíer íerêik"},
+      {pt:"Estou com reação alérgica.",en:"I'm having an allergic reaction.",ph:"áim héving an alérdjik riákshon"},
+      {pt:"Machuquei meu joelho.",en:"I've hurt my knee.",ph:"áiv hért mái níi"},
+      {pt:"Estou com muita tontura.",en:"I'm feeling very dizzy.",ph:"áim fíiling véri dízi"},
+    ]},
+    {q:"Are you registered with a GP?",pt:"Você está cadastrado em um clínico geral?",answers:[
+      {pt:"Não, sou turista e estou visitando minha família.",en:"No, I'm a tourist visiting my family.",ph:"nóu, áim a túrist víziting mái féimili"},
+      {pt:"Não, estou hospedado na casa dos meus filhos.",en:"No, I'm staying at my children's home.",ph:"nóu, áim stêing at mái tchíldronz hóum"},
+      {pt:"Não, como faço para me registrar temporariamente?",en:"No, how do I register temporarily?",ph:"nóu, háu du ái rédjister témpórerili?"},
+      {pt:"Não tenho médico aqui, sou visitante.",en:"I don't have a GP here, I'm a visitor.",ph:"ái dóunt háv a djíi píi hír, áim a vízitor"},
+      {pt:"Não, vim direto para a emergência.",en:"No, I came straight to A&E.",ph:"nóu, ái kêim strêit tu êi end íi"},
+      {pt:"Não, minha família pode me ajudar a me registrar?",en:"No, can my family help me register?",ph:"nóu, kán mái féimili hélp mi rédjister?"},
+      {pt:"Não, estou aqui de visita.",en:"No, I'm here on a visit.",ph:"nóu, áim hír on a vízit"},
+      {pt:"Não sei o que é GP.",en:"I'm not sure what a GP is.",ph:"áim nót shúr uót a djíi píi iz"},
+      {pt:"Não, sou brasileiro de visita.",en:"No, I'm a Brazilian visitor.",ph:"nóu, áim a brozílion vízitor"},
+      {pt:"Não, estou aqui há poucos dias.",en:"No, I've only been here a few days.",ph:"nóu, áiv óunli biin hír a fiú dêiz"},
+    ]},
+    {q:"Do you have any allergies?",pt:"Você tem alguma alergia?",answers:[
+      {pt:"Não tenho alergias conhecidas.",en:"I have no known allergies.",ph:"ái háv nóu nóun alérdjiz"},
+      {pt:"Sou alérgico à penicilina.",en:"I'm allergic to penicillin.",ph:"áim alérdjik tu penisílin"},
+      {pt:"Tenho alergia a frutos do mar.",en:"I'm allergic to seafood.",ph:"áim alérdjik tu síifuud"},
+      {pt:"Sou alérgico a amendoim.",en:"I'm allergic to peanuts.",ph:"áim alérdjik tu píinats"},
+      {pt:"Tenho alergia a látex.",en:"I'm allergic to latex.",ph:"áim alérdjik tu lêiteks"},
+      {pt:"Sou intolerante à lactose.",en:"I'm lactose intolerant.",ph:"áim láktous intólerent"},
+      {pt:"Tenho alergia a alguns antibióticos.",en:"I'm allergic to some antibiotics.",ph:"áim alérdjik tu sam entibaiótics"},
+      {pt:"Tenho alergia a aspirina.",en:"I'm allergic to aspirin.",ph:"áim alérdjik tu áspirin"},
+      {pt:"Sou alérgico a picadas de abelha.",en:"I'm allergic to bee stings.",ph:"áim alérdjik tu bíi stings"},
+      {pt:"Tenho alergia sazonal.",en:"I have seasonal allergies.",ph:"ái háv síizonol alérdjiz"},
+    ]},
+    {q:"Are you currently taking any medication?",pt:"Está tomando algum medicamento?",answers:[
+      {pt:"Sim, tomo remédio para pressão alta.",en:"Yes, I take medication for high blood pressure.",ph:"iés, ái têik medikêishon for hái blád présher"},
+      {pt:"Não, não tomo nenhum medicamento.",en:"No, I'm not taking any medication.",ph:"nóu, áim nót têiking éni medikêishon"},
+      {pt:"Tomo antidepressivos.",en:"I take antidepressants.",ph:"ái têik antidiprésonts"},
+      {pt:"Uso insulina para diabetes.",en:"I use insulin for diabetes.",ph:"ái iúuz ínsulin for daiabíitis"},
+      {pt:"Tomo remédio para tireoide.",en:"I take thyroid medication.",ph:"ái têik tháiroid medikêishon"},
+      {pt:"Uso inalador para asma.",en:"I use an inhaler for asthma.",ph:"ái iúuz an inhêiler for ázma"},
+      {pt:"Tomo vitaminas diariamente.",en:"I take vitamins daily.",ph:"ái têik váitaminz dêili"},
+      {pt:"Sim, aqui está a lista de medicamentos.",en:"Yes, here is my list of medications.",ph:"iés, hír iz mái list ov medikêishons"},
+      {pt:"Tomo remédio para colesterol.",en:"I take cholesterol medication.",ph:"ái têik koléstorol medikêishon"},
+      {pt:"Tomo remédio para o coração.",en:"I take heart medication.",ph:"ái têik hart medikêishon"},
+    ]},
+    {q:"Can you rate your pain from one to ten?",pt:"Pode classificar sua dor de um a dez?",answers:[
+      {pt:"É uns sete, bastante forte.",en:"About a seven, it's quite strong.",ph:"abáut a séven, its kuáit stróng"},
+      {pt:"É um dez, insuportável.",en:"It's a ten, unbearable.",ph:"its a tén, anbérabol"},
+      {pt:"É uns cinco, moderado.",en:"About a five, moderate.",ph:"abáut a fáiv, móderet"},
+      {pt:"É uns três, tolerável.",en:"About a three, manageable.",ph:"abáut a thrí, ménedjiabol"},
+      {pt:"É uns oito, muito forte.",en:"About an eight, very strong.",ph:"abáut an êit, véri stróng"},
+      {pt:"É um dois, leve.",en:"About a two, quite mild.",ph:"abáut a tuu, kuáit máild"},
+      {pt:"Varia entre cinco e oito.",en:"It varies between five and eight.",ph:"it vériiz bitwíin fáiv and êit"},
+      {pt:"É uns seis, dói bastante.",en:"About a six, it's quite painful.",ph:"abáut a siks, its kuáit pêinful"},
+      {pt:"Está piorando, era três e agora é sete.",en:"It's getting worse, was three now it's seven.",ph:"its guéting uérs, uóz thrí náu its séven"},
+      {pt:"É uns quatro, consigo suportar.",en:"About a four, I can manage.",ph:"abáut a fór, ái kán méneodj"},
+    ]},
+    {q:"How long have you had these symptoms?",pt:"Há quanto tempo tem esses sintomas?",answers:[
+      {pt:"Desde ontem à noite.",en:"Since last night.",ph:"sins last náit"},
+      {pt:"Há três dias.",en:"For three days.",ph:"for thrí dêiz"},
+      {pt:"Começou há uma semana.",en:"It started about a week ago.",ph:"it stártid abáut a uíik agóu"},
+      {pt:"Começou hoje de manhã.",en:"It started this morning.",ph:"it stártid dis móorning"},
+      {pt:"Há dois dias mais ou menos.",en:"About two days.",ph:"abáut tuu dêiz"},
+      {pt:"Sinto isso há um mês.",en:"I've had this for a month.",ph:"áiv hád dis for a mánth"},
+      {pt:"Começou há algumas horas.",en:"It started a few hours ago.",ph:"it stártid a fiú áuers agóu"},
+      {pt:"Tenho esses sintomas há anos.",en:"I've had these symptoms for years.",ph:"áiv hád díiz símptons for íers"},
+      {pt:"Piorou muito nas últimas horas.",en:"It's gotten much worse in the last few hours.",ph:"its góton mátch uérs in dê last fiú áuers"},
+      {pt:"Não sei ao certo quando começou.",en:"I'm not sure exactly when it started.",ph:"áim nót shúr igzáktli uén it stártid"},
+    ]},
+    {q:"Do you have your NHS number?",pt:"Você tem seu número do NHS?",answers:[
+      {pt:"Não, sou turista visitando minha família.",en:"No, I'm a tourist visiting my family.",ph:"nóu, áim a túrist víziting mái féimili"},
+      {pt:"Não tenho, sou visitante do Brasil.",en:"I don't have one, I'm visiting from Brazil.",ph:"ái dóunt háv uán, áim víziting from brozíl"},
+      {pt:"Como posso obter atendimento sendo turista?",en:"How can I get treatment as a tourist?",ph:"háu kán ái guét tríitment az a túrist?"},
+      {pt:"Não, minha família pode me ajudar com isso?",en:"No, can my family help me with this?",ph:"nóu, kán mái féimili hélp mi with dis?"},
+      {pt:"Não, cheguei há poucos dias.",en:"No, I arrived just a few days ago.",ph:"nóu, ái arráivd djást a fiú dêiz agóu"},
+      {pt:"Não, tenho seguro viagem.",en:"No, I have travel insurance.",ph:"nóu, ái háv trável inshúrans"},
+      {pt:"Não, pode verificar como proceder?",en:"No, can you check how to proceed?",ph:"nóu, kán yu tchék háu tu prosíid?"},
+      {pt:"Não sei o que é isso, pode me explicar?",en:"I'm not sure what that is, can you explain?",ph:"áim nót shúr uót dat iz, kán yu iksplêin?"},
+      {pt:"Não, vim do Brasil esta semana.",en:"No, I came from Brazil this week.",ph:"nóu, ái kêim from brozíl dis uíik"},
+      {pt:"Não, sou visitante temporário.",en:"No, I'm a temporary visitor.",ph:"nóu, áim a témpóreri vízitor"},
+    ]},
+    {q:"Are you pregnant or could you be pregnant?",pt:"Você está ou pode estar grávida?",answers:[
+      {pt:"Não, não estou grávida.",en:"No, I am not pregnant.",ph:"nóu, ái am nót prégnent"},
+      {pt:"Sim, estou grávida de três meses.",en:"Yes, I'm three months pregnant.",ph:"iés, áim thrí mánths prégnent"},
+      {pt:"Não é possível, sou homem.",en:"No, I'm male.",ph:"nóu, áim mêil"},
+      {pt:"Não sei, pode ser.",en:"I'm not sure, possibly.",ph:"áim nót shúr, pósioli"},
+      {pt:"Não, fiz exame recentemente.",en:"No, I had a test recently.",ph:"nóu, ái hád a tést ríisontli"},
+      {pt:"Não, uso anticoncepcional.",en:"No, I'm on contraception.",ph:"nóu, áim on kontrasépshn"},
+      {pt:"Passei pela menopausa.",en:"I've been through menopause.",ph:"áiv biin thruu ménopóuz"},
+      {pt:"Não, não é possível.",en:"No, that's not possible.",ph:"nóu, dats nót pósibol"},
+      {pt:"Não, tenho certeza.",en:"No, I'm certain.",ph:"nóu, áim sérten"},
+      {pt:"Sim, estou no segundo trimestre.",en:"Yes, I'm in my second trimester.",ph:"iés, áim in mái sékond tráimester"},
+    ]},
+    {q:"Have you had this before?",pt:"Você já teve isso antes?",answers:[
+      {pt:"Não, é a primeira vez.",en:"No, this is the first time.",ph:"nóu, dis iz dê férst táim"},
+      {pt:"Sim, tenho isso com frequência.",en:"Yes, I get this quite often.",ph:"iés, ái guét dis kuáit ófen"},
+      {pt:"Sim, mas nunca tão forte.",en:"Yes, but never this severe.",ph:"iés, bat névər dis sivíir"},
+      {pt:"Não que eu me lembre.",en:"Not that I recall.",ph:"nót dat ái rikól"},
+      {pt:"Sim, acontece todo ano.",en:"Yes, it happens every year.",ph:"iés, it hépenz évri íer"},
+      {pt:"Tive algo parecido ano passado.",en:"I had something similar last year.",ph:"ái hád sámthing símiler last íer"},
+      {pt:"Sim, já fiz tratamento para isso.",en:"Yes, I've had treatment for this before.",ph:"iés, áiv hád tríitment for dis bifór"},
+      {pt:"Não, nunca.",en:"No, never.",ph:"nóu, névər"},
+      {pt:"Sim, mas resolveu sozinho antes.",en:"Yes, but it resolved on its own before.",ph:"iés, bat it rizólvd on its óun bifór"},
+      {pt:"Mais ou menos, mas diferente.",en:"Sort of, but it felt different.",ph:"sórt ov, bat it félt díferent"},
+    ]},
+    {q:"We'll need to take some blood tests.",pt:"Precisaremos fazer exames de sangue.",answers:[
+      {pt:"Tudo bem, pode fazer.",en:"Okay, that's fine.",ph:"okêi, dats fáin"},
+      {pt:"Quanto tempo demora o resultado?",en:"How long will the results take?",ph:"háu long uil dê rizálts têik?"},
+      {pt:"Tenho medo de agulha.",en:"I'm afraid of needles.",ph:"áim afréid ov níidolz"},
+      {pt:"Preciso estar em jejum?",en:"Do I need to fast?",ph:"du ái níid tu fást?"},
+      {pt:"Onde fazem a coleta?",en:"Where do I go for the blood test?",ph:"uér du ái góu for dê blád tést?"},
+      {pt:"Pode me dar as instruções por escrito?",en:"Can you give me the instructions in writing?",ph:"kán yu guív mi di instrákshons in ráiting?"},
+      {pt:"Ok, quando devo vir?",en:"Okay, when should I come in?",ph:"okêi, uén shud ái kám in?"},
+      {pt:"Posso fazer hoje mesmo?",en:"Can I do it today?",ph:"kán ái du it tudêi?"},
+      {pt:"Minha família pode me acompanhar?",en:"Can my family come with me?",ph:"kán mái féimili kám with mi?"},
+      {pt:"Ok, minha família me ajudará com isso.",en:"Okay, my family will help me with that.",ph:"okêi, mái féimili uil hélp mi with dat"},
+    ]},
+    {q:"Can I help you? This is the pharmacy.",pt:"Posso ajudar? Aqui é a farmácia.",answers:[
+      {pt:"Você tem algo para resfriado?",en:"Do you have something for a cold?",ph:"du iuu háv sâmthing for a kôuld"},
+      {pt:"Preciso de algo para dor de cabeça.",en:"I need something for a headache.",ph:"ái níid sâmthing for a hédêik"},
+      {pt:"Tem algo para dor de estômago?",en:"Do you have anything for an upset stomach?",ph:"du iuu háv énithing for an âpset stâmak"},
+      {pt:"Preciso de curativos, por favor.",en:"I need some plasters, please.",ph:"ái níid sâm plásterz, plíiz"},
+    ]},
+    {q:"Is it for you or someone else?",pt:"É para você ou outra pessoa?",answers:[
+      {pt:"É para mim.",en:"It's for me.",ph:"its for mi"},
+      {pt:"É para minha esposa.",en:"It's for my wife.",ph:"its for mái uáif"},
+    ]},
+    {q:"You need a prescription for this.",pt:"Você precisa de receita para isso.",answers:[
+      {pt:"Tenho uma receita do Brasil.",en:"I have a prescription from Brazil.",ph:"ái háv a priskrípshon from brazíl"},
+      {pt:"Há algo parecido sem receita?",en:"Is there something similar without one?",ph:"iz dér sâmthing símilar uidáut uán"},
+      {pt:"Onde posso ver um médico hoje?",en:"Where can I see a doctor today?",ph:"uér kan ái síi a dóktor tudêi"},
+    ]},
+    {q:"Do you know how to take it?",pt:"Você sabe como tomar?",answers:[
+      {pt:"Quantas vezes por dia?",en:"How many times a day?",ph:"háu méni táimz a dêi"},
+      {pt:"Antes ou depois de comer?",en:"Before or after food?",ph:"bifór or áfter fúud"},
+      {pt:"Pode escrever para mim, por favor?",en:"Could you write it down for me, please?",ph:"kud iuu ráit it dáun for mi, plíiz"},
+      {pt:"Posso tomar com outros remédios?",en:"Can I take it with other medicines?",ph:"kan ái têik it with áder médsinz"},
+    ]},
+  ]},
+  bank:{label:"Banco / Dinheiro",icon:"🏦",color:'#10b981',questions:[
     {q:"How can I help you today?",pt:"Como posso ajudá-lo hoje?",answers:[
       {pt:"Gostaria de abrir uma conta corrente.",en:"I would like to open a current account.",ph:"ái uud láik tu óupen a kárent akáunt"},
       {pt:"Preciso trocar reais por libras.",en:"I need to exchange reais for pounds.",ph:"ái níid tu ikschéindj réiis for páundz"},
@@ -1713,8 +2000,8 @@ const SCENARIOS = {
       {pt:"Posso usar este cartão em outros países?",en:"Can I use this card in other countries?",ph:"kán ái iúuz dis kard in áder kántriis"},
       {pt:"Obrigado por toda a ajuda.",en:"Thank you for all your help.",ph:"thénk iuu for ól iór hélp"},
     ]},
-  ],},};
-
+  ]}
+};
 
 var keys = Object.keys(SCENARIOS);
 var scene = keys[0];
@@ -1767,35 +2054,38 @@ function audioHint(msg) {
 }
 
 // Voz gravada (feminina, britânica): toca como mídia, por isso o modo silencioso não corta.
-var REC_URL = './audio-v1.bin', recBuf = null, recPos = {}, recUrls = {}, player = new Audio();
-function loadRecordings() {
+var REC_URLS = ['./audio-v1.bin', './audio-v2.bin'], recPos = {}, recUrls = {}, recOk = 0, player = new Audio();
+function loadPack(url, level) {
   function read(res) {
     if (!res || !res.ok) throw new Error('audio');
     return res.arrayBuffer().then(function(buf) {
-      var n = new DataView(buf).getUint32(0, true), p = 4 + n;
-      JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))).forEach(function(x) { recPos[x[0]] = [p, x[1]]; p += x[1]; });
+      var n = new DataView(buf).getUint32(0, true), p = 4 + n, found = [];
+      JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))).forEach(function(x) { found.push([x[0], p, x[1]]); p += x[1]; });
       if (p !== buf.byteLength) throw new Error('audio incompleto');
-      recBuf = buf;
+      // o pacote mais novo substitui o antigo
+      found.forEach(function(x) { if (!recPos[x[0]] || recPos[x[0]][3] < level) { recPos[x[0]] = [buf, x[1], x[2], level]; delete recUrls[x[0]]; } });
+      recOk++;
     });
   }
-  if (!('caches' in window)) return fetch(REC_URL).then(read);
+  if (!('caches' in window)) return fetch(url).then(read);
   return caches.open('lr-audio-1').then(function(c) {
-    return c.match(REC_URL).then(function(hit) {
-      if (hit) return read(hit).catch(function(e) { return c.delete(REC_URL).then(function() { throw e; }); });
-      return fetch(REC_URL).then(function(res) { var copy = res.clone(); return read(res).then(function() { return c.put(REC_URL, copy); }); });
+    return c.match(url).then(function(hit) {
+      if (hit) return read(hit).catch(function(e) { return c.delete(url).then(function() { throw e; }); });
+      return fetch(url).then(function(res) { var copy = res.clone(); return read(res).then(function() { return c.put(url, copy); }); });
     });
   });
 }
+function loadRecordings() { return Promise.all(REC_URLS.map(loadPack)); }
 var recReady = /^https?:$/.test(location.protocol) ? loadRecordings() : Promise.reject();
 recReady.catch(function() {});
 
 function sayRecorded(text, btn) {
-  var pos = recBuf && recPos[text];
+  var pos = recPos[text];
   if (!pos) return false;
   stopSpeech();
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
   var id = sayId;
-  if (!recUrls[text]) recUrls[text] = URL.createObjectURL(new Blob([new Uint8Array(recBuf, pos[0], pos[1])], { type: 'audio/mpeg' }));
+  if (!recUrls[text]) recUrls[text] = URL.createObjectURL(new Blob([new Uint8Array(pos[0], pos[1], pos[2])], { type: 'audio/mpeg' }));
   player.src = recUrls[text];
   player.defaultPlaybackRate = player.playbackRate = audioSpeed;
   player.preservesPitch = player.webkitPreservesPitch = true;
@@ -2274,8 +2564,8 @@ function openAbout() {
   var sel = document.getElementById('lrVoice'), fem = femaleVoices();
   sel.innerHTML = '';
   fem.forEach(function(x) { var o = document.createElement('option'); o.value = x.voiceURI; o.textContent = x.name + ' (' + x.lang + ')'; sel.appendChild(o); });
-  if (recBuf && el) el.textContent = 'Voz gravada: feminina, britânica.';
-  sel.style.display = fem.length && !recBuf ? '' : 'none';
+  if (recOk && el) el.textContent = 'Voz gravada: feminina, britânica.';
+  sel.style.display = fem.length && !recOk ? '' : 'none';
   modal.style.display = 'flex';
   setTimeout(function() { if (box) box.style.transform = 'translateY(0)'; }, 10);
 }
