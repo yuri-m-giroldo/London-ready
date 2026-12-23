@@ -350,6 +350,106 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
   0%{opacity:1;transform:translateY(-20px) rotate(0deg);}
   100%{opacity:0;transform:translateY(110vh) rotate(720deg);}}
 
+/* ── LAYOUT v1.5: vidro, pílulas e folhas (cores e fontes do app) ── */
+:root{--g:rgba(255,255,255,.07);--g2:rgba(255,255,255,.05);--ge:rgba(255,255,255,.14);--gi:inset 0 1px 0 rgba(255,255,255,.16);--gs:0 22px 44px -26px rgba(0,0,0,.85);--ease:cubic-bezier(.2,.7,.2,1)}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid #7ab0ff;outline-offset:2px}
+button:active{transform:scale(.97)}
+html,body{overflow-x:clip}
+.app{max-width:720px;margin:0 auto}
+.lx-glass,.header,.lx-bar,.card,.nav-row{background:var(--g);border:1px solid var(--ge);box-shadow:var(--gi),var(--gs);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
+/* topo em cápsula */
+.header{position:relative;top:auto;margin:10px 12px 0;padding:8px 8px 8px 10px;border-radius:999px;gap:6px;justify-content:flex-start;background:rgba(10,16,34,.72)}
+.lx-ver{display:block;font:500 11px/1.2 Inter,sans-serif;color:#8a9bc2;letter-spacing:0}
+.logo-text{line-height:1.1;font-size:16px}.logo-wrap{gap:8px}.logo-icon{border-radius:50%;width:36px;height:36px}
+.lx-sp{flex:1}
+.lx-ic{min-width:40px;height:40px;flex:none;padding:0 10px;border-radius:999px;border:1px solid var(--ge);background:var(--g);color:#c5d0e8;font:700 13px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.lx-streak{padding:0 4px;color:#fb923c;font-size:13px;font-weight:700;white-space:nowrap}
+.xp-pill{height:40px;flex:none;padding:0 10px;white-space:nowrap}
+/* sub-barra: escolha de cenário e andamento */
+.lx-bar{position:sticky;top:8px;z-index:30;margin:8px 12px 0;padding:8px 8px 4px;border-radius:26px;background:rgba(16,23,44,.72)}
+.lx-row{display:flex;align-items:center;gap:10px}
+.lx-chip{flex:1;min-width:0;height:48px;display:flex;align-items:center;gap:10px;padding:0 14px 0 8px;border-radius:999px;border:1px solid rgba(79,142,247,.45);background:rgba(79,142,247,.16);color:#eef2fb;cursor:pointer;text-align:left;font-family:Inter,sans-serif}
+.lx-chip .em{width:34px;height:34px;flex:none;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:18px}
+.lx-chip .tx{flex:1;min-width:0}
+.lx-chip .lab{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7ab0ff}
+.lx-chip .val{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lx-chip svg{flex:none;color:#7ab0ff;transition:transform .2s var(--ease)}
+.lx-chip[aria-expanded=true] svg{transform:rotate(180deg)}
+.prog-label{padding:0 10px 0 2px;font-size:13px;color:#c5d0e8;font-weight:700;white-space:nowrap}
+.prog-dots{gap:3px;padding:0 8px}
+.prog-dot,.prog-dot.active,.prog-dot.done{height:22px;background:none;box-shadow:none;border-radius:0;display:flex;align-items:center}
+.prog-dot::before{content:'';width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.14);transition:background .2s,height .2s}
+.prog-dot.done::before{background:rgba(79,142,247,.6)}
+.prog-dot.active::before{background:#4f8ef7;height:8px;box-shadow:0 0 10px rgba(79,142,247,.7)}
+.prog-dot::after{inset:0 -1px}
+/* folha da pergunta */
+.card-wrap{padding:12px 12px 6px}
+.card{border-radius:24px;padding:18px 16px}
+.lx-head{display:flex;gap:12px;align-items:flex-start}
+.lx-num{width:40px;height:40px;flex:none;border-radius:50%;background:#FFC94A;color:#06080d;display:grid;place-items:center;font:700 17px 'Space Grotesk',sans-serif}
+.q-en{margin-bottom:0;padding-top:5px;flex:1}
+.q-pt-row{margin:12px 0 14px}
+.lx-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lx-pill,.lr-show,.btn-fav{height:46px;min-height:46px;margin:0;border-radius:999px;border:1px solid var(--ge);background:var(--g);color:#eef2fb;font:700 14px Inter,sans-serif;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.btn-fav{width:46px;padding:0;font-size:18px}
+/* botões de ouvir */
+.btn-listen-q,.btn-listen-a,.fav-btn-play{position:relative;overflow:hidden;isolation:isolate;width:auto;height:46px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(79,142,247,.5);background:rgba(79,142,247,.14);color:#cfe0ff;font:700 14px Inter,sans-serif;display:inline-flex;align-items:center;gap:9px;cursor:pointer;box-shadow:var(--gi);transition:background .18s var(--ease),color .18s var(--ease),box-shadow .25s var(--ease),transform .12s var(--ease)}
+.fav-btn-play{height:44px}
+.btn-listen-q:hover{color:#cfe0ff;border-color:rgba(79,142,247,.5);background:rgba(79,142,247,.14)}
+.btn-listen-q:active,.btn-listen-a:active,.fav-btn-play:active{transform:scale(.95)}
+.btn-listen-q.speaking,.btn-listen-a.speaking,.fav-btn-play.speaking{animation:none;background:#4f8ef7;border-color:#9cc3ff;color:#06080d;box-shadow:0 0 0 4px rgba(79,142,247,.25),0 0 26px rgba(79,142,247,.75)}
+/* quanto do áudio já tocou */
+.lx-fill{position:absolute;inset:0;z-index:-1;background:#9cc3ff;transform:scaleX(var(--p,0));transform-origin:left;opacity:0}
+.speaking .lx-fill{opacity:1}
+.lx-eq{width:18px;height:16px;display:inline-flex;align-items:center;gap:2px;flex:none}
+.lx-eq i{flex:1;height:100%;border-radius:2px;background:currentColor;transform:scaleY(.3)}
+.lx-eq i:nth-child(2){transform:scaleY(.75)}.lx-eq i:nth-child(3){transform:scaleY(.5)}.lx-eq i:nth-child(4){transform:scaleY(.25)}
+.speaking .lx-eq i{animation:lxeq .7s ease-in-out infinite alternate}
+.speaking .lx-eq i:nth-child(2){animation-duration:.5s}.speaking .lx-eq i:nth-child(3){animation-duration:.85s}.speaking .lx-eq i:nth-child(4){animation-duration:.6s}
+@keyframes lxeq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.lx-lb{display:grid}.lx-lb>*{grid-area:1/1;text-align:left}.lx-off{visibility:hidden}.speaking .lx-on{visibility:hidden}.speaking .lx-off{visibility:visible}
+/* respostas */
+.select-label{color:#8a9bc2;margin:20px 0 8px}
+.lr-find{min-height:46px;border-radius:999px;padding:0 18px;border-color:var(--ge);background:var(--g2)}
+.lr-find::placeholder{color:#8a9bc2}
+select.lr-find{border-radius:14px}
+.answer-list{max-height:none;overflow:visible;gap:8px}
+.answer-opt{min-height:48px;padding:12px 16px;border-radius:18px;border:1px solid var(--ge);background:var(--g2);font-size:14.5px;transition:background .15s,border-color .15s,transform .12s}
+.answer-opt.selected{box-shadow:0 0 0 1px #4f8ef7}
+.lx-more{width:100%;min-height:44px;margin-bottom:8px;border-radius:999px;border:1px dashed var(--ge);background:none;color:#7ab0ff;font:700 13px Inter,sans-serif;cursor:pointer}
+.result-box{border-radius:18px;margin-top:4px;scroll-margin:150px 0 96px}
+.result-row-label,.fav-scene-tag,.fav-q{color:#8a9bc2}
+.result-phonetic{border-radius:10px}
+/* rodapé em cápsula */
+.nav-row{bottom:calc(8px + env(safe-area-inset-bottom));margin:6px 12px 10px;padding:7px;border-radius:999px;background:rgba(10,16,34,.72)}
+.btn-prev{border-radius:50%;width:48px;height:48px;color:#c5d0e8}
+.btn-next{border-radius:999px;height:48px}
+.btn-restart,.ob-btn,.xp-btn-next,.xp-btn-repeat,.lr-note button,.lr-full button,.fav-btn-del{border-radius:999px!important}
+.fav-btn-del{min-height:44px;color:#c5d0e8}.fav-item{border-radius:18px}
+.lr-note{border-radius:20px;bottom:88px}
+#favModalBox,#aboutBox{border-radius:24px!important}
+/* escolha de cenário */
+.lx-pick{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(4,6,12,.72);animation:lxfade .15s}
+.lx-pick[hidden]{display:none}
+.lx-sheet{width:100%;max-width:620px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;border-radius:24px;background:#111827;border:1px solid var(--ge);box-shadow:var(--gi),0 -12px 50px rgba(0,0,0,.6);animation:lxup .26s var(--ease)}
+.lx-sh{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 18px}
+.lx-sh h2{flex:1;font:700 18px 'Space Grotesk',sans-serif;color:#f3f6fd}
+.lx-tot{display:flex;align-items:center;gap:10px;padding:0 18px 12px;font-size:12px;font-weight:600;color:#8a9bc2}
+.lx-tot>div:nth-child(2){flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+#globalProg{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4f8ef7,#FFC94A);transition:width .5s}
+#tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;width:auto;gap:8px;padding:2px 12px 14px;overflow-y:auto;overscroll-behavior:contain}
+@media (min-width:600px){#tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tab{display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-items:center;min-height:64px;padding:9px 12px 9px 9px;border-radius:18px;white-space:normal;text-align:left;color:#eef2fb;border-color:var(--ge);line-height:1.2;transition:background .15s,transform .12s}
+.tab .em{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:19px}
+.tab .nm{font-size:13.5px;font-weight:700;align-self:end}
+.tab .pg{font-size:11.5px;font-weight:600;color:#9fb0d4;align-self:start;margin-top:3px;font-variant-numeric:tabular-nums}
+.tab.full .pg{color:#3ecf8e}
+.tab.active{background:rgba(79,142,247,.22);border-color:#4f8ef7;color:#fff;box-shadow:0 0 0 1px #4f8ef7}
+@keyframes lxfade{from{opacity:0}}@keyframes lxup{from{transform:translateY(40px);opacity:0}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.header,.lx-bar,.nav-row{background:#0e1528}.card{background:#121a2e}}
+@media (max-width:374px){.tab{grid-template-columns:28px minmax(0,1fr);column-gap:7px;padding-left:7px}.tab .em{width:28px;height:28px;font-size:15px}.tab .nm{font-size:12px}.lx-ver,.xp-pill span+span{display:none}.lx-ic{min-width:36px;padding:0 9px}}
+@media (prefers-reduced-motion:reduce){.speaking .lx-eq i{transform:scaleY(.8)}}
 </style>
 </head>
 <body>
@@ -432,35 +532,23 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
 
 
 <div class="app">
-  <header class="header" style="flex-direction:column;padding:10px 16px;">
-    <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:8px;">
-      <div class="logo-wrap">
-        <div class="logo-icon">L</div>
-        <div class="logo-text">London<span>Ready</span></div>
-      </div>
-      <div style="font-size:11px;color:#6b7fa3;font-weight:500;">v1.4 &middot; ingl&ecirc;s brit&acirc;nico</div>
-    </div>
-    <div style="display:flex;align-items:center;gap:7px;width:100%;">
-      <button onclick="openAbout()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:999px;width:30px;height:30px;color:#8a9bc2;font-size:13px;font-weight:700;font-family:Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent;">i</button>
-      <button onclick="openFavDrawer()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:999px;padding:5px 10px;color:#8a9bc2;font-size:12px;font-weight:600;font-family:Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:4px;flex-shrink:0;-webkit-tap-highlight-color:transparent;">&#9733; <span id="favCount">0</span></button>
-      <div id="streakBadge" style="display:none;background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.3);border-radius:999px;padding:5px 9px;color:#fb923c;font-size:12px;font-weight:700;flex-shrink:0;">&#128293; <span id="streakVal">0</span></div>
-      <div style="flex:1;"></div>
-      <div class="xp-pill">&#9889; <span id="xpVal">0</span> <span style="opacity:.6;font-size:11px;">XP</span></div>
-    </div>
+  <header class="header">
+    <div class="logo-icon">L</div>
+    <div class="logo-text">London<span>Ready</span><small class="lx-ver">v1.5</small></div>
+    <div class="lx-sp"></div>
+    <div id="streakBadge" class="lx-streak" style="display:none;">&#128293;<span id="streakVal">0</span></div>
+    <div class="xp-pill">&#9889; <span id="xpVal">0</span></div>
+    <button class="lx-ic" onclick="openFavDrawer()" aria-label="Abrir favoritos">&#9733; <span id="favCount">0</span></button>
+    <button class="lx-ic" onclick="openAbout()" aria-label="Sobre o app">i</button>
   </header>
 
-  <div class="tabs-outer"><div class="tabs" id="tabs"></div></div>
-
-  <div style="padding:6px 16px 0;display:flex;align-items:center;gap:8px;">
-    <div style="flex:1;height:2px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;">
-      <div id="globalProg" style="height:100%;background:linear-gradient(90deg,#4f8ef7,#FFC94A);border-radius:99px;width:0%;transition:width .5s ease;"></div>
-    </div>
-    <div id="globalLabel" style="font-size:11px;color:#6b7fa3;font-weight:600;">0%</div>
-  </div>
-
-  <div class="prog-area">
-    <div class="prog-top">
-      <div class="cat-pill" id="catPill"></div>
+  <div class="lx-bar">
+    <div class="lx-row">
+      <button class="lx-chip" id="lxChip" aria-haspopup="dialog" aria-expanded="false" aria-controls="lxPick" onclick="openScenes()">
+        <span class="em" id="lxEm" aria-hidden="true"></span>
+        <span class="tx"><span class="lab">Cen&aacute;rio</span><span class="val" id="catPill"></span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
       <div class="prog-label" id="progLabel">1 / 10</div>
     </div>
     <div class="prog-dots" id="progDots"></div>
@@ -477,31 +565,22 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
         <div class="step" id="step3"><div class="step-num">3</div>Ou&ccedil;a em ingl&ecirc;s</div>
       </div>
 
-      <div class="q-top">
-        <div class="lang-badge">
-          <span class="flag-uk"><svg viewBox="0 0 60 40" width="22" height="14" style="display:block"><rect width="60" height="40" fill="#012169"/><path d="M0,0 60,40 M60,0 0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 60,40" stroke="#C8102E" stroke-width="4"/><path d="M60,0 0,40" stroke="#C8102E" stroke-width="4"/><rect x="25" width="10" height="40" fill="#fff"/><rect y="15" width="60" height="10" fill="#fff"/><rect x="26.5" width="7" height="40" fill="#C8102E"/><rect y="16.5" width="60" height="7" fill="#C8102E"/></svg></span>
-          <span class="lang-label">ingl&ecirc;s</span>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <button class="btn-listen-q" id="btnListenQ" aria-label="Ouvir pergunta" onclick="speak('q');setStep(1)">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9 9 0 0 1 0 13"/></svg>
-          </button>
-          <button id="btnSpeed" onclick="cycleSpeed()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:999px;padding:5px 10px;color:#8a9bc2;font-size:12px;font-weight:700;font-family:Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;">1.0x</button>
-          <button class="btn-fav" id="btnFav" aria-label="Favoritar" onclick="toggleFav()" style="display:none;">&#9734;</button>
-        </div>
-      </div>
-
-      <div class="q-en" id="qEn"></div>
-      <div class="divider"></div>
+      <div class="lx-head"><span class="lx-num" id="lxNum" aria-hidden="true">1</span><h1 class="q-en" id="qEn" lang="en"></h1></div>
       <div class="q-pt-row">
         <span class="flag-br"><svg viewBox="0 0 60 40" width="22" height="14" style="display:block"><rect width="60" height="40" fill="#009B3A"/><polygon points="30,4 55,20 30,36 5,20" fill="#FEDF00"/><circle cx="30" cy="20" r="8" fill="#002776"/></svg></span>
         <div class="q-pt" id="qPt"></div>
       </div>
+      <div class="lx-tools">
+        <button class="btn-listen-q" id="btnListenQ" onclick="speak('q');setStep(1)"><span class="lx-fill" aria-hidden="true"></span><span class="lx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lx-lb"><span class="lx-on">Ouvir pergunta</span><span class="lx-off">Parar</span></span></button>
+        <button class="lx-pill" id="btnSpeed" aria-label="Velocidade do &aacute;udio" onclick="cycleSpeed()">1.0x</button>
+        <button class="btn-fav" id="btnFav" aria-label="Favoritar" onclick="toggleFav()" style="display:none;">&#9734;</button>
+      </div>
 
-      <div style="margin-top:14px;">
+      <div>
         <div class="select-label">Como voc&ecirc; responderia?</div>
         <input class="lr-find" id="lrFind" type="search" placeholder="Buscar resposta" aria-label="Buscar resposta">
         <div class="answer-list" id="answerList"></div>
+        <button class="lx-more" id="lxMore" hidden></button>
         <div class="result-box" id="resultBox">
           <div class="result-row">
             <span class="flag-br"><svg viewBox="0 0 60 40" width="22" height="14" style="display:block"><rect width="60" height="40" fill="#009B3A"/><polygon points="30,4 55,20 30,36 5,20" fill="#FEDF00"/><circle cx="30" cy="20" r="8" fill="#002776"/></svg></span>
@@ -514,11 +593,10 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
           </div>
           <div class="result-en" id="rEn"></div>
           <div class="result-phonetic" id="rPhonetic"></div>
-          <button class="btn-listen-a" id="btnListenA" onclick="speak('a');setStep(3)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9 9 0 0 1 0 13"/></svg>
-            Ouvir em ingl&ecirc;s
-          </button>
-          <button class="lr-show" id="lrShow">Mostrar ao atendente</button>
+          <div class="lx-tools">
+            <button class="btn-listen-a" id="btnListenA" onclick="speak('a');setStep(3)"><span class="lx-fill" aria-hidden="true"></span><span class="lx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lx-lb"><span class="lx-on">Ouvir em ingl&ecirc;s</span><span class="lx-off">Parar</span></span></button>
+            <button class="lr-show" id="lrShow">Mostrar ao atendente</button>
+          </div>
         </div>
       </div>
     </div>
@@ -579,7 +657,7 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
       <div style="padding:20px;">
         <div style="text-align:center;margin-bottom:16px;">
           <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#0a2a6b,#c8102e);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;margin:0 auto 8px;">L</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.4</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.5</div>
           <div style="font-size:12px;color:#6b7fa3;margin-top:2px;">12 cen&aacute;rios &middot; ingl&ecirc;s brit&acirc;nico</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:12px;margin-bottom:8px;">
@@ -596,6 +674,13 @@ html,body{width:100%;max-width:100%;min-height:100vh;background:#06080d;color:#e
 
 </div>
 
+<div class="lx-pick" id="lxPick" role="dialog" aria-modal="true" aria-labelledby="lxPickT" onclick="if(event.target===this)closeScenes()" hidden>
+  <div class="lx-sheet">
+    <div class="lx-sh"><h2 id="lxPickT">Escolha o cen&aacute;rio</h2><button class="lx-ic" id="lxPickX" onclick="closeScenes()" aria-label="Fechar">&#215;</button></div>
+    <div class="lx-tot"><span>Seu progresso</span><div><div id="globalProg"></div></div><span id="globalLabel">0%</span></div>
+    <div id="tabs"></div>
+  </div>
+</div>
 <div class="lr-full" id="lrFull" role="dialog" aria-modal="true" aria-label="Frase para mostrar" hidden><p id="lrFullTxt" lang="en"></p><button id="lrClose">Fechar</button></div>
 <div class="lr-note" id="lrNote" role="status" hidden><span id="lrNoteTxt"></span><button id="lrOk">Entendi</button></div>
 
@@ -2028,12 +2113,30 @@ function femaleVoices() {
 }
 function getVoice() { return femaleVoices()[0] || null; }
 
+// Acende o botão enquanto o áudio toca e apaga assim que termina
+var litBtn = null;
+function light(btn) {
+  if (!btn) return;
+  litBtn = btn;
+  btn.style.setProperty('--p', 0);
+  btn.classList.add('speaking');
+  btn.setAttribute('aria-pressed', 'true');
+}
+function unlight() {
+  var els = document.querySelectorAll('.speaking');
+  for (var i = 0; i < els.length; i++) { els[i].classList.remove('speaking'); els[i].removeAttribute('aria-pressed'); els[i].style.removeProperty('--p'); }
+  litBtn = null;
+}
+function trackAudio(id) {
+  if (id !== sayId || !litBtn || player.paused) return;
+  if (player.duration) litBtn.style.setProperty('--p', Math.min(1, player.currentTime / player.duration).toFixed(3));
+  requestAnimationFrame(function() { trackAudio(id); });
+}
 function stopSpeech() {
   sayId++;
   player.pause();
   if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
-  var els = document.querySelectorAll('.speaking');
-  for (var i = 0; i < els.length; i++) els[i].classList.remove('speaking');
+  unlight();
 }
 
 // iPhone: toca mesmo no modo silencioso (precisa rodar dentro do toque)
@@ -2089,14 +2192,18 @@ function sayRecorded(text, btn) {
   player.src = recUrls[text];
   player.defaultPlaybackRate = player.playbackRate = audioSpeed;
   player.preservesPitch = player.webkitPreservesPitch = true;
-  if (btn) btn.classList.add('speaking');
-  player.onended = function() { if (id === sayId && btn) btn.classList.remove('speaking'); };
+  light(btn);
+  player.onended = player.onpause = function() { if (id === sayId) unlight(); };
+  player.onplaying = function() { trackAudio(id); };
   var p = player.play();
   if (p) p.catch(function(e) { if (id !== sayId || e.name === 'AbortError') return; delete recUrls[text]; sayDevice(text, btn); });
   return true;
 }
 
-function say(text, btn) { if (text && !sayRecorded(text, btn)) sayDevice(text, btn); }
+// Tocar de novo no botão aceso para o áudio
+function say(text, btn) {
+  if (btn && btn.classList.contains('speaking')) { stopSpeech(); return; }
+   if (text && !sayRecorded(text, btn)) sayDevice(text, btn); }
 
 function sayDevice(text, btn) {
   if (!text) return;
@@ -2104,7 +2211,7 @@ function sayDevice(text, btn) {
   stopSpeech();
   unlockAudio();
   var id = sayId;
-  if (btn) btn.classList.add('speaking');
+  light(btn);
   var fem = femaleVoices();
   if (!fem.length && speechSynthesis.getVoices().length && !lsGet('lr3_nofem')) {
     lsSet('lr3_nofem', '1');
@@ -2116,7 +2223,7 @@ function sayDevice(text, btn) {
     u.lang = 'en-GB'; u.rate = audioSpeed; u.pitch = 1;
     var v = fem[n];
     if (v) u.voice = v;
-    function off() { if (id === sayId && currentUtt === u && btn) btn.classList.remove('speaking'); }
+    function off() { if (id === sayId && currentUtt === u) unlight(); }
     u.onstart = function() { started = true; };
     u.onend = function() { started = true; off(); };
     u.onerror = off;
@@ -2165,6 +2272,18 @@ function setStep(n) {
 }
 
 // ── ANSWER LIST ──
+var showAll = false, SHORT = 5;
+function filterAnswers() {
+  var norm = function(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  var f = norm(document.getElementById('lrFind').value.trim()), o = document.querySelectorAll('.answer-opt'), ans = SCENARIOS[scene].questions[idx].answers;
+  for (var i = 0; i < o.length; i++) {
+    var ok = f ? norm(ans[i].pt + ' ' + ans[i].en).indexOf(f) >= 0 : (showAll || i < SHORT);
+    o[i].style.display = ok ? '' : 'none';
+  }
+  var m = document.getElementById('lxMore');
+  m.hidden = !!f || showAll || o.length <= SHORT;
+  m.textContent = 'Ver mais ' + (o.length - SHORT) + ' respostas';
+}
 function buildAnswerList(answers) {
   var list = document.getElementById('answerList');
   if (!list) return;
@@ -2179,6 +2298,8 @@ function buildAnswerList(answers) {
     btn.onclick = function() { selectAnswer(parseInt(this.getAttribute('data-ai'))); };
     list.appendChild(btn);
   }
+  showAll = false;
+  filterAnswers();
 }
 
 function selectAnswer(ai) {
@@ -2255,17 +2376,43 @@ function init() {
   updateFavCount();
   updateStreak();
 
-  var tabsEl = document.getElementById('tabs');
-  tabsEl.innerHTML = '';
-  for (var ki = 0; ki < keys.length; ki++) {
-    var b = document.createElement('button');
-    b.className = 'tab' + (keys[ki] === scene ? ' active' : '');
-    b.textContent = SCENARIOS[keys[ki]].icon + ' ' + SCENARIOS[keys[ki]].label;
-    b.setAttribute('data-scene', keys[ki]);
-    b.onclick = function() { switchScene(this.getAttribute('data-scene')); };
-    tabsEl.appendChild(b);
-  }
+  buildScenes();
   render();
+}
+
+function buildScenes() {
+  var el = document.getElementById('tabs');
+  el.innerHTML = '';
+  keys.forEach(function(k) {
+    var s = SCENARIOS[k], total = s.questions.length, done = 0;
+    for (var i = 0; i < total; i++) if (practiced[k + ':' + i]) done++;
+    var b = document.createElement('button');
+    b.className = 'tab' + (k === scene ? ' active' : '') + (done === total ? ' full' : '');
+    b.setAttribute('data-scene', k);
+    if (k === scene) b.setAttribute('aria-current', 'true');
+    [['em', s.icon], ['nm', s.label], ['pg', done === total ? '\u2713 Conclu\u00eddo' : done + ' de ' + total]].forEach(function(x) {
+      var sp = document.createElement('span'); sp.className = x[0]; sp.textContent = x[1];
+      if (x[0] === 'em') sp.setAttribute('aria-hidden', 'true');
+      b.appendChild(sp);
+    });
+    b.onclick = function() { closeScenes(); stopSpeech(); switchScene(k); window.scrollTo(0, 0); };
+    el.appendChild(b);
+  });
+}
+function openScenes() {
+  buildScenes();
+  document.getElementById('lxPick').hidden = false;
+  document.getElementById('lxChip').setAttribute('aria-expanded', 'true');
+  document.documentElement.style.overflow = 'hidden';
+  var cur = document.querySelector('.tab.active');
+  if (cur) cur.focus({ preventScroll: true });
+}
+function closeScenes() {
+  if (document.getElementById('lxPick').hidden) return;
+  document.getElementById('lxPick').hidden = true;
+  document.getElementById('lxChip').setAttribute('aria-expanded', 'false');
+  document.documentElement.style.overflow = '';
+  document.getElementById('lxChip').focus({ preventScroll: true });
 }
 
 function switchScene(k) {
@@ -2286,7 +2433,9 @@ function render() {
   var q = s.questions[idx];
   currentAnswer = null;
 
-  document.getElementById('catPill').textContent = s.icon + ' ' + s.label;
+  document.getElementById('catPill').textContent = s.label;
+  document.getElementById('lxEm').textContent = s.icon;
+  document.getElementById('lxNum').textContent = idx + 1;
   document.getElementById('progLabel').textContent = (idx + 1) + ' / ' + total;
 
   var dotsEl = document.getElementById('progDots');
@@ -2295,6 +2444,7 @@ function render() {
     var d = document.createElement('button');
     d.className = 'prog-dot' + (i === idx ? ' active' : (practiced[scene + ':' + i] ? ' done' : ''));
     d.setAttribute('data-dot', i);
+    d.setAttribute('aria-label', 'Pergunta ' + (i + 1));
     d.onclick = function() { stopSpeech(); idx = parseInt(this.getAttribute('data-dot')); render(); };
     dotsEl.appendChild(d);
   }
@@ -2435,11 +2585,11 @@ function openFavDrawer() {
 
       var lb = document.createElement('button');
       lb.className = 'fav-btn-play';
-      lb.textContent = 'Ouvir';
+      lb.innerHTML = '<span class="lx-fill" aria-hidden="true"></span><span class="lx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lx-lb"><span class="lx-on">Ouvir</span><span class="lx-off">Parar</span></span>';
       lb.setAttribute('data-fi', i);
       lb.onclick = function() {
         var fi = parseInt(this.getAttribute('data-fi'));
-        if (favorites[fi]) speakText(favorites[fi].en);
+        if (favorites[fi]) say(favorites[fi].en, this);
       };
 
       var rb = document.createElement('button');
@@ -2463,6 +2613,7 @@ function openFavDrawer() {
 }
 
 function closeFavDrawer() {
+  stopSpeech();
   var modal = document.getElementById('favModal');
   var box = document.getElementById('favModalBox');
   if (box) box.style.transform = 'translateY(100%)';
@@ -2588,17 +2739,14 @@ window.addEventListener('load', function() {
 // ── BUSCA, TELA CHEIA E OFFLINE ──
 (function() {
   var $ = function(id) { return document.getElementById(id); };
-  var norm = function(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
-  $('lrFind').oninput = function() {
-    var f = norm(this.value), o = document.querySelectorAll('.answer-opt'), ans = SCENARIOS[scene].questions[idx].answers;
-    for (var i = 0; i < o.length; i++) o[i].style.display = norm(ans[i].pt + ' ' + ans[i].en).indexOf(f) >= 0 ? '' : 'none';
-  };
+  $('lrFind').oninput = filterAnswers;
+  $('lxMore').onclick = function() { showAll = true; filterAnswers(); };
   $('lrShow').onclick = function() {
     if (!currentAnswer) return;
     stopSpeech(); $('lrFullTxt').textContent = currentAnswer.en; $('lrFull').hidden = false; $('lrClose').focus();
   };
   $('lrClose').onclick = function() { $('lrFull').hidden = true; $('lrShow').focus(); };
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !$('lrFull').hidden) $('lrClose').click(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !$('lrFull').hidden) $('lrClose').click(); else if (e.key === 'Escape') closeScenes(); });
   $('lrOk').onclick = function() { $('lrNote').hidden = true; };
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
