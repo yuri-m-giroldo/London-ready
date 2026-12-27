@@ -557,6 +557,90 @@ select.lr-find{border-radius:14px}
 .lx-bar2 i{display:block;height:100%;background:#4f8ef7;border-radius:99px}
 .lx-count{margin:2px 4px 8px}
 @media (max-width:374px){.lx-streak{display:none!important}.header{gap:4px}.header .logo-icon{display:none}.header{padding-left:16px}}
+/* ── v1.8: telas compactas, com o mínimo de rolagem ── */
+.app{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.header{margin:6px 10px 0;padding:4px 5px 4px 7px;min-height:46px}
+.header .logo-icon{width:32px;height:32px;font-size:15px}
+.header .logo-text{font-size:16px;line-height:1.05}
+.header .xp-pill,.header .lx-ic,.header .lx-streak{height:36px;min-height:36px}
+.lx-bar{margin-top:6px;padding:5px 6px 2px}
+.lx-chip{height:42px}.lx-chip .em{width:30px;height:30px;font-size:16px}
+.lx-mini{height:42px}
+.prog-dot,.prog-dot.active,.prog-dot.done{height:16px}
+.lx-nav{padding:4px}.lx-nav button{height:50px}
+.card-wrap{padding:8px 12px 0;flex:none}
+.card{padding:14px;border-radius:22px}
+#lxSteps,#lxNum,.q-pt-row .flag-br,#btnPrev{display:none!important}
+.q-en{font-size:20px;line-height:1.25;padding-top:0}
+.q-pt-row{margin:4px 0 10px}
+.q-ph{margin:-4px 0 10px}
+.lx-tools{gap:6px;flex-wrap:nowrap}
+.lx-tools>button{height:42px;min-height:42px;flex:1 1 0;min-width:0;width:auto;margin:0;padding:0 8px;gap:7px;justify-content:center;white-space:nowrap;font-size:13.5px}
+.lx-tools>#btnSpeed,.lx-tools>#btnFav{flex:0 0 50px;padding:0}
+.lx-tools svg{flex:none}
+.lx-ask{display:flex;align-items:center;gap:6px;min-height:36px;margin:8px 0 6px}
+.lx-ask .select-label{flex:1;margin:0}
+.lx-ask button{height:36px;min-height:36px;width:auto;margin:0;padding:0 13px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--ge);background:var(--g);color:#9cc3ff;font:700 12.5px Inter,sans-serif;cursor:pointer}
+.lr-find{min-height:42px;margin:0 0 6px}
+.answer-list{gap:6px}
+.answer-opt{min-height:44px;padding:9px 15px;font-size:14.5px;line-height:1.3;border-radius:16px}
+.picked .lx-ask,.picked .lr-find,.picked .answer-list{display:none!important}
+.result-box{margin-top:12px;padding:13px 12px 12px;scroll-margin:0}
+.result-box .result-row{display:none!important}
+.result-pt{margin:0 0 3px;font-size:14px}
+.result-en{font-size:20px;line-height:1.28;margin-bottom:6px}
+.result-phonetic{margin-bottom:11px}
+.nav-row{margin:8px 12px 0;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn-next{height:48px}
+.lx-view{padding:8px 12px 0}
+.lx-view h2{font-size:20px}
+.lx-lead{font-size:13.5px;line-height:1.42;margin:3px 0 9px}
+.lx-sec{margin:12px 4px 6px}
+.lx-seg{margin-bottom:9px;padding:3px}.lx-seg button{min-height:38px}
+.lx-grid{gap:7px}
+.lx-view .tab{min-height:54px;padding:6px 10px 6px 8px}
+.lx-line{gap:6px;margin-bottom:6px}
+.lx-say{min-height:54px;padding:7px 12px;border-radius:16px}.lx-say b{font-size:14.5px}.lx-say span.en{margin-top:1px}.lx-say span.ph{margin-top:0}
+.lx-big{width:46px;border-radius:16px}
+.lx-cta{min-height:48px;margin-top:9px}
+.lx-two{margin-top:9px}.lx-two button{min-height:48px}
+.lx-mid{padding:4px 0 8px}.lx-mid .btn-listen-q{height:52px}
+.lx-bar2{margin:4px 0 9px;height:5px}
+.lx-count{margin:0 2px 6px}
+.lx-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lx-top .lx-back{width:42px;height:42px;min-height:42px;padding:0;margin:0;flex:none;font-size:18px}
+.lx-top b{display:block;font:700 16px/1.2 'Space Grotesk',sans-serif;color:#f3f6fd}
+.lx-top small{display:block;font:600 12px/1.3 Inter,sans-serif;color:#7ab0ff}
+.lx-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
+.lx-tabs button{min-height:42px;padding:4px 10px;border-radius:999px;border:1px solid var(--ge);background:var(--g2);color:#c5d0e8;font:700 13px/1.15 Inter,sans-serif;cursor:pointer}
+.lx-tabs .sos{color:#ff9d9d;border-color:rgba(255,107,107,.45)}
+.lx-tabs button[aria-pressed=true]{background:#4f8ef7;border-color:#4f8ef7;color:#06080d}
+.lx-tabs .sos[aria-pressed=true]{background:#ff6b6b;border-color:#ff6b6b}
+.lx-pg{display:flex;align-items:center;gap:8px;margin-top:3px}
+.lx-pg button{min-height:46px;border-radius:999px;border:1px solid var(--ge);background:var(--g);color:#eef2fb;font:700 13.5px Inter,sans-serif;cursor:pointer;padding:0 8px}
+.lx-pg .ar{width:52px;flex:none;font-size:18px}.lx-pg .ar:disabled{opacity:.3}
+.lx-pg .ad{flex:1;min-width:0;background:#FFC94A;border-color:#FFC94A;color:#06080d}.lx-pg .ad:disabled{background:none;border-color:rgba(62,207,142,.5);color:#3ecf8e}
+.lx-pg span{min-width:36px;text-align:center;font:700 13px Inter,sans-serif;color:#9fb0d4}
+.cn-card{flex-direction:column;align-items:stretch;gap:6px;padding:6px 6px 9px;margin:0;border-radius:18px}
+.cn-card .cn-th{width:100%;height:clamp(48px,8.8vh,86px);border-radius:13px}
+.cn-card .cn-tx{padding:0 5px;flex:none}.cn-card .cn-tx b{font-size:14px;line-height:1.2}
+.cn-ln{display:flex;align-items:center;gap:7px;margin-top:5px}.cn-ln small{margin:0!important;white-space:nowrap;font-size:11.5px!important}
+.cn-ln .cn-dots{flex:1;gap:3px}
+.cn-st svg{max-height:29vh}
+.cn-st.sm svg{max-height:min(20vh,160px)}
+.cn-steps{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cn-sg{min-height:62px;margin:0;padding:7px 9px;gap:9px;border-radius:18px}
+.cn-sg .n{width:32px;height:32px;font-size:14px}.cn-sg b{font-size:14px}.cn-sg small{font-size:11.5px;line-height:1.25}
+.cn-sub{min-height:92px;padding:9px 4px 4px}
+.cn-ct{margin:2px 0 9px}.cn-ct button{width:46px;height:46px}.cn-ct .pl{width:58px;height:58px}
+.cn-rec{margin-top:10px}.cn-rec button{min-height:50px}
+.cn-msg{margin-top:8px}
+.cn-w{margin:7px 0;gap:6px}.cn-w button{min-height:42px;padding:0 12px}
+.cn-op{min-height:48px;padding:8px 14px;margin-bottom:6px;border-radius:16px}
+.cn-tip{padding:10px 14px;margin-bottom:6px}
+.cn-tg{width:100%;height:42px;min-height:42px}
+@media (max-width:374px){.lx-tools>button{font-size:12.5px;padding:0 5px;gap:5px}.lx-tools>#btnSpeed,.lx-tools>#btnFav{flex-basis:44px}.cn-sg small{font-size:11px}}
+@media (max-height:700px){.lx-tools>button{height:40px;min-height:40px}.answer-opt{min-height:42px;padding:7px 14px}.q-en{font-size:18.5px}.result-en{font-size:18px}.result-box{margin-top:8px;padding:10px}.lx-say{min-height:48px;padding:5px 12px}.lx-line{margin-bottom:5px}.lx-tabs button{min-height:38px}.btn-next{height:44px}.card{padding:11px 13px}.lx-nav button{height:46px}.app{padding-bottom:calc(74px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -641,7 +725,7 @@ select.lr-find{border-radius:14px}
 <div class="app">
   <header class="header">
     <div class="logo-icon">L</div>
-    <div class="logo-text">London<span>Ready</span><small class="lx-ver">v1.7</small></div>
+    <div class="logo-text">London<span>Ready</span><small class="lx-ver">v1.8</small></div>
     <div class="lx-sp"></div>
     <div id="streakBadge" class="lx-streak" style="display:none;">&#128293;<span id="streakVal">0</span></div>
     <div class="xp-pill">&#9889; <span id="xpVal">0</span></div>
@@ -670,7 +754,7 @@ select.lr-find{border-radius:14px}
         <button id="segR" onclick="setSide('')">Eu respondo</button><button id="segA" onclick="setSide('_a')">Eu pergunto</button>
       </div>
       <!-- Steps -->
-      <div style="display:flex;align-items:center;margin-bottom:12px;">
+      <div id="lxSteps" style="display:flex;align-items:center;margin-bottom:12px;">
         <div class="step active" id="step1"><div class="step-num">1</div><span id="st1"></span></div>
         <div class="step-div"></div>
         <div class="step" id="step2"><div class="step-num">2</div><span id="st2"></span></div>
@@ -687,15 +771,14 @@ select.lr-find{border-radius:14px}
       <div class="lx-tools">
         <button class="btn-listen-q" id="btnListenQ" onclick="speak('q');setStep(1)"><span class="lx-fill" aria-hidden="true"></span><span class="lx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lx-lb"><span class="lx-on" id="qLbl">Ouvir pergunta</span><span class="lx-off">Parar</span></span></button>
         <button class="lx-pill" id="btnSpeed" aria-label="Velocidade do &aacute;udio" onclick="cycleSpeed()">1.0x</button>
-        <button class="lr-show" id="lrShowQ">Mostrar</button>
+        <button class="lr-show" id="lrShowQ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>Mostrar</button>
         <button class="btn-fav" id="btnFav" aria-label="Favoritar" onclick="toggleFav()" style="display:none;">&#9734;</button>
       </div>
 
       <div>
-        <div class="select-label" id="selLbl"></div>
+        <div class="lx-ask"><div class="select-label" id="selLbl"></div><button id="lrFindBtn" aria-label="Buscar resposta" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button id="lxMore" hidden></button></div>
         <input class="lr-find" id="lrFind" type="search" placeholder="Buscar resposta" aria-label="Buscar resposta">
         <div class="answer-list" id="answerList"></div>
-        <button class="lx-more" id="lxMore" hidden></button>
         <div class="result-box" id="resultBox">
           <div class="result-row">
             <span class="flag-br"><svg viewBox="0 0 60 40" width="22" height="14" style="display:block"><rect width="60" height="40" fill="#009B3A"/><polygon points="30,4 55,20 30,36 5,20" fill="#FEDF00"/><circle cx="30" cy="20" r="8" fill="#002776"/></svg></span>
@@ -709,8 +792,9 @@ select.lr-find{border-radius:14px}
           <div class="result-en" id="rEn"></div>
           <div class="result-phonetic" id="rPhonetic"></div>
           <div class="lx-tools">
-            <button class="btn-listen-a" id="btnListenA" onclick="speak('a');setStep(3)"><span class="lx-fill" aria-hidden="true"></span><span class="lx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lx-lb"><span class="lx-on">Ouvir em ingl&ecirc;s</span><span class="lx-off">Parar</span></span></button>
-            <button class="lr-show" id="lrShow">Mostrar ao atendente</button>
+            <button class="btn-listen-a" id="btnListenA" onclick="speak('a');setStep(3)"><span class="lx-fill" aria-hidden="true"></span><span class="lx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lx-lb"><span class="lx-on">Ouvir</span><span class="lx-off">Parar</span></span></button>
+            <button class="lr-show" id="lrShow" aria-label="Mostrar em letras grandes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>Mostrar</button>
+            <button class="lr-show" id="lrSwap" aria-label="Trocar resposta"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>Trocar</button>
           </div>
         </div>
       </div>
@@ -787,7 +871,7 @@ select.lr-find{border-radius:14px}
       <div style="padding:20px;">
         <div style="text-align:center;margin-bottom:16px;">
           <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#0a2a6b,#c8102e);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;margin:0 auto 8px;">L</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.7</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.8</div>
           <div style="font-size:12px;color:#6b7fa3;margin-top:2px;">12 cen&aacute;rios &middot; 8 cenas &middot; ingl&ecirc;s brit&acirc;nico</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:12px;margin-bottom:8px;">
@@ -1379,17 +1463,30 @@ function setStep(n) {
 }
 
 // ── ANSWER LIST ──
-var showAll = false, SHORT = 5;
+var ansPage = 0, SHORT = 5;
+// mostra quantas respostas couberem na tela, de 3 a 5
+function fitAnswers() {
+  var n = document.querySelectorAll('.answer-opt').length, over = true;
+  if (document.getElementById('v-train').hidden) return;
+  for (SHORT = 5; ; SHORT--) {
+    over = false;
+    for (ansPage = 0; ansPage * SHORT < n && !over; ansPage++) { filterAnswers(); over = document.documentElement.scrollHeight > window.innerHeight; }
+    if (!over || SHORT === 3) break;
+  }
+  ansPage = 0; filterAnswers();
+  document.getElementById('lrFindBtn').hidden = n <= SHORT;
+}
 function filterAnswers() {
   var norm = function(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
   var f = norm(document.getElementById('lrFind').value.trim()), o = document.querySelectorAll('.answer-opt'), ans = SCENARIOS[scene].questions[idx].answers;
   for (var i = 0; i < o.length; i++) {
-    var ok = f ? norm(ans[i].pt + ' ' + ans[i].en).indexOf(f) >= 0 : (showAll || i < SHORT);
+    var ok = f ? norm(ans[i].pt + ' ' + ans[i].en).indexOf(f) >= 0 : Math.floor(i / SHORT) === ansPage;
     o[i].style.display = ok ? '' : 'none';
   }
   var m = document.getElementById('lxMore');
-  m.hidden = !!f || showAll || o.length <= SHORT;
-  m.textContent = 'Ver mais ' + (o.length - SHORT) + ' respostas';
+  m.hidden = !!f || o.length <= SHORT;
+  m.textContent = 'Outras \u21bb';
+  m.setAttribute('aria-label', 'Ver outras respostas');
 }
 function buildAnswerList(answers) {
   var list = document.getElementById('answerList');
@@ -1405,7 +1502,8 @@ function buildAnswerList(answers) {
     btn.onclick = function() { selectAnswer(parseInt(this.getAttribute('data-ai'))); };
     list.appendChild(btn);
   }
-  showAll = false;
+  ansPage = 0;
+  document.getElementById('cardWrap').classList.remove('picked');
   filterAnswers();
 }
 
@@ -1423,6 +1521,7 @@ function selectAnswer(ai) {
   document.getElementById('rPhonetic').hidden = !a.ph;
   var it = curItem(); addSrs(it.en, it.pt, it.ph);
   document.getElementById('resultBox').classList.add('visible');
+  document.getElementById('cardWrap').classList.add('picked');
   var key = qk(scene, idx);
   if (!practiced[key]) {
     practiced[key] = true;
@@ -1436,10 +1535,7 @@ function selectAnswer(ai) {
   if (fb) fb.style.display = '';
   updateFavBtn();
   setStep(2);
-  setTimeout(function() {
-    var rb = document.getElementById('resultBox');
-    if (rb) rb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, 100);
+  window.scrollTo(0, 0);
 }
 
 // ── PROGRESSO GLOBAL ──
@@ -1563,13 +1659,13 @@ function render() {
   document.getElementById('qPt').textContent = q.pt;
   var me = !!q.me, T = function(id, t) { document.getElementById(id).textContent = t; };
   T('st1', me ? 'Pergunte' : 'Ouça'); T('st2', me ? 'Respostas' : 'Escolha'); T('st3', me ? 'Ouça' : 'Ouça em inglês');
-  T('qLbl', me ? 'Ouvir minha frase' : 'Ouvir pergunta');
-  T('selLbl', me ? 'O que podem te responder' : 'Como você responderia?');
+  T('qLbl', 'Ouvir');
+  T('selLbl', me ? 'Podem responder' : 'Sua resposta');
   T('rLbl', me ? 'significa' : 'você quis dizer');
   T('qPh', q.ph || ''); document.getElementById('qPh').hidden = !q.ph;
   document.getElementById('lrShowQ').hidden = !me;
   document.getElementById('lrShow').hidden = me;
-  document.getElementById('lrFind').hidden = q.answers.length <= SHORT;
+  document.getElementById('lrFind').hidden = true; document.getElementById('lrFindBtn').hidden = q.answers.length <= SHORT; document.getElementById('lrFindBtn').setAttribute('aria-expanded', 'false');
   document.getElementById('lxSeg').hidden = !SCENARIOS[baseOf(scene) + '_a'];
   document.getElementById('segR').setAttribute('aria-pressed', String(!me));
   document.getElementById('segA').setAttribute('aria-pressed', String(me));
@@ -1586,6 +1682,7 @@ function render() {
 
   setStep(0);
   updateGlobalProgress();
+  fitAnswers();
 }
 
 function nav(dir) {
@@ -1893,6 +1990,12 @@ function placeRow(x) {
   e.textContent = x[2]; e.lang = 'pt'; p.textContent = x[0]; p.className = 'ds';
   return r;
 }
+function topRow(fn, title, sub) {
+  var t = el('div', 'lx-top'), b = btn('lx-pill lx-back', '\u2190', fn), x = el('div');
+  b.setAttribute('aria-label', 'Voltar');
+  x.appendChild(el('b', '', title)); if (sub) x.appendChild(el('small', '', sub));
+  t.appendChild(b); t.appendChild(x); return t;
+}
 var fullFrom = null;
 function showFull(text, from) {
   stopSpeech(); fullFrom = from;
@@ -1914,14 +2017,16 @@ function setView(v) {
   window.scrollTo(0, 0);
 }
 function fresh(id) { var e = document.getElementById('v-' + id); e.innerHTML = ''; return e; }
+var nowTab = 0;
 function drawNow() {
-  var v = fresh('now');
-  v.appendChild(el('h2', '', 'Preciso agora'));
-  v.appendChild(el('p', 'lx-lead', 'Toque na frase para o celular falar. O botão ao lado mostra em letras grandes.'));
-  QUICK.forEach(function(g) {
-    v.appendChild(el('div', 'lx-sec' + (g[0].indexOf('999') > 0 ? ' sos' : ''), g[0]));
-    g[1].forEach(function(x) { v.appendChild(sayRow(x[0], x[1], x[2], true)); });
+  var v = fresh('now'), t = el('div', 'lx-tabs');
+  v.appendChild(el('p', 'lx-lead', 'Toque para ouvir. O botão ao lado mostra em letras grandes.'));
+  QUICK.forEach(function(g, i) {
+    var b = btn(g[0].indexOf('999') > 0 ? 'sos' : '', g[0], function() { nowTab = i; stopSpeech(); drawNow(); });
+    b.setAttribute('aria-pressed', String(i === nowTab)); t.appendChild(b);
   });
+  v.appendChild(t);
+  QUICK[nowTab][1].forEach(function(x) { v.appendChild(sayRow(x[0], x[1], x[2], true)); });
 }
 
 // ── REVISÃO: o que você erra volta antes ──
@@ -1943,7 +2048,7 @@ function revHome() {
     v.appendChild(el('p', 'lx-lead', due.length + (due.length === 1 ? ' frase para hoje.' : ' frases para hoje.') + ' O que você errar volta logo. O que acertar demora mais.'));
     v.appendChild(btn('lx-cta', 'Começar', function() { revRun(dueList().slice(0, 20), 0); }));
   } else if (total) {
-    v.appendChild(el('p', 'lx-lead', 'Tudo em dia. Você tem ' + total + ' frases na revisão, e elas voltam nos próximos dias.'));
+    v.appendChild(el('p', 'lx-lead', 'Tudo em dia. ' + (total === 1 ? 'Você tem 1 frase na revisão. Ela volta' : 'Você tem ' + total + ' frases na revisão. Elas voltam') + ' nos próximos dias.'));
     v.appendChild(btn('lx-cta', 'Praticar mais', function() { setView('train'); }));
   } else {
     v.appendChild(el('p', 'lx-lead', 'As respostas que você pratica entram aqui sozinhas. Quer começar pelas frases da imigração?'));
@@ -1984,46 +2089,45 @@ function revRun(queue, done) {
 }
 
 // ── PALAVRAS ──
+var vocTab = 1;
 function vocHome() {
-  var v = fresh('voc'), g;
-  v.appendChild(el('h2', '', 'Palavras'));
-  v.appendChild(el('p', 'lx-lead', 'Escolha um tema para ouvir e treinar.'));
+  var v = fresh('voc'), g = el('div', 'lx-grid');
+  stopSpeech(); window.scrollTo(0, 0);
+  v.appendChild(segBar([[1, 'Lugares de Londres'], [0, 'Vocabulário']], vocTab, function(x) { vocTab = x; vocHome(); }));
   VOCAB.forEach(function(c, i) {
-    if (i === 0 || !!c[3] !== !!VOCAB[i - 1][3]) {
-      v.appendChild(el('div', 'lx-sec', c[3] ? 'Lugares de Londres' : 'Vocabulário'));
-      g = el('div', 'lx-grid'); v.appendChild(g);
-    }
-    var b = btn('tab', '', function() { vocList(i, false); });
+    if (!!c[3] !== !!vocTab) return;
+    var b = btn('tab', '', function() { vocList(i, false, 0); });
     var em = el('span', 'em', c[1]); em.setAttribute('aria-hidden', 'true');
     b.appendChild(em); b.appendChild(el('span', 'nm', c[0])); b.appendChild(el('span', 'pg', c[2].length + (c[3] ? ' lugares' : ' palavras')));
     g.appendChild(b);
   });
+  v.appendChild(g);
 }
-function vocList(i, test) {
-  var v = fresh('voc'), c = VOCAB[i], seg = el('div', 'lx-seg');
+// quantas linhas cabem na tela, sem rolar
+function fitRows(used, row) { return Math.max(3, Math.min(8, Math.floor((window.innerHeight - used) / row))); }
+function vocList(i, test, pg) {
+  var v = fresh('voc'), c = VOCAB[i], n = fitRows(285, 76), pages = Math.ceil(c[2].length / n);
+  pg = Math.min(pg || 0, pages - 1);
   stopSpeech(); window.scrollTo(0, 0);
-  v.appendChild(btn('lx-pill lx-back', '\u2190 Temas', vocHome));
-  v.appendChild(el('h2', '', c[1] + ' ' + c[0]));
-  v.appendChild(el('p', 'lx-lead', c[3] ? (test ? 'Leia o nome em voz alta. Toque para conferir e ouvir.' : 'Toque no lugar para ouvir o nome.') : (test ? 'Tente dizer em inglês. Toque para conferir e ouvir.' : 'Toque na palavra para ouvir.')));
-  [['Ver tudo', false], ['Testar', true]].forEach(function(x) {
-    var b = btn('', x[0], function() { vocList(i, x[1]); }); b.setAttribute('aria-pressed', String(x[1] === test)); seg.appendChild(b);
-  });
-  v.appendChild(seg);
-  c[2].forEach(function(x) { var r = c[3] ? placeRow(x) : sayRow(x[0], x[1], x[2]); if (test) r.firstChild.classList.add('hid'); v.appendChild(r); });
+  v.appendChild(topRow(vocHome, c[1] + ' ' + c[0], test ? 'Diga em voz alta e toque para conferir' : 'Toque para ouvir'));
+  v.appendChild(segBar([[false, 'Ver tudo'], [true, 'Testar']], test, function(x) { vocList(i, x, pg); }));
+  c[2].slice(pg * n, pg * n + n).forEach(function(x) { var r = c[3] ? placeRow(x) : sayRow(x[0], x[1], x[2]); if (test) r.firstChild.classList.add('hid'); v.appendChild(r); });
+  var p = el('div', 'lx-pg'), a = btn('ar', '\u2190', function() { vocList(i, test, pg - 1); }), z = btn('ar', '\u2192', function() { vocList(i, test, pg + 1); });
+  a.setAttribute('aria-label', 'Página anterior'); z.setAttribute('aria-label', 'Próxima página'); a.disabled = !pg; z.disabled = pg >= pages - 1;
   var all = c[2].every(function(x) { return srs[x[1]]; });
-  var add = btn('lx-cta', all ? '\u2713 Na revisão' : 'Adicionar à revisão', function() {
+  var add = btn('ad', all ? '\u2713 Na revisão' : 'Revisar tema', function() {
     c[2].forEach(function(x) { if (!srs[x[1]]) addSrs(x[1], x[0], x[2], true); });
     add.textContent = '\u2713 Na revisão'; add.disabled = true;
   });
-  add.disabled = all;
-  v.appendChild(add);
+  add.disabled = all; add.setAttribute('aria-label', 'Adicionar o tema à revisão');
+  p.appendChild(a); p.appendChild(el('span', '', (pg + 1) + '/' + pages)); p.appendChild(z); p.appendChild(add);
+  v.appendChild(p);
 }
 
 // ── SIMULADO: ouvir sem ler ──
 function simHome() {
   var v = fresh('sim'), g = el('div', 'lx-grid');
   trainSeg(v);
-  v.appendChild(el('h2', '', 'Simulado'));
   v.appendChild(el('p', 'lx-lead', 'Você só ouve a pergunta, como na vida real. Responda em voz alta e depois confira.'));
   keys.filter(function(k) { return !SCENARIOS[k].questions[0].me; }).forEach(function(k) {
     var s = SCENARIOS[k], b = btn('tab', '', function() { simStart(k); });
@@ -2043,8 +2147,7 @@ function simRun(st) {
   stopSpeech(); window.scrollTo(0, 0);
   if (st.i >= n) { simEnd(st); return; }
   var q = st.q[st.i], c = el('div', 'card');
-  v.appendChild(btn('lx-pill lx-back', '\u2190 Sair', simHome));
-  v.appendChild(el('div', 'lx-count', SCENARIOS[st.k].label + ' \u00b7 pergunta ' + (st.i + 1) + ' de ' + n));
+  v.appendChild(topRow(simHome, SCENARIOS[st.k].label, 'Pergunta ' + (st.i + 1) + ' de ' + n));
   var p = el('div', 'lx-bar2'), f = el('i'); f.style.width = (st.i / n * 100) + '%'; p.appendChild(f); v.appendChild(p);
   var mid = el('div', 'lx-mid'), l = listenBtn(q.q, 'Ouvir a pergunta');
   mid.appendChild(l); c.appendChild(mid);
@@ -2054,9 +2157,12 @@ function simRun(st) {
     box.innerHTML = '';
     var e = el('div', 'result-en', q.q); e.lang = 'en'; box.appendChild(e);
     box.appendChild(el('div', 'result-pt', q.pt));
-    box.appendChild(el('div', 'lx-sec', 'Você poderia responder'));
-    q.answers.slice(0, 4).forEach(function(a) { box.appendChild(sayRow(a.pt, a.en, a.ph)); });
-    if (st.k === 'airport') box.appendChild(el('p', 'lx-lead', 'Na imigração, use só o que for verdade no seu caso.'));
+    var ai = 0, tot = q.answers.length, hd = el('div', 'lx-ask'), one = el('div');
+    hd.appendChild(el('div', 'select-label', 'Uma boa resposta'));
+    if (tot > 1) hd.appendChild(btn('', 'Outra \u21bb', function() { ai = (ai + 1) % tot; stopSpeech(); draw(); }));
+    function draw() { var a = q.answers[ai]; one.innerHTML = ''; one.appendChild(sayRow(a.pt, a.en, a.ph)); }
+    draw(); box.appendChild(hd); box.appendChild(one);
+    if (st.k === 'airport') box.appendChild(el('p', 'lx-lead', 'Use só o que for verdade no seu caso.'));
     var two = el('div', 'lx-two');
     two.appendChild(btn('', 'Preciso treinar', function() { st.miss.push(q); addSrs(q.answers[0].en, q.answers[0].pt, q.answers[0].ph, true); st.i++; simRun(st); }));
     two.appendChild(btn('ok', 'Fui bem', function() { st.i++; simRun(st); }));
@@ -2079,7 +2185,7 @@ function simEnd(st) {
 
 // ── CENAS: ver, repetir, escrever, interpretar, aprender e avaliar ──
 var CENAS = [{"id":"imm","t":"Imigração","ic":"✈️","ds":"No balcão do aeroporto, você e sua esposa falam com a agente.","who":"Agente","vo":"p240","bg":"desk","l":[["O","Good morning. Next, please.","Bom dia. Próximo, por favor."],["Y","Good morning. We're travelling together.","Bom dia. Estamos viajando juntos.","gud mórning. uír trávelling tugéder"],["O","That's fine. Can I see your passports, please?","Tudo bem. Posso ver os passaportes, por favor?"],["Y","Of course. Here you are.","Claro. Aqui estão.","ov kórs. hír iuu ar"],["O","What is the purpose of your visit?","Qual é o motivo da visita?"],["Y","We're on holiday. We're visiting my sister.","Estamos de férias. Viemos visitar minha irmã.","uír on hólidei. uír víziting mái síster"],["O","How long are you staying?","Quanto tempo vão ficar?"],["Y","Fifteen days. Then we go back to Brazil.","Quinze dias. Depois voltamos para o Brasil.","fiftíin dêiz. dén uí gôu bék tu brazíl"],["O","Do you have your return tickets?","Vocês têm as passagens de volta?"],["W","Yes, they're here on my phone.","Sim, estão aqui no meu celular.","iés, dér hír on mái fôun"],["O","Thank you. Where will you be staying?","Obrigada. Onde vão ficar?"],["Y","At my sister's home. Here is her invitation letter.","Na casa da minha irmã. Aqui está a carta-convite.","at mái sísterz hóum. hír iz hér invitêishon léter"],["O","How long has your sister lived here?","Há quanto tempo sua irmã mora aqui?"],["Y","For several years. My brothers live here too.","Há vários anos. Meus irmãos também moram aqui.","for sévral íirz. mái brâderz liv hír tuu"],["O","Will you be doing any work while you're here?","Vocês vão trabalhar enquanto estiverem aqui?"],["Y","No, not at all. It's just a holiday.","Não, de jeito nenhum. São só férias.","nóu, nót at ól. its djást a hólidei"],["O","What do you do in Brazil?","O que você faz no Brasil?"],["Y","I'm a finance manager.","Sou gerente financeiro.","áim a fáinans ménedjer"],["O","And what about you?","E a senhora?"],["W","I'm a psychologist.","Sou psicóloga.","áim a saikólodjist"],["O","Have you been to the UK before?","Já estiveram no Reino Unido?"],["Y","Yes, three times. My last visit was in 2022.","Sim, três vezes. A última foi em 2022.","iés, thrí táimz. mái lást vízit uóz in tuénti tuénti-tuu"],["W","No, it's my first time.","Não, é a minha primeira vez.","nóu, its mái férst táim"],["O","How are you paying for the trip?","Como vão pagar a viagem?"],["Y","With our own money. We have cards and some cash.","Com nosso dinheiro. Temos cartões e algum dinheiro vivo.","uíth áuer ôun mâni. uí háv kárdz and sâm késh"],["O","What are you planning to do in London?","O que planejam fazer em Londres?"],["W","We'd like to see the museums and Buckingham Palace.","Queremos ver os museus e o Palácio de Buckingham.","uíd láik tu síi dê miuzíamz and bâkingam pális"],["O","Lovely. Please look at the camera.","Ótimo. Olhem para a câmera, por favor."],["O","All done. Enjoy your stay.","Tudo certo. Aproveitem a estadia."],["Y","Thank you very much. Have a nice day.","Muito obrigado. Tenha um bom dia.","thénk iuu véri mâtch. háv a náis dêi"]],"v":[["motivo da visita","purpose of your visit","pérpes ov iór vízit"],["estar de férias","to be on holiday","tu bi on hólidei"],["passagem de volta","return ticket","ritérn tíket"],["carta-convite","invitation letter","invitêishon léter"],["de jeito nenhum","not at all","nót at ól"],["pagar por","to pay for","tu pêi for"],["dinheiro vivo","cash","késh"],["Aproveite a estadia","Enjoy your stay","endjói iór stêi"]],"tip":["Responda curto. \"Fifteen days.\" já basta: o agente pergunta se quiser saber mais.","\"Holiday\" é férias no inglês britânico. Os americanos dizem \"vacation\".","\"Here you are\" é o jeito natural de entregar algo a alguém."],"e":[["O que o casal mostra sobre a hospedagem?","A carta-convite da irmã","A reserva do hotel","O contrato de aluguel"],["Quando foi a última visita do marido?","Em 2022","Em 2017","No ano passado"],["Quem está com as passagens de volta?","A esposa, no celular","O marido, impressas","A irmã"]]},{"id":"bag","t":"A mala que não chegou","ic":"🧳","ds":"Na esteira do aeroporto, uma das malas não aparece.","who":"Atendente","vo":"p257","bg":"belt","l":[["Y","Excuse me, one of our bags hasn't arrived.","Com licença, uma das nossas malas não chegou.","ekskiúz mi, uán ov áuer bégz házent aráivd"],["O","I'm sorry to hear that. Which flight were you on?","Sinto muito. Em qual voo vocês estavam?"],["Y","The flight from São Paulo. It landed an hour ago.","O voo de São Paulo. Pousou há uma hora.","dê fláit from são paulo. it lénded an áuer agôu"],["O","Do you have your baggage tag?","Você tem a etiqueta da bagagem?"],["W","Yes, it's here, on my boarding pass.","Sim, está aqui, no meu cartão de embarque.","iés, its hír, on mái bórding pás"],["O","Perfect. What does the suitcase look like?","Perfeito. Como é a mala?"],["Y","It's large and dark blue, with four wheels.","É grande e azul-escura, com quatro rodinhas.","its lárdj and dárk bluu, uíth fór uíilz"],["O","Is there anything special on it?","Tem algo que a identifique?"],["W","Yes, there's a yellow ribbon on the handle.","Sim, tem uma fita amarela na alça.","iés, dérz a iélou ríbon on dê héndol"],["O","Let me check. It's still in São Paulo, I'm afraid.","Vou verificar. Infelizmente, ela ainda está em São Paulo."],["Y","Oh no. When will it get here?","Ah, não. Quando ela chega?","ôu nóu. uén uíl it guét hír"],["O","It should be on tomorrow's flight.","Deve vir no voo de amanhã."],["Y","Can you deliver it to this address?","Podem entregar neste endereço?","kan iuu delíver it tu dis édrês"],["O","Of course. Please fill in this form.","Claro. Preencha este formulário, por favor."],["W","What about our clothes? Everything is in that bag.","E as nossas roupas? Está tudo naquela mala.","uót abáut áuer klôuz? évrithing iz in dét bég"],["O","You can buy what you need. Keep the receipts.","Podem comprar o que precisarem. Guardem os recibos."],["Y","Could I have a reference number, please?","Pode me dar um número de protocolo?","kud ái háv a réferens nâmber, plíiz"],["O","Yes, it's at the top of the form.","Sim, está no alto do formulário."],["O","We'll call you when it arrives.","Ligamos quando ela chegar."],["Y","Thank you for your help.","Obrigado pela ajuda.","thénk iuu for iór hélp"]],"v":[["etiqueta da bagagem","baggage tag","béguidj tég"],["cartão de embarque","boarding pass","bórding pás"],["alça","handle","héndol"],["infelizmente...","I'm afraid...","áim afrêid"],["preencher um formulário","to fill in a form","tu fil in a fórm"],["entregar","to deliver","tu delíver"],["número de protocolo","reference number","réferens nâmber"],["recibo, nota","receipt","rissíit"]],"tip":["\"I'm afraid\" aqui não é medo. É um jeito educado de dar notícia ruim.","\"Could I have...?\" é mais gentil que \"I want\". Serve para quase todo pedido."],"e":[["Onde está a mala?","Ainda em São Paulo","Em outro terminal","Já na casa da irmã"],["O que ajuda a reconhecer a mala?","Uma fita amarela","Um adesivo do Brasil","Um cadeado vermelho"],["O que eles devem guardar?","Os recibos das compras","A etiqueta da esteira","O jornal do voo"]]},{"id":"tub","t":"Metrô e ônibus","ic":"🚇","ds":"Vocês querem ir ao Museu Britânico e pedem ajuda na estação.","who":"Funcionária","vo":"p229","bg":"tube","l":[["Y","Excuse me, could you help us, please?","Com licença, pode nos ajudar, por favor?","ekskiúz mi, kud iuu hélp ás, plíiz"],["O","Sure. Where are you going?","Claro. Para onde vocês vão?"],["Y","To the British Museum. Which line do we take?","Ao Museu Britânico. Qual linha pegamos?","tu dê brítish miuzíam. uítch láin du uí têik"],["O","Take the Piccadilly line to Holborn.","Peguem a linha Piccadilly até Holborn."],["W","Do we need to buy tickets?","Precisamos comprar passagens?","du uí níid tu bái tíkets"],["O","No, just tap your bank card on the yellow reader.","Não, é só encostar o cartão no leitor amarelo."],["Y","Can we both use the same card?","Podemos usar o mesmo cartão?","kan uí bôuth iúuz dê sêim kard"],["O","No, you need one card each.","Não, cada um precisa do seu."],["O","And remember to tap out at the end.","E lembrem de encostar na saída também."],["Y","Which platform is it?","Qual é a plataforma?","uítch plétform iz it"],["O","Platform two. Go down the escalator and turn left.","Plataforma dois. Desçam a escada rolante e virem à esquerda."],["W","How many stops is it?","Quantas estações são?","háu méni stóps iz it"],["O","Only five stops. About ten minutes.","Só cinco estações. Uns dez minutos."],["Y","Is there a toilet in this station?","Tem banheiro nesta estação?","iz dér a tóilet in dis stêishon"],["O","Yes, next to the ticket machines.","Sim, ao lado das máquinas de bilhete."],["W","And how do we come back? Is there a bus?","E como voltamos? Tem ônibus?","and háu du uí kâm bék? iz dér a bâs"],["O","Yes, the bus stop is opposite the museum.","Sim, o ponto fica em frente ao museu."],["O","On the bus, you only tap when you get on.","No ônibus, vocês só encostam ao subir."],["Y","Great. Can I pay with cash?","Ótimo. Posso pagar com dinheiro?","grêit. kan ái pêi uíth késh"],["O","No, London buses don't take cash.","Não, os ônibus de Londres não aceitam dinheiro."],["Y","I see. Thank you so much.","Entendi. Muito obrigado.","ái síi. thénk iuu sôu mâtch"],["O","You're welcome. Mind the gap!","De nada. Cuidado com o vão!"]],"v":[["encostar o cartão ao entrar e sair","to tap in / tap out","tu tép in, tép áut"],["plataforma","platform","plétform"],["escada rolante","escalator","éskalêiter"],["vire à esquerda","turn left","térn léft"],["estação ou ponto","stop","stóp"],["em frente a","opposite","ópozit"],["subir no ônibus ou trem","to get on","tu guét on"],["Cuidado com o vão","Mind the gap","máind dê guép"]],"tip":["\"One each\" quer dizer um para cada pessoa. Você vai ouvir muito.","\"Get on\" é subir e \"get off\" é descer, no ônibus e no metrô.","\"I see\" quer dizer \"entendi\", e não \"eu vejo\"."],"e":[["Quantos cartões o casal precisa?","Um para cada pessoa","Um para os dois","Nenhum, só dinheiro"],["Onde fica o banheiro?","Ao lado das máquinas de bilhete","Na plataforma dois","Fora da estação"],["No ônibus, quando se encosta o cartão?","Só ao subir","Só ao descer","Ao subir e ao descer"]]},{"id":"mus","t":"Visita ao museu","ic":"🏛️","ds":"Da entrada à lojinha: um passeio completo pelo museu.","who":"Atendente","vo":"p225","bg":"museum","l":[["O","Hello, welcome to the museum. Have you booked?","Olá, bem-vindos ao museu. Vocês reservaram?"],["Y","Yes, two tickets for eleven o'clock.","Sim, dois ingressos para as onze horas.","iés, tuu tíkets for iléven oklók"],["O","Lovely. Could I scan the code, please?","Ótimo. Posso ler o código, por favor?"],["Y","Here it is. Is it free to get in?","Aqui está. A entrada é gratuita?","hír it iz. iz it frí tu guét in"],["O","Yes, but the special exhibition costs eighteen pounds.","Sim, mas a exposição especial custa dezoito libras."],["W","No, thank you. Just the main museum.","Não, obrigada. Só o museu principal.","nóu, thénk iuu. djást dê mêin miuzíam"],["O","No problem. Can I check your bag?","Sem problema. Posso ver sua bolsa?"],["W","Of course. Can I take water inside?","Claro. Posso entrar com água?","ov kórs. kan ái têik uóter insáid"],["O","Yes, but you can't eat in the galleries.","Sim, mas não se pode comer nas galerias."],["Y","Is there a cloakroom for our coats?","Tem guarda-volumes para os casacos?","iz dér a klôukrum for áuer kôuts"],["O","Yes, it's on your right, near the entrance.","Sim, fica à direita, perto da entrada."],["Y","Do you have a map in Portuguese?","Vocês têm mapa em português?","du iuu háv a mép in pórtiuguíiz"],["O","Not on paper, but you can download it.","Em papel não, mas dá para baixar no celular."],["W","Where are the Egyptian mummies?","Onde ficam as múmias egípcias?","uér ar di idjípshan mâmiz"],["O","On the third floor. The lift is behind the stairs.","No terceiro andar. O elevador fica atrás da escada."],["W","Can we take photos?","Podemos tirar fotos?","kan uí têik fôutouz"],["O","Yes, but please don't use the flash.","Sim, mas não usem o flash, por favor."],["Y","What time do you close today?","A que horas vocês fecham hoje?","uót táim du iuu klôuz tudêi"],["O","At five. The galleries start closing at ten to five.","Às cinco. As galerias começam a fechar às dez para as cinco."],["Y","And where is the way out?","E onde fica a saída?","and uér iz dê uêi áut"],["O","Through the gift shop, next to the café.","Pela lojinha, ao lado do café."],["Y","Perfect. Thanks for your help.","Perfeito. Obrigado pela ajuda.","pérfekt. thénks for iór hélp"],["O","Enjoy your visit!","Aproveitem a visita!"]],"v":[["reservar","to book","tu buk"],["exposição","exhibition","eksibíshon"],["guarda-volumes","cloakroom","klôukrum"],["andar","floor","flór"],["elevador","lift","lift"],["escada","stairs","stérz"],["saída","way out","uêi áut"],["lojinha de lembranças","gift shop","guíft shóp"]],"tip":["Em \"exhibition\", o \"x\" soa como \"ks\" e o \"h\" não se pronuncia.","\"Ten to five\" é dez para as cinco, ou seja, 4h50.","No inglês britânico, o térreo é \"ground floor\". O \"first floor\" fica um andar acima."],"e":[["O que o casal decide visitar?","Só o museu principal","Só a exposição especial","O museu e a exposição"],["Onde ficam as múmias?","No terceiro andar","No térreo","Ao lado do café"],["O que não é permitido nas fotos?","Usar o flash","Usar o celular","Fotografar as múmias"]]},{"id":"shp","t":"Compra completa","ic":"🛍️","ds":"Na loja: do \"só estou olhando\" até o caixa.","who":"Vendedora","vo":"p257","bg":"shop","l":[["O","Hi there. Are you all right?","Olá. Tudo bem? Posso ajudar?"],["Y","Yes, thanks. We're just looking.","Sim, obrigado. Só estamos olhando.","iés, thénks. uír djást lúking"],["O","No problem. Let me know if you need anything.","Sem problema. Me avisem se precisarem."],["W","Actually, how much is this coat?","Na verdade, quanto custa este casaco?","ékshuali, háu mâtch iz dis kôut"],["O","It was sixty pounds, but it's thirty percent off.","Era sessenta libras, mas está com trinta por cento de desconto."],["W","Great. Do you have it in a medium?","Ótimo. Tem no tamanho médio?","grêit. du iuu háv it in a mídium"],["O","I'll check for you. Which colour would you like?","Vou verificar. Qual cor você quer?"],["W","Do you have it in dark green?","Tem em verde-escuro?","du iuu háv it in dárk gríin"],["O","Sorry, only in black or navy blue.","Desculpe, só em preto ou azul-marinho."],["W","Navy blue, please. Can I try it on?","Azul-marinho, por favor. Posso experimentar?","nêivi bluu, plíiz. kan ái trái it on"],["O","Of course. The fitting rooms are at the back.","Claro. Os provadores ficam no fundo."],["O","How is it?","E aí, serviu?"],["W","It's a bit tight. Do you have a larger one?","Está um pouco apertado. Tem um maior?","its a bit táit. du iuu háv a lárdjer uán"],["O","Yes, here's a large.","Sim, aqui está um grande."],["W","This one fits perfectly. I'll take it.","Este serviu perfeitamente. Vou levar.","dis uán fits pérfektli. áil têik it"],["O","Lovely. That's forty-two pounds, please.","Ótimo. São quarenta e duas libras, por favor."],["Y","Can I pay by card?","Posso pagar com cartão?","kan ái pêi bái kard"],["O","Sure. Would you like to pay in pounds or reais?","Claro. Quer pagar em libras ou em reais?"],["Y","In pounds, please. It's a credit card.","Em libras, por favor. É cartão de crédito.","in páundz, plíiz. its a krédit kard"],["O","Just tap here. Would you like a bag?","É só encostar aqui. Quer uma sacola?"],["Y","Yes, please. Can we return it if there's a problem?","Sim, por favor. Podemos devolver se houver problema?","iés, plíiz. kan uí ritérn it if dérz a próblem"],["O","Yes, within twenty-eight days, with the receipt.","Sim, em até vinte e oito dias, com a nota."],["W","Perfect. Thank you!","Perfeito. Obrigada!","pérfekt. thénk iuu"],["O","Thank you. Have a lovely day.","Obrigada. Tenham um ótimo dia."]],"v":[["só estou olhando","I'm just looking","áim djást lúking"],["trinta por cento de desconto","thirty percent off","thérti persént óf"],["experimentar","to try on","tu trái on"],["provador","fitting room","fíting rúum"],["apertado","tight","táit"],["serviu","It fits","it fits"],["vou levar","I'll take it","áil têik it"],["em até 28 dias","within 28 days","uidín tuénti-êit dêiz"]],"tip":["\"Are you all right?\" na loja quer dizer \"posso ajudar?\". Não é pergunta sobre a sua saúde.","\"Actually\" quer dizer \"na verdade\", e não \"atualmente\".","Na maquininha, escolha libras. Em reais, o câmbio costuma ser pior."],"e":[["Quanto custou o casaco no final?","42 libras","60 libras","30 libras"],["Por que ela trocou de tamanho?","Estava apertado","Estava largo","A cor não era a certa"],["O que é preciso para devolver?","A nota, em até 28 dias","Só a sacola","O cartão de crédito"]]},{"id":"res","t":"Jantar no restaurante","ic":"🍽️","ds":"Da chegada até a conta: um jantar inteiro a dois.","who":"Garçonete","vo":"p240","bg":"table","l":[["O","Good evening. Do you have a reservation?","Boa noite. Vocês têm reserva?"],["Y","No, we don't. A table for two, please.","Não. Uma mesa para dois, por favor.","nóu, uí dôunt. a têibol for tuu, plíiz"],["O","That's fine. Would you like to sit by the window?","Tudo bem. Querem sentar perto da janela?"],["W","Yes, that would be lovely.","Sim, seria ótimo.","iés, dét uud bi lâvli"],["O","Here are your menus. Any drinks to start?","Aqui estão os cardápios. Alguma bebida para começar?"],["Y","Some tap water and a glass of red wine, please.","Água da torneira e uma taça de vinho tinto, por favor.","sâm tép uóter and a glás ov réd uáin, plíiz"],["W","A sparkling water for me, please.","Uma água com gás para mim, por favor.","a spárkling uóter for mi, plíiz"],["O","Of course. Are you ready to order?","Claro. Já querem pedir?"],["Y","Not yet. What do you recommend?","Ainda não. O que você recomenda?","nót iét. uót du iuu rekoménd"],["O","The roast lamb is very popular.","O cordeiro assado faz muito sucesso."],["W","Is it spicy?","É apimentado?","iz it spáissi"],["O","Not at all. It comes with potatoes and vegetables.","Nem um pouco. Vem com batatas e legumes."],["Y","I'll have the lamb, please.","Vou querer o cordeiro, por favor.","áil háv dê lém, plíiz"],["W","And I'll have the salmon, without the sauce.","E eu vou querer o salmão, sem o molho.","and áil háv dê sémon, uidáut dê sós"],["O","Would you like any sides?","Querem algum acompanhamento?"],["Y","Some chips to share, please.","Batata frita para dividir, por favor.","sâm tchíps tu shér, plíiz"],["O","Is everything all right with your meal?","Está tudo bem com a refeição?"],["W","Yes, it's delicious, thank you.","Sim, está uma delícia, obrigada.","iés, its dilíshes, thénk iuu"],["O","Would you like to see the dessert menu?","Querem ver o cardápio de sobremesas?"],["W","One chocolate cake and two spoons, please.","Um bolo de chocolate e duas colheres, por favor.","uán tchóklet kêik and tuu spúunz, plíiz"],["Y","Could we have the bill, please?","A conta, por favor?","kud uí háv dê bil, plíiz"],["O","Here you are. Service is included.","Aqui está. O serviço está incluído."],["Y","Can we pay by card?","Podemos pagar com cartão?","kan uí pêi bái kard"],["O","Of course. I'll bring the machine.","Claro. Vou trazer a maquininha."],["Y","Thank you. The food was excellent.","Obrigado. A comida estava excelente.","thénk iuu. dê fúud uóz ékselent"]],"v":[["mesa para dois","a table for two","a têibol for tuu"],["água da torneira","tap water","tép uóter"],["Já querem pedir?","Are you ready to order?","ar iuu rédi tu órder"],["vou querer...","I'll have...","áil háv"],["apimentado","spicy","spáissi"],["acompanhamentos","sides","sáidz"],["dividir","to share","tu shér"],["A conta, por favor?","Can we have the bill, please?","kan uí háv dê bil, plíiz"]],"tip":["Para pedir, use \"I'll have...\". Fica mais natural que \"I want\".","\"Tap water\" é água da torneira. Em geral, vem de graça.","O \"l\" de \"salmon\" não se pronuncia: diga \"sémon\"."],"e":[["O que a esposa pede?","Salmão sem molho","Cordeiro com batatas","Salada"],["O que os dois dividem?","Batata frita e sobremesa","O vinho tinto","O salmão"],["O que já está na conta?","O serviço","A sobremesa de cortesia","O táxi"]]},{"id":"caf","t":"Lanchonete","ic":"☕","ds":"Um lanche rápido no balcão, sem perder o passeio.","who":"Atendente","vo":"p229","bg":"cafe","l":[["O","Hi, what can I get you?","Oi, o que vão querer?"],["Y","Hi. A cheese and ham toastie, please.","Oi. Um misto-quente, por favor.","hái. a tchíiz and hém tôusti, plíiz"],["O","Eat in or take away?","Para comer aqui ou para viagem?"],["Y","To eat in, please.","Para comer aqui, por favor.","tu íit in, plíiz"],["O","Would you like to make it a meal?","Quer transformar em combo?"],["Y","What does it come with?","O que vem junto?","uót daz it kâm uíth"],["O","Crisps and a drink, for two pounds more.","Batatinha e uma bebida, por mais duas libras."],["Y","Yes, please. With an orange juice.","Sim, por favor. Com um suco de laranja.","iés, plíiz. uíth an órindj djúus"],["O","And for you?","E para você?"],["W","A latte and a chicken sandwich, please.","Um café com leite e um sanduíche de frango, por favor.","a látei and a tchíken sénduitch, plíiz"],["O","What size latte?","Qual tamanho de café?"],["W","Small, please. No sugar.","Pequeno, por favor. Sem açúcar.","smól, plíiz. nóu shúger"],["W","Can I have the sandwich without tomato?","Pode ser o sanduíche sem tomate?","kan ái háv dê sénduitch uidáut tomátou"],["O","No problem. Is that everything?","Sem problema. É só isso?"],["Y","Yes, that's everything, thanks.","Sim, é só isso, obrigado.","iés, déts évrithing, thénks"],["O","That's fourteen pounds fifty.","São catorze libras e cinquenta."],["Y","Can I tap here?","Posso encostar aqui?","kan ái tép hír"],["O","Yes, go ahead. What name is it for?","Sim, pode encostar. Em que nome fica?"],["Y","I'll spell it for you.","Eu soletro para você.","áil spél it for iuu"],["O","Thanks. We'll call you when it's ready.","Obrigada. Chamamos quando estiver pronto."],["W","Excuse me, is there a toilet here?","Com licença, tem banheiro aqui?","ekskiúz mi, iz dér a tóilet hír"],["O","Yes, downstairs. The code is on your receipt.","Sim, no andar de baixo. O código está na nota."],["W","Lovely, thank you.","Ótimo, obrigada.","lâvli, thénk iuu"]],"v":[["Para comer aqui ou para viagem?","Eat in or take away?","íit in or têik auêi"],["sanduíche quente","toastie","tôusti"],["batatinha de pacote","crisps","krisps"],["O que vem junto?","What does it come with?","uót daz it kâm uíth"],["sem tomate","without tomato","uidáut tomátou"],["É só isso?","Is that everything?","iz dét évrithing"],["pode ir, à vontade","Go ahead","gôu ahéd"],["no andar de baixo","downstairs","dáunstérz"]],"tip":["\"Crisps\" são as batatinhas de pacote. \"Chips\" são as fritas quentes.","\"Fourteen pounds fifty\" é £14.50. Ninguém precisa dizer \"pence\"."],"e":[["O que vem no combo?","Batatinha e bebida","Bolo e café","Sopa e pão"],["Como é o café da esposa?","Pequeno e sem açúcar","Grande e com açúcar","Médio, com leite de aveia"],["Onde está o código do banheiro?","Na nota","Na parede","Com o segurança"]]},{"id":"fam","t":"Amigos da família","ic":"👋","ds":"No restaurante dos seus irmãos, uma amiga deles puxa conversa.","who":"Amiga","vo":"p268","bg":"party","l":[["O","Hi! You must be the brother from Brazil.","Oi! Você deve ser o irmão do Brasil."],["Y","Yes, that's me! Nice to meet you.","Sim, sou eu! Prazer em conhecer você.","iés, déts mi! náis tu míit iuu"],["O","Nice to meet you too. And who is this?","O prazer é meu. E quem é ela?"],["Y","This is my wife.","Esta é minha esposa.","dis iz mái uáif"],["W","Hello! Sorry, my English is still basic.","Olá! Desculpe, meu inglês ainda é básico.","helôu! sóri, mái ínglish iz stíl bêisik"],["O","Don't worry, you're doing really well!","Não se preocupe, você está indo muito bem!"],["O","How long have you been married?","Há quanto tempo vocês são casados?"],["Y","For two years.","Há dois anos.","for tuu íirz"],["O","Congratulations! Is it your first time in London?","Parabéns! É a primeira vez em Londres?"],["W","It is for me. I'm loving it!","Para mim, sim. Estou adorando!","it iz for mi. áim lâving it"],["O","What have you seen so far?","O que vocês já viram?"],["W","The London Eye and Tower Bridge.","A London Eye e a Tower Bridge.","dê lândon ái and táuer bridj"],["O","Great choices! You should go to Camden Town.","Ótimas escolhas! Vocês deveriam ir a Camden Town."],["Y","That's a good idea. How do we get there?","Boa ideia. Como chegamos lá?","déts a gud aidía. háu du uí guét dér"],["O","Take the Northern line. It's very easy.","Peguem a linha Northern. É bem fácil."],["O","What do you think of the weather?","O que estão achando do clima?"],["W","It's freezing! Brazil is much warmer.","Está congelante! O Brasil é bem mais quente.","its fríizing! brazíl iz mâtch uórmer"],["O","I'd love to visit one day. What should I see?","Eu adoraria ir um dia. O que devo conhecer?"],["Y","The beaches, of course. And you have to try the food.","As praias, claro. E você tem que provar a comida.","dê bíitchez, ov kórs. and iuu háv tu trái dê fúud"],["O","Speaking of food, would you like a drink?","Falando em comida, querem beber algo?"],["Y","I'd love a beer, thank you.","Eu adoraria uma cerveja, obrigado.","áid lâv a bír, thénk iuu"],["W","Just water for me, thanks.","Só água para mim, obrigada.","djást uóter for mi, thénks"],["O","Cheers! Welcome to London!","Saúde! Bem-vindos a Londres!"],["Y","Cheers!","Saúde!","tchírz"]],"v":[["prazer em conhecer","Nice to meet you","náis tu míit iuu"],["não se preocupe","Don't worry","dôunt uéri"],["parabéns","Congratulations","kongratiulêishonz"],["até agora","so far","sôu fár"],["você deveria...","You should...","iuu shud"],["congelante","freezing","fríizing"],["eu adoraria","I'd love to","áid lâv tu"],["saúde! ou valeu!","Cheers","tchírz"]],"tip":["\"Cheers\" serve para brindar e também para agradecer, como o nosso \"valeu\".","Falar do clima é o jeito britânico de puxar conversa.","\"For two years\" conta a duração. Para dizer desde quando, use \"since\"."],"e":[["O que a amiga sugere visitar?","Camden Town","Notting Hill","O Palácio de Buckingham"],["O que a esposa acha do clima?","Muito frio","Muito quente","Chuvoso, mas agradável"],["Qual linha leva até lá?","Northern","Piccadilly","Jubilee"]]}];
-var CEN_SEC = [['Cena', 'Assista à conversa inteira'], ['Repetir', 'Ouça, grave e compare a sua voz'], ['Ditado', 'Escreva o que você ouve'], ['Interpretar', 'Faça o seu papel na conversa'], ['Expressões', 'O que vale guardar desta cena'], ['Avaliação', 'Acerte 8 de 10 para concluir']];
+var CEN_SEC = [['Cena', 'Veja a conversa'], ['Repetir', 'Grave e compare'], ['Ditado', 'Escreva o que ouve'], ['Interpretar', 'Faça o seu papel'], ['Expressões', 'O que guardar'], ['Avaliação', 'Acerte 8 de 10']];
 var cenTok = 0, cenSt = {}, trainTab = 'cen', cenTxt = {};
 try { cenSt = JSON.parse(lsGet('lr3_cen') || '{}') || {}; } catch(e) {}
 CENAS.forEach(function(c) { c.l.forEach(function(l, i) { if (!cenTxt[l[1]]) cenTxt[l[1]] = 'c:' + c.id + ':' + i; }); });
@@ -2146,7 +2252,7 @@ function stage(c, mini) {
   var b = CEN_BG[c.bg](), w = el('div', mini ? 'cn-th' : 'cn-st'), soft = c.bg === 'table' || c.bg === 'party';
   var o = pers('O', 80, soft ? 132 : 126, .98, CEN_O[c.id]);
   var y = pers('Y', 212, 152, 1.04, { s: 'short', h: '#2b1c14', k: '#e3b48d', c: '#2d5fb8', b: 1 }), m = pers('W', 298, 156, 1, { s: 'long', h: '#6b4026', k: '#efc4a2', c: '#e2a52f' });
-  w.innerHTML = '<svg viewBox="' + (mini ? '40 14 270 195' : '0 0 360 220') + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + b[0] + o + (soft ? y + m + b[1] : b[1] + y + m) + '</svg>';
+  w.innerHTML = '<svg viewBox="' + (mini ? '10 16 340 170' : '0 0 360 220') + '" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + b[0] + o + (soft ? y + m + b[1] : b[1] + y + m) + '</svg>';
   if (mini) return w;
   var who = el('div', 'cn-who'); w.appendChild(who);
   w.speak = function(r, label) {
@@ -2159,39 +2265,38 @@ function stage(c, mini) {
 function cenHome() {
   var v = fresh('sim');
   trainSeg(v);
-  v.appendChild(el('h2', '', 'Cenas'));
-  v.appendChild(el('p', 'lx-lead', 'Conversas inteiras da viagem, do começo ao fim. Cada cena tem seis etapas.'));
+  var gr = el('div', 'lx-grid'); v.appendChild(gr);
   CENAS.forEach(function(c) {
     var b = btn('cn-card', '', function() { cenPage(c); }), t = el('span', 'cn-tx'), d = el('span', 'cn-dots'), n = cenCount(c);
     b.appendChild(stage(c, true));
-    t.appendChild(el('b', '', c.t)); t.appendChild(el('small', '', n === 6 ? 'Cena concluída' : c.l.length + ' falas \u00b7 ' + n + ' de 6 etapas'));
+    t.appendChild(el('b', '', c.t)); var ln = el('span', 'cn-ln'), sm = el('small', '', n === 6 ? 'Concluída' : n + ' de 6');
     for (var i = 0; i < 6; i++) d.appendChild(el('i', cenDone(c, i) ? 'ok' : ''));
-    t.appendChild(d); b.appendChild(t); v.appendChild(b);
+    ln.appendChild(d); ln.appendChild(sm); t.appendChild(ln); b.appendChild(t); gr.appendChild(b);
   });
 }
 var CEN_RUN;
 function cenPage(c) {
   cenLeave(); window.scrollTo(0, 0);
   var v = fresh('sim'), n = cenCount(c), next = -1, p = el('div', 'lx-bar2'), f = el('i');
-  v.appendChild(btn('lx-pill lx-back', '\u2190 Cenas', trainHome));
-  v.appendChild(stage(c));
-  var h = el('h2', '', c.t); h.style.marginTop = '14px'; v.appendChild(h);
-  v.appendChild(el('p', 'lx-lead', c.ds + (c.id === 'imm' ? ' Na viagem, responda só o que for verdade.' : '')));
+  v.appendChild(topRow(trainHome, c.t, c.l.length + ' falas \u00b7 ' + n + ' de 6 etapas'));
+  var sg = stage(c); sg.classList.add('sm'); v.appendChild(sg);
+  var ld = el('p', 'lx-lead', c.ds + (c.id === 'imm' ? ' Na viagem, responda só o que for verdade.' : '')); ld.style.marginTop = '8px'; v.appendChild(ld);
+  var sgs = el('div', 'cn-steps');
   f.style.width = Math.round(n / 6 * 100) + '%'; f.style.background = '#3ecf8e'; p.appendChild(f); v.appendChild(p);
   for (var k = 0; k < 6; k++) if (next < 0 && !cenDone(c, k)) next = k;
   CEN_SEC.forEach(function(s, i) {
     var ok = cenDone(c, i), b = btn('cn-sg' + (ok ? ' ok' : i === next ? ' nx' : ''), '', function() { cenOpen(c, i); }), t = el('span');
     b.appendChild(el('span', 'n', ok ? '\u2713' : i + 1)); t.appendChild(el('b', '', s[0])); t.appendChild(el('small', '', s[1])); b.appendChild(t);
     if (ok) b.setAttribute('aria-label', s[0] + ', etapa concluída');
-    v.appendChild(b);
+    sgs.appendChild(b);
   });
+  v.appendChild(sgs);
   v.appendChild(btn('lx-cta', next < 0 ? 'Assistir de novo' : (n ? 'Continuar: ' : 'Começar: ') + CEN_SEC[next][0], function() { cenOpen(c, Math.max(0, next)); }));
 }
 function cenOpen(c, s) { cenLeave(); window.scrollTo(0, 0); CEN_RUN[s](c, cenTop(c, s)); }
 function cenTop(c, s) {
   var v = fresh('sim');
-  v.appendChild(btn('lx-pill lx-back', '\u2190 ' + c.t, function() { cenPage(c); }));
-  v.appendChild(el('div', 'lx-count', 'Etapa ' + (s + 1) + ' de 6 \u00b7 ' + CEN_SEC[s][0]));
+  v.appendChild(topRow(function() { cenPage(c); }, CEN_SEC[s][0], c.t + ' \u00b7 etapa ' + (s + 1) + ' de 6'));
   return v;
 }
 function cenBar(v) { var p = el('div', 'lx-bar2'), f = el('i'); f.style.width = '0'; p.appendChild(f); v.appendChild(p); return function(x) { f.style.width = (x * 100) + '%'; }; }
@@ -2226,8 +2331,9 @@ function secFilm(c, v) {
   var rs = btn('', '\u21ba', function() { i = 0; run(); }); rs.setAttribute('aria-label', 'Do começo'); rs.style.fontSize = '20px';
   [sp, pv, pl, nx, rs].forEach(function(b) { ct.appendChild(b); }); v.appendChild(ct);
   v.appendChild(segBar([['both', 'Duas legendas'], ['en', 'Só inglês'], ['no', 'Sem legenda']], cenSubs, function(x) { cenSubs = x; show(); }));
-  v.appendChild(el('div', 'lx-sec', 'Roteiro: toque para pular'));
-  c.l.forEach(function(l, k) { var b = btn('cn-sc', '', function() { i = k; run(); }); b.appendChild(el('b', '', cenWho(c, l[0]))); var e = el('span', '', l[1]); e.lang = 'en'; b.appendChild(e); b.appendChild(el('small', '', l[2])); rows.push(b); v.appendChild(b); });
+  var rt = el('div'), tg = btn('lx-pill cn-tg', 'Ver roteiro', function() { rt.hidden = !rt.hidden; tg.textContent = rt.hidden ? 'Ver roteiro' : 'Fechar roteiro'; tg.setAttribute('aria-expanded', String(!rt.hidden)); });
+  rt.hidden = true; rt.style.marginTop = '8px'; tg.setAttribute('aria-expanded', 'false'); v.appendChild(tg); v.appendChild(rt);
+  c.l.forEach(function(l, k) { var b = btn('cn-sc', '', function() { i = k; run(); }); b.appendChild(el('b', '', cenWho(c, l[0]))); var e = el('span', '', l[1]); e.lang = 'en'; b.appendChild(e); b.appendChild(el('small', '', l[2])); rows.push(b); rt.appendChild(b); });
   function show() {
     var l = c.l[i]; sub.innerHTML = '';
     if (cenSubs !== 'no') { var e = el('div', 'cn-en', l[1]); e.lang = 'en'; sub.appendChild(e); }
@@ -2395,7 +2501,7 @@ function secDict(c, v) {
 var cenHint = 'en';
 function secRole(c, v) {
   var role = cenRole === 'A' ? 'Y' : cenRole;
-  v.appendChild(el('h2', '', 'Qual é o seu papel?'));
+  v.appendChild(el('div', 'lx-sec', 'Qual é o seu papel?'));
   v.appendChild(el('p', 'lx-lead', 'O app faz as outras vozes. Na sua vez, ele espera você falar.'));
   v.appendChild(segBar([['Y', 'Marido'], ['W', 'Esposa'], ['O', c.who]], role, function(x) { role = x; }));
   v.appendChild(el('div', 'lx-sec', 'Ajuda na sua fala'));
@@ -2459,14 +2565,11 @@ function secRole(c, v) {
 
 // 5. Expressões
 function secWords(c, v) {
-  v.appendChild(el('h2', '', 'Expressões da cena'));
-  v.appendChild(el('p', 'lx-lead', 'Toque para ouvir. Depois guarde na revisão.'));
-  c.v.forEach(function(x) { v.appendChild(sayRow(x[0], x[1], x[2])); });
-  v.appendChild(el('div', 'lx-sec', 'Repare'));
-  c.tip.forEach(function(t) { v.appendChild(el('div', 'cn-tip', t)); });
+  var bx = el('div');
+  function pg(x) { stopSpeech(); bx.innerHTML = ''; if (x === 2) c.tip.forEach(function(t) { bx.appendChild(el('div', 'cn-tip', t)); }); else c.v.slice(x * 4, x * 4 + 4).forEach(function(y) { bx.appendChild(sayRow(y[0], y[1], y[2])); }); }
+  v.appendChild(segBar([[0, '1 a 4'], [1, '5 a 8'], [2, 'Dicas']], 0, pg)); v.appendChild(bx); pg(0);
   function end(save) { if (save) c.v.forEach(function(x) { addSrs(x[1], x[0], x[2]); }); cenMark(c, 4); cenEnd(c, 4, save ? 'Guardadas na revisão' : 'Expressões vistas', save ? 'Elas voltam a partir de amanhã, na aba Revisar.' : 'Falta só a avaliação.'); }
-  v.appendChild(btn('lx-cta', 'Guardar na revisão', function() { end(true); }));
-  var two = el('div', 'lx-two'); two.appendChild(btn('', 'Seguir sem guardar', function() { end(false); })); v.appendChild(two);
+  var two = el('div', 'lx-two'); two.appendChild(btn('', 'Só concluir', function() { end(false); })); two.appendChild(btn('ok', 'Guardar na revisão', function() { end(true); })); v.appendChild(two);
 }
 
 // 6. Avaliação
@@ -2513,7 +2616,9 @@ revBadge();
 (function() {
   var $ = function(id) { return document.getElementById(id); };
   $('lrFind').oninput = filterAnswers;
-  $('lxMore').onclick = function() { showAll = true; filterAnswers(); };
+  $('lxMore').onclick = function() { ansPage = (ansPage + 1) % Math.ceil(document.querySelectorAll('.answer-opt').length / SHORT); filterAnswers(); };
+  $('lrFindBtn').onclick = function() { var f = $('lrFind'); f.hidden = !f.hidden; this.setAttribute('aria-expanded', String(!f.hidden)); if (f.hidden) { f.value = ''; filterAnswers(); } else f.focus(); };
+  $('lrSwap').onclick = function() { stopSpeech(); $('cardWrap').classList.remove('picked'); $('resultBox').classList.remove('visible'); setStep(1); };
   $('lrShow').onclick = function() { if (currentAnswer) showFull(currentAnswer.en, this); };
   $('lrShowQ').onclick = function() { showFull(SCENARIOS[scene].questions[idx].q, this); };
   $('lrClose').onclick = function() { $('lrFull').hidden = true; if (fullFrom) fullFrom.focus(); };
