@@ -725,7 +725,7 @@ select.lr-find{border-radius:14px}
 <div class="app">
   <header class="header">
     <div class="logo-icon">L</div>
-    <div class="logo-text">London<span>Ready</span><small class="lx-ver">v1.8</small></div>
+    <div class="logo-text">London<span>Ready</span><small class="lx-ver">v1.9</small></div>
     <div class="lx-sp"></div>
     <div id="streakBadge" class="lx-streak" style="display:none;">&#128293;<span id="streakVal">0</span></div>
     <div class="xp-pill">&#9889; <span id="xpVal">0</span></div>
@@ -871,7 +871,7 @@ select.lr-find{border-radius:14px}
       <div style="padding:20px;">
         <div style="text-align:center;margin-bottom:16px;">
           <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#0a2a6b,#c8102e);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;margin:0 auto 8px;">L</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.8</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f3f6fd;">LondonReady v1.9</div>
           <div style="font-size:12px;color:#6b7fa3;margin-top:2px;">12 cen&aacute;rios &middot; 8 cenas &middot; ingl&ecirc;s brit&acirc;nico</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:12px;margin-bottom:8px;">
@@ -1346,7 +1346,7 @@ function audioHint(msg) {
 }
 
 // Voz gravada (feminina, britânica): toca como mídia, por isso o modo silencioso não corta.
-var REC_URLS = ['./audio-v1.bin', './audio-v2.bin', './audio-v3.bin', './audio-v4.bin', './audio-v5.bin'], recPos = {}, recUrls = {}, recOk = 0, player = new Audio();
+var REC_URLS = ['./audio-v1.bin', './audio-v2.bin', './audio-v3.bin', './audio-v4.bin', './audio-v5.bin', './audio-v6.bin'], recPos = {}, recUrls = {}, recOk = 0, player = new Audio();
 function loadPack(url, level) {
   function read(res) {
     if (!res || !res.ok) throw new Error('audio');
